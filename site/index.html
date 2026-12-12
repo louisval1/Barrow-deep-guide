@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barrow Deeps raid companion</title>
+<meta name="claude:search" content="A boss-by-boss companion for the Barrow Deeps, a 10-player WoW Forever raid, covering all eight encounters from Chillhowl to Sonya Darkhallow. Pick a boss from a row of glowing hex badges, then watch its fight explainer video where there is one and read its key numbers, ability tiles, fight loop and tank, healer, melee and ranged advice laid out as a bento grid, with chips to focus on one role. It has a black game-UI look with big condensed headlines and a neon colour per boss.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--tile:#111214;--tile2:#17191c;--line:#26292e;--ink:#f2f4f7;--dim:#a8afb9;--ac:#7fd6ff;--hot:#ff6b57;--vio:#b9a2ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.d{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.01em}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button{cursor:pointer;font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-top:24px}
+.top h1{font-size:clamp(34px,4.5vw,48px);line-height:1;margin:0}
+.top p{margin:0;color:var(--dim);font-size:15px}
+#sel{display:flex;gap:6px;overflow-x:auto;padding:18px 2px 14px;align-items:stretch}
+#sel button{--c:#fff;flex:0 0 118px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border:1px solid transparent;border-radius:16px;background:none;text-align:center;transition:background .2s,border-color .2s}
+#sel button:hover{background:var(--tile)}
+#sel .hex{width:54px;height:60px;display:grid;place-items:center;font:28px/1 "Bebas Neue",sans-serif;color:var(--c);background:var(--tile2);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+#sel span.nm{font-size:14px;font-weight:600;line-height:1.2}
+#sel small{font-size:13px;color:var(--dim)}
+#sel button.lk .hex{color:var(--dim)}
+#sel button[aria-pressed=true]{background:var(--tile);border-color:var(--c)}
+#sel button[aria-pressed=true] .hex{background:var(--c);color:#000;filter:drop-shadow(0 0 12px var(--c))}
+.gate{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 10px;color:var(--vio);font-size:13px;font-weight:600;text-align:center;border-left:1px dashed var(--vio);border-right:1px dashed var(--vio);width:96px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:8px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.bar b{flex:none;font:24px/1 "Bebas Neue",sans-serif;color:var(--ac);margin-right:8px}
+.bar span{flex:none;color:var(--dim);font-size:14px;margin-right:2px}
+.chip{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--tile);font-size:15px;font-weight:600;transition:border-color .2s,background .2s}
+.chip:hover{border-color:var(--ac)}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#000}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-top:18px;padding-bottom:56px}
+.t{background:var(--tile);border:1px solid var(--line);border-radius:20px;padding:20px;transition:border-color .2s;animation:up .4s cubic-bezier(.34,1.4,.64,1) both;animation-delay:calc(var(--n,0)*40ms)}
+.t:hover{border-color:color-mix(in srgb,var(--ac) 55%,var(--line))}
+@keyframes up{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.s2{grid-column:span 2}.s4{grid-column:1/-1}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:radial-gradient(80% 140% at 100% 50%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 60%),var(--tile)}
+.hero h2{font-size:clamp(52px,8vw,112px);line-height:.88;margin:6px 0 12px;color:#fff}
+.lede{font-size:clamp(19px,2vw,23px);line-height:1.35;font-weight:600;margin:0 0 12px;max-width:44ch;color:var(--ac)}
+.hero p{margin:0;max-width:68ch;color:#d5dae1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--tile2);border:1px solid var(--line);color:var(--dim)}
+.chips span.k{color:#000;background:var(--ac);border-color:var(--ac);font-weight:700}
+.chips span.lk{color:#000;background:var(--vio);border-color:var(--vio);font-weight:700}
+.emb{width:clamp(130px,18vw,230px);aspect-ratio:1;filter:drop-shadow(0 0 28px color-mix(in srgb,var(--ac) 60%,transparent))}
+.vid video{display:block;width:100%;max-height:72vh;aspect-ratio:16/9;background:#000;border-radius:14px}
+.stat b{display:block;font:clamp(44px,5vw,60px)/.95 "Bebas Neue",sans-serif;color:var(--ac);margin-bottom:6px}
+.stat span{color:var(--dim);font-size:15px}
+.t h3{font:26px/1 "Bebas Neue",sans-serif;margin:0 0 10px;color:#fff;display:flex;align-items:center;gap:10px}
+.t h3 svg{color:var(--ac);width:24px;height:24px}
+.ab h4{margin:0 0 6px;font-size:18px;color:var(--ac)}
+.ab p{margin:0 0 12px;font-size:15px;color:#d5dae1}
+.ab .do{display:flex;gap:8px;padding:10px 12px;border-radius:12px;background:var(--tile2);font-weight:600;font-size:15px}
+.ab .do svg{color:var(--ac);margin-top:2px}
+.note{display:flex;gap:12px;align-items:flex-start}
+.note svg{color:var(--hot);width:24px;height:24px}
+.note.v svg{color:var(--vio)}
+.note p{margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.steps span{padding:8px 14px;border-radius:999px;background:var(--tile2);border:1px solid var(--line);font-weight:600;font-size:15px}
+.steps span.k{border-color:var(--hot);color:#ffcbc2}
+.steps i{color:var(--dim);font-style:normal}
+.tl .row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.tl .lane{position:relative;height:24px;background:var(--tile2);border-radius:999px;overflow:hidden}
+.tl em{position:absolute;top:4px;height:16px;border-radius:999px;background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.tl em.h{background:var(--hot);box-shadow:0 0 10px var(--hot)}.tl em.w{background:#c7d2ff;box-shadow:none}
+.ax{display:flex;justify-content:space-between;color:var(--dim);font-size:13px;margin-left:130px}
+.small{font-size:14px;color:var(--dim);margin:10px 0 0}
+ul,ol{margin:0;padding-left:22px}
+li{margin-bottom:8px}
+li::marker{color:var(--ac)}
+li strong{color:#fff}
+.role h4{margin:14px 0 6px;font-size:15px;color:var(--dim);font-weight:700}
+.role h4:first-of-type{margin-top:0}
+.role .rt{font-size:18px;font-weight:700;margin:0 0 14px;color:#fff}
+.grid[data-r]:not([data-r=all]) .role{display:none}
+.grid[data-r=tank] .role.tank,.grid[data-r=healer] .role.healer,.grid[data-r=melee] .role.melee,.grid[data-r=ranged] .role.ranged{display:block;grid-column:1/-1;order:-1;border-color:var(--ac)}
+.grid .hero{order:-2}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:24px 0 40px}
+footer p{max-width:90ch}
+footer a{color:var(--ac)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.s4,.hero{grid-column:1/-1}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.s2{grid-column:auto}.hero{grid-template-columns:minmax(0,1fr)}.emb{display:none}.tl .row{grid-template-columns:92px minmax(0,1fr)}.ax{margin-left:102px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+ <symbol id="i-tank" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+ <symbol id="i-healer" viewBox="0 0 24 24"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/></symbol>
+ <symbol id="i-melee" viewBox="0 0 24 24"><path d="M14 4h6v6L9 21l-6-6zM5 13l6 6M16 8l-6 6"/></symbol>
+ <symbol id="i-ranged" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+ <symbol id="i-skull" viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-5 14.2V21h10v-3.8A8 8 0 0 0 12 3z"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></symbol>
+ <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+</svg>
+<div class="wrap">
+ <div class="top"><h1 class="d">Barrow Deeps</h1><p>Raid companion · 10 players · level 60 · checked 12 Dec 2026</p></div>
+ <div id="sel" aria-label="Choose a boss"></div>
+</div>
+<div class="bar"><div class="wrap" id="roles">
+ <b id="nb"></b><span>Advice for</span>
+ <button class="chip" data-r="all" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-all"/></svg>Everyone</button>
+ <button class="chip" data-r="tank" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-tank"/></svg>Tank</button>
+ <button class="chip" data-r="healer" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-healer"/></svg>Healer</button>
+ <button class="chip" data-r="melee" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-melee"/></svg>Melee DPS</button>
+ <button class="chip" data-r="ranged" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-ranged"/></svg>Ranged DPS</button>
+</div></div>
+<main class="wrap"><div class="grid" id="out" data-r="all" aria-live="polite"></div>
+<footer>
+ <p><strong>December 10 hotfix:</strong> enemies across the raid do 25% less melee damage (guides disagree on whether this covers every enemy or just the bosses), plus per-boss changes listed on each boss. Kill and wipe statistics come from logs made before the hotfix. Where guides disagree, the page says so; damage numbers are approximate.</p>
+ <p>Sources: <a href="https://talentsforever.com/raids/barrow-deeps/chillhowl">TalentsForever</a> · <a href="https://umbralmarket.com/forever/guides/barrow-deeps">Umbral Market</a> · <a href="https://www.method.gg/wow-forever/raids/the-barrow-deeps">Method</a> · <a href="https://www.neverff.com/wow-forever/raids/barrow-deeps">NeverFF</a> · <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-raids-overview/">ConquestCapped</a> · <a href="https://www.mmowire.com/wow-forever/wow-forever-chillhowl-boss-guide">MMOWire</a> · <a href="https://warcraft.wiki.gg/wiki/Barrow_Deeps_(instance)">Warcraft Wiki</a></p>
+</footer></main>
+<script>
+{
+const B=[
+{id:"chillhowl",name:"Chillhowl",short:"Frost giant",
+ head:"One loop: spread out against Stalagmites, then run out of the pull before Furious Smash",
+ intro:"Formerly listed as the <strong>Deepscar Matriarch</strong>. First boss past the Winterspring entrance, in the Shimmering Cavern. Every ~10 seconds Rime Slam hits the tank and Stalagmites erupt under players. About every 24 seconds a Snowlder Toss lands. Then Frigid Squall pulls the raid in under a Blizzard, Furious Smash hits everything within 20 yards, the floor ices over, and the boss moves to a new spot.",
+ facts:["2 tanks · 2–3 healers · 5–6 DPS","One repeating phase","Kill in about 3–3.5 min","About 80% of logged pulls wipe"],
+ fix:"20% less health, Blizzard does 10% less damage, and Stalagmite Upheaval hits each player only once per cast.",
+ big:[["5 yd","between every player, all fight"],["20 yd","from the boss when the Squall ends"],["~10","Bitter Cold stacks, then swap tanks"],["3,000+","HP to keep everyone above"]],
+ ab:[["Rime Slam","1s cast, about every 10s. About 2,190 Frost to the current tank, and adds a Bitter Cold stack.","Healers top up the tank; tanks swap."],
+  ["Bitter Cold","Tank debuff: +2% Rime Slam damage per stack. Stacks never fall off.","Swap tanks at about 10 stacks."],
+  ["Stalagmite Upheaval","About every 10s, first at 0:12. About 1,560 Frost to one player and everyone within 5 yards.","Spread 5+ yards. This is the top killer, about 35% of all damage."],
+  ["Snowlder Toss","1.5s cast, about every 24s. Marks a player's spot: about 3,000 Frost within 5 yards, plus a knockback.","The marked player moves away from the group; everyone else steps off the mark."],
+  ["Frigid Squall + Blizzard","10s channel. Pulls everyone toward the boss while Blizzard does about 700 Frost every 2s.","Run out against the pull. Healers use group heals and HoTs."],
+  ["Furious Smash","Lands about 11s after the Squall starts. About 2,500 Frost to everyone within 20 yards.","Be 20+ yards from the boss when the Squall ends."],
+  ["Snowdrift","Ice left behind by Furious Smash. About 1,250 Frost every 2s to anyone standing in it.","Get out right away. The tank moves the boss to clean floor."]],
+ tl:{T:90,rows:[["Rime Slam","",9,10,2],["Stalagmites","h",12,10,2],["Snowlder Toss","",16,24,2],["Frigid Squall","w",35,51,10],["Furious Smash","h",46,51,2]],cap:"Times from Umbral Market's logged timeline. The first Squall comes between 0:30 and 0:46; one other guide says Squalls come about every 18 s. Check your own first pull."},
+ extra:[["Frost resistance and consumables",["<strong>Paladin Frost Resistance Aura</strong> or <strong>Shaman Frost Resistance Totem</strong>: +60 Frost resistance within 30 yards.","<strong>Mage Frost Ward</strong> and <strong>Greater Frost Protection Potion</strong> (absorbs about 1,950–3,250 Frost).","No guide lists a minimum resistance requirement."]]],
+ wipe:["Players within 5 yards of each other when Stalagmites land. This is behind about half of the deaths that start a wipe.","Not making it 20 yards out before Furious Smash.","Tanks swapping too late, so a Rime Slam at 14+ stacks kills them.","The raid at low health going into Blizzard."],
+ roles:{
+ tank:["Tanks: swap at about 10 stacks and keep moving the boss to clean floor",[["Positioning",["<strong>Tank along the edge of the room.</strong> After each Furious Smash, drag the boss to clean floor.","Go in the same direction every time, and agree on it before the pull.","Move the boss slowly and call each move."]],["Tank swaps",["<strong>Swap at about 10 Bitter Cold stacks.</strong> Some groups swap at 8.","Stacks never drop, so the tank who is off the boss carries theirs into the next turn.","Expect to use a cooldown such as Shield Wall the second time you take the boss."]],["During the Squall",["<strong>You also have to run out of the Squall.</strong> Being within 20 yards when Furious Smash lands, with stacks on you, is a common way for a tank to die."]]]],
+ healer:["Healers: spike-heal the tank and keep the raid topped up before every Squall",[["Tank healing",["<strong>Spike-heal the tank right after each Rime Slam</strong>, about every 10 seconds.","It gets harder as stacks build, especially late in a tank's turn."]],["Raid healing",["<strong>Keep the raid topped up before every Squall.</strong> Put HoTs on before Blizzard starts.","Keep everyone above about <strong>3,000 HP</strong>. Single hits do 1,500–3,000."]],["Assignments and position",["<strong>One healer on the tanks and one on the raid.</strong> A third healer or a Druid adds Rejuvenation.","Be 20+ yards away when the Squall ends, in range of the tank."]]]],
+ melee:["Melee: keep 5 yards apart in a crowded space",[["Spacing",["<strong>Fan out around the back</strong> instead of stacking.","<strong>Don't run toward other players while you reposition.</strong> Ice spikes travel in a line from the boss to their target."]],["Snowlder Toss",["Get out of the marked spot quickly; melee are often inside it.","If you're marked, move away from the group."]],["Squall and ice",["Run out during the Squall and only come back after Furious Smash lands.","Don't stand in the Snowdrift or follow the tank through ice. Use instant attacks while you move."]]]],
+ ranged:["Ranged: spread wide, get out before the Smash, and come back fast",[["Spacing",["<strong>Spread out before the pull and stay spread.</strong> Stacked ranged players are the most common cause of Stalagmite wipes.","Most guides say 5 yards; one says 8."]],["The Squall",["Be <strong>20+ yards</strong> from the boss at the end of each Squall.","<strong>Come back fast and spread out again.</strong> Ranged DPS sets the kill time."]],["Hazards",["If you're marked for Snowlder Toss, move away from the group.","Watch for Snowdrift wherever you set up to cast."]]]]}},
+
+{id:"tangleclaw",name:"Elder Tangleclaw",short:"Totem shaman",
+ head:"Kill the totems the moment they land, Fire first, and save everything for the 30% Resurgence",
+ intro:"A furbolg shaman who summons two random totems at a time from Fire, Wind, Water and Earth. Totems take only single-target damage, so cleave and AoE won't help. At about 30% health, Totemic Resurgence summons all four at once and heals any totem still standing to full.",
+ facts:["1 tank is enough (2 playable)","Two phases, change at 30%","Kill in about 4–6 min","About 77% of logged pulls wipe"],
+ fix:"Boss, all four totems and Crushing Waters bubbles have 20% less health.",
+ big:[["2","random totems per summon"],["30%","all four totems at once"],["5 yd","spread for Chain Lightning"],["26%","boss health in a typical wipe"]],
+ ab:[["Chain Lightning","3s cast. About 2,000 Nature, jumping to up to 5 more players standing close together.","Stay 5+ yards apart."],
+  ["Summon Totem","Two random totems at a time. Totems take only single-target damage.","Switch to them on spawn."],
+  ["Flame Nova (Fire Totem)","Pulses about 500 Fire to the whole raid. Each pulse adds Kindling Flame: +20% damage per stack.","Kill it first. Left alive, it outdamages your healers."],
+  ["Furious Assault (Wind Totem)","Every boss hit on the tank adds +10% attack speed, building until the totem dies.","Kill it second. The tank uses defensives as stacks climb."],
+  ["Crushing Waters (Water Totem)","Traps a random player in a bubble: 625 Nature every 1.5s and they can't act. The bubble has about 4,400 HP. Killing the totem does not free them.","Break the bubble. Healers and melee first."],
+  ["Call of the Earth (Earth Totem)","Four Rumblers at once, and more while the totem lives. Weak hits, about 11% of damage.","The tank picks them up. Killing the totem removes them. Kill it last."],
+  ["Totemic Resurgence","Once, at about 30%. All four totems appear; living totems are healed to full.","Use every cooldown and consumable."]],
+ steps:{t:"Kill priority",s:[["Bubble on a healer or melee","k"],["Fire Totem"],["Wind Totem"],["Bubble on a ranged player","k"],["Water Totem"],["Earth Totem"],["Boss"]],cap:"Method and NeverFF's order. Other guides simply go Fire > Wind > Water > Earth, breaking bubbles on healers first. At 30%, do Water before Earth: a bubbled healer costs more than the Rumblers."},
+ extra:[["Resistance",["Nature resistance helps against Chain Lightning and Crushing Waters, and Fire resistance for the 30% phase."]]],
+ wipe:["Boss melee hits on the tank: before the hotfix, nearly half of all damage.","Fire Totems left alive while Kindling Flame stacks up.","Chain Lightning jumping through clumped ranged.","A healer stuck in a bubble while the other healer can't keep up."],
+ roles:{
+ tank:["Tank: hold him in one spot and save your biggest cooldown for 30%",[["Boss",["<strong>One tank is enough.</strong> Hold the boss in one spot, with melee behind him.","Use defensives as Wind Totem stacks climb. Killing the totem resets them."]],["Rumblers",["Pick up the Rumblers from the Earth Totem and keep them off the healers.","They die when the Earth Totem dies."]],["30% Resurgence",["Save Shield Wall or Last Stand: all four totems at once means Wind stacks plus Rumblers."]]]],
+ healer:["Healers: carry the raid through Fire Totems and cover for a bubbled partner",[["Raid",["Keep the raid topped up while a Fire Totem is alive. Each pulse hits harder."]],["Tank",["Spot-heal the tank as Wind stacks climb. Major Healing Potions help with spikes."]],["Bubbles",["If the other healer is bubbled, you cover everything. Use cooldowns then and call for the bubble to be broken.","Spread 5 yards from everyone for Chain Lightning."]]]],
+ melee:["Melee: hit each totem the moment it lands",[["Totems",["<strong>Single-target only.</strong> Cleave doesn't count. Fire first, then Wind.","Break bubbles on melee and healers before anything else."]],["Spacing",["Stand behind the boss and spread from the other melee for Chain Lightning."]],["30%",["Burst cooldowns on the Fire and Wind Totems when all four land."]]]],
+ ranged:["Ranged: break bubbles on healers, then follow the totem order",[["Priority",["<strong>Switch to any bubble holding a healer immediately.</strong>","Then Fire, Wind, Water, Earth, then back to the boss."]],["Spacing",["Stay 5 yards apart. Clumped ranged are the most common Chain Lightning victims."]],["30%",["Save cooldowns for the Resurgence. Raids typically run out of steam around a quarter of his health."]]]]}},
+
+{id:"khalith",name:"Khalith the Dreadspinner",short:"Two spiders",
+ head:"Two spiders: tank Arrax in place, kite Khalith around him, and kill both at the same time",
+ intro:"Khalith comes with <strong>Broodweaver Arrax</strong>, a big spider that is tanked, while Khalith can't be tanked and fixates on random players. Whichever dies first buffs the other, so the raid cleaves them down together. Arrax's Ruinous Blight does most of the fight's damage.",
+ facts:["1 tank · 2 healers · 7 DPS (Method)","One phase","Kill in about 3.5 min","About 76% of logged pulls wipe"],
+ fix:"Both spiders have 10% less health and swing 25% softer. Ruinous Blight's first hit does 10% less; the poison is unchanged.",
+ big:[["Together","both spiders die at the same time"],["~10","Fixates per kill"],["61%","of all damage is Ruinous Blight"],["Always","keep Khalith slowed"]],
+ ab:[["Ruinous Blight (Arrax)","Instant. About 2,110 Nature to the whole raid, then a poison doing 375 every 3s for 15s. About 6–8 per kill, often first between 0:25 and 0:55.","Pre-heal everyone to full, then cure the poison."],
+  ["Dreadful Pierce (Arrax)","2s cast on the tank. About 9,370 before mitigation, 2,300–3,700 on the tank. 11–13 per kill.","Defensive on each cast; spot-heal after. Watch for a Blight landing right after."],
+  ["Fixate (Khalith)","Chases a random player for 20s, recast about 1s after it ends. About 10 per kill.","Run circles around Arrax so the raid can cleave both."],
+  ["Coiled Gallows (Khalith)","3s cast when Khalith reaches its fixate target. The target is cocooned until the web is broken.","Break them out at once."],
+  ["Binding Webs","Webbing on the ground that slows by 30%.","Step out; kite over clean floor."],
+  ["Paralyzing Venom","Stuns one player for 10s. Not seen in the first kills.","Heal them through it."],
+  ["Death buff","If Khalith dies first, Arrax gains Berserk (+150% attack speed, +500 damage). If Arrax dies first, Khalith gains Enrage (+500% attack speed).","Balance damage so both die together."]],
+ extra:[["Where guides disagree",["One guide reads the link as shared health (one pool) and logged a wipe where Arrax died with Khalith at 74%. The others describe only the death buff. Either way, cleave both and watch both health bars.","Who can cure the poison: all guides list Druids and Shamans (Abolish Poison, Cure Poison, Poison Cleansing Totem). Some also list Paladins."]],["Resistance",["Nature resistance and Greater Nature Protection Potions help against Ruinous Blight."]]],
+ wipe:["Ruinous Blight with the raid not topped up or the poison uncured. It was the first death in 107 of 155 logged wipes.","Dreadful Pierce and Ruinous Blight landing on the tank back to back.","The slow on Khalith dropping, so it catches and cocoons its target.","One spider dying well before the other."],
+ roles:{
+ tank:["Tank: hold Arrax in place and never chase Khalith",[["Arrax",["<strong>Tank Arrax where it stands.</strong> The fixated player brings Khalith to you.","Never chase Khalith; it can't be tanked."]],["Dreadful Pierce",["<strong>A defensive for every cast.</strong> Holy Shield, a Greater Stoneshield Potion or a Power Word: Shield help.","Be careful when a Blight can land right after a Pierce."]]]],
+ healer:["Healers: everyone at full before each Blight, then cleanse",[["Ruinous Blight",["<strong>Pre-heal the whole raid to full</strong> before each Blight.","Cure the poison, lowest-health players first."]],["Assignments",["Keep one healer on the tank for Dreadful Pierce while the other cleanses.","Heal anyone stunned by Paralyzing Venom through it."]]]],
+ melee:["Melee: keep Khalith slowed and cleave both spiders",[["Slows",["<strong>Agree before the pull who keeps Khalith slowed</strong>, with a backup if they're fixated: Hamstring, Crippling Poison, Frostbolt, Frost Shock or Earthbind."]],["Damage",["Cleave both spiders while Khalith circles Arrax.","Don't stand next to Khalith when a Fixate ends."]],["Cocoons",["Free cocooned players before anything else."]]]],
+ ranged:["Ranged: if you're fixated, run circles around Arrax",[["Fixate",["<strong>Run circles around Arrax over clean floor</strong>, staying close so the raid can cleave both."]],["Damage",["Spread damage across both spiders so they die together.","Break cocoons out at once."]]]]}},
+
+{id:"well",name:"Well of Sorrow",short:"Corrupted moonwell",
+ head:"A 4-minute DPS race: hold Power Overwhelming for free spells, then clear it in a Tear puddle",
+ intro:"A corrupted moonwell, a water elemental, near the Mount Hyjal entrance. Power Overwhelming makes its targets' spells free and faster, but each stack pulses Frost at them and everyone near them. Kill the Corrupted Tears to leave puddles that clear the stacks. The boss enrages at 4:00, and kills land between 3:30 and 4:00.",
+ facts:["1 tank · 2 healers · 7 DPS (Method)","One phase, hard enrage at 4:00","About 80% of logged pulls wipe (96 wipes, 24 kills)"],
+ fix:"The Well and the Tears have 20% less health, and Power Overwhelming does 20% less damage per stack.",
+ big:[["4:00","hard enrage"],["8 yd","spread for Power Overwhelming"],["51%","of all damage is Power Overwhelming"],["Always","someone in melee range"]],
+ ab:[["Power Overwhelming","On random players, about every 30s. Each stack: no mana costs, +3% haste, and a Frost pulse to you and everyone within 8 yards, growing with stacks.","Stay 8 yards apart. Hold it for the damage, then clear it (around 18–20 stacks) when healers struggle."],
+  ["Summon Corrupted Tear","Three Tears at a time, about 15 per kill. They sometimes run at healers.","The tank picks them up. Kill them apart."],
+  ["Fel Drenched","A green puddle left by a dead Tear. Standing in it clears your Power Overwhelming stacks and blocks it for about 30s.","Step in to clear stacks. Keep puddles apart."],
+  ["Merciless Flood","2s cast. About 1,480–1,640 Frost to the raid, about every 30s.","Top the raid before it; defensive or potion if low."],
+  ["Hydraulic Press","Instant. About 2,810 Frost on the tank.","Spot-heal the tank."],
+  ["Violent Swell","About 940 Frost to the raid, ticking fast, while nobody is in melee range.","Someone, usually the tank, stays in melee the whole fight."],
+  ["Enrage","At 4:00: +150% attack speed and +500 attack power. Tanks die to single hits.","Kill it before 4:00."]],
+ extra:[["Notes",["A reported bug: Power Overwhelming removes mana costs, but Warriors and Rogues still pay rage and energy.","Bring Frost resistance: all of its damage is Frost.","Method recommends one tank and a seventh DPS, because the DPS check is hard."]]],
+ wipe:["The 4:00 enrage. A typical wipe leaves the boss at about 34%.","Power Overwhelming stacks outpacing the healers, or players within 8 yards of a stack holder.","Violent Swell when nobody is in melee range.","Overlapping puddles, or Tears left alive."],
+ roles:{
+ tank:["Tank: stay in melee all fight and grab every Tear",[["Melee range",["<strong>Never leave melee range.</strong> If nobody is in range, Violent Swell hits the whole raid."]],["Tears",["Pick up each wave of three Tears quickly and keep them off the healers.","Place them so their puddles don't overlap."]],["Hydraulic Press",["Frost resistance helps. If you get Power Overwhelming, clear it at around 18–20 stacks."]]]],
+ healer:["Healers: top the raid before every Flood, and decide who calls stack clears",[["Merciless Flood",["<strong>Top the raid before each Flood</strong>, about every 30 seconds."]],["Power Overwhelming",["Decide before the pull who calls for stacks to be cleared.","While you have it, your spells are free, so heal freely."]],["Tank",["Spot-heal after each Hydraulic Press."]]]],
+ melee:["Melee: hold the stacks for haste, keep 8 yards apart",[["Power Overwhelming",["<strong>Hold it for free abilities and haste</strong>, then step into a puddle when stacks get high.","Warriors and Rogues: rage and energy may still cost you (reported bug)."]],["Spacing",["Stay 8 yards from everyone else, even around the boss."]],["Tears",["Help kill Tears in separate spots so the puddles don't overlap."]]]],
+ ranged:["Ranged: spread 8 yards and push damage, it's a race",[["Spacing",["<strong>Spread 8 yards.</strong> One guide says 5, but the rest say 8."]],["Damage",["Push damage hard while you have Power Overwhelming.","Save cooldowns for the last 30% of its health."]],["Tears",["Kill Tears in separate spots so the puddles stay apart."]]]]}},
+
+{id:"amethrax",name:"Amethrax",short:"Amethyst giant",
+ head:"Swap on every Crystal Breaker, heal through Geode Pulse, and kill him before crystals fill the room",
+ intro:"A crystal giant in the amethyst room. He runs the same loop about once a minute, and each loop leaves two crystals that stay on the floor and burn anyone nearby. The room fills up, so the soft enrage is running out of space.",
+ facts:["2 tanks · 2 healers · 6 DPS (Method)","One phase","Kill in about 3.5 min","About 70% of logged pulls wipe"],
+ fix:"His swings do 25% less damage and Geode Pulse does 10% less.",
+ big:[["7,810","Crystal Breaker hit on the tank"],["+50%","next Breaker after Jagged Wounds"],["~1 min","per loop, two crystals each"],["45%","of all damage is Geode Pulse"]],
+ ab:[["Geode Pulse","1.9s cast. About 1,125 Arcane to the raid, then about 140–156 per second for 5s. Twice per loop.","Top everyone up first and heal through the ticks."],
+  ["Crystal Breaker","1s cast, frontal cone. About 7,810 Physical, a knockback, resets threat, and adds Jagged Wounds. Three per loop.","Tank with your back to a wall. The other tank taunts right away."],
+  ["Jagged Wounds","The next Crystal Breaker within 20s hits 50% harder.","Swap tanks."],
+  ["Amethyst Attunement / Expulsion","3s casts, one each per loop. Each spawns an Unstable Amethyst.","Move away from the new crystal."],
+  ["Unstable Amethyst","A crystal that stays and does about 625 Arcane per second to anyone near it.","Walk out; the tank drags him along the wall to free space."],
+  ["Amethyst Cleave","About 21,600 Physical split among those hit. Not cast in any logged kill.","Stay behind him."]],
+ steps:{t:"The loop",s:[["Geode Pulse"],["Geode Pulse"],["Attunement: crystal","k"],["Crystal Breaker"],["Crystal Breaker"],["Crystal Breaker"],["Expulsion: crystal","k"]],cap:"Repeats about once a minute. Two guides move the raid clockwise around the room each time a crystal spawns."},
+ extra:[["Before the pull",["One guide reports Frost Giants nearby joining the fight, with a Frost aura and a root that killed five players in a wipe at 8%. Clear or avoid them.","Arcane resistance helps against Geode Pulse."]]],
+ wipe:["Crystal Breaker killing a tank: the first death in 80 of 119 logged wipes.","A slow kill running out of clean floor.","Geode Pulse landing on a raid that isn't topped up.","Nearby Frost Giants pulled into the fight."],
+ roles:{
+ tank:["Tanks: back to the wall, swap on Breakers, taunt immediately",[["Positioning",["<strong>Tank at the room's edge with your back to a wall</strong>, so the knockback doesn't send you far.","When a crystal spawns, drag him along the wall to free space."]],["Swaps",["Breaker resets threat, so <strong>the other tank taunts immediately</strong>.","Guides differ on the pattern. The common one: swap after every Breaker, so one tank takes the first and third. Save a defensive for that third hit."]],["Late fight",["One guide says a single tank can carry the last ~40% with rotating defensives."]]]],
+ healer:["Healers: everyone full before each Geode Pulse, and spot-heal every Breaker",[["Geode Pulse",["<strong>Top up everyone before the first pulse</strong>, then heal through the 5 seconds of ticks.","Prayer of Healing and Chain Heal shine here."]],["Breakers",["Spot-heal the active tank after each Crystal Breaker. Call for potions when a pulse and a swap overlap."]]]],
+ melee:["Melee: stay behind him and out of the crystals",[["Positioning",["<strong>Stay behind him</strong>, out of the frontal cone and its knockback."]],["Crystals",["Walk away from each new crystal as the raid moves with the boss."]],["Damage",["Use cooldowns early. The room fills up, so a long fight gets harder."]]]],
+ ranged:["Ranged: move with the raid and push damage before room runs out",[["Positioning",["Stay behind the boss and move clockwise with the raid when crystals spawn."]],["Damage",["Push damage: a slow kill runs out of room."]]]]}},
+
+{id:"dellynar",name:"Del'lynar Songwood",short:"Behind the gate",locked:true,
+ head:"Not killed yet: an arcane caster with orbs, images, and a raid-wide stun",
+ intro:"Behind the Vord'anaar Prison door. No raid has reached him, so there are no tactics yet. These abilities come from the game files and may change. One developer expected it to take more than a week to open the door.",
+ facts:["Single boss","No phases described","0 kills as of 12 Dec"],
+ big:[["10 yd","from him and every image"],["5 yd","from a Runic Tempest carrier"],["12 s","raid-wide Time Stop"]],
+ ab:[["Arcane Orb","Flies at a target with 4 charges. Each player it touches takes damage and absorbs a charge; on arrival it hits the whole raid once per charge left. Each touch leaves Arcane Vulnerability for 30s.","Soak it in turns, rotating players."],
+  ["Time Stop","Stuns the whole raid for 12s.","Top everyone up before it."],
+  ["Inexorable Advance","He blinks across the room and blasts everyone within 10 yards of him and of each image.","Stay 10 yards from him and all images."],
+  ["Runic Tempest","A rune on one player for 12s that hurts everyone within 5 yards of them.","The carrier steps away from others."],
+  ["Overflowing Mana","Blasts leave arcane pools.","Leave pools at once."],
+  ["Astral Presence","His Arcane Images can't be damaged.","Don't attack them."],
+  ["Open Portal","5s cast. What comes through isn't in the data.","Unknown."]],
+ wipe:[],
+ roles:{
+ tank:["Tank: prep notes from game files",[["Expect",["He blinks around the room (Inexorable Advance). Be ready to pick him up wherever he lands, staying 10 yards from his images.","Open Portal may bring adds; nothing is known yet."]]]],
+ healer:["Healers: prep notes from game files",[["Expect",["<strong>Time Stop stuns everyone, healers included, for 12 seconds.</strong> Keep the raid high before it.","Arcane Orb soakers take damage and get Arcane Vulnerability; watch them."]]]],
+ melee:["Melee: prep notes from game files",[["Expect",["Stay 10 yards from him when he blinks, and from every image.","Don't hit the images; they can't be damaged."]]]],
+ ranged:["Ranged: prep notes from game files",[["Expect",["Rotate soaking Arcane Orbs, since each touch leaves a 30-second vulnerability.","If you carry Runic Tempest, step 5 yards from everyone."]]]]}},
+
+{id:"ravus",name:"Ravus and Darlissa",short:"Behind the gate",locked:true,
+ head:"Not killed yet: two linked bosses that charm players into fighting for them",
+ intro:"Behind the Vord'anaar Prison door. No raid has reached this fight, so there are no tactics yet. These abilities come from the game files and may change. Players are pulled toward the bosses, and anyone who reaches one is charmed and makes that boss stronger.",
+ facts:["Two linked bosses","No phases described","0 kills as of 12 Dec"],
+ big:[["40 yd","range of the pull toward the bosses"],["7","charmed players and a boss enrages"]],
+ ab:[["Eternal Bondage","Links the two. Game data suggests 100% of damage is shared (one health pool), but a similar link on Khalith turned out to be two bars.","Unconfirmed: watch both bars."],
+  ["Primal Attraction","Pulls players toward their \"soulmate\" boss from 40 yards. Anyone who reaches one becomes Love Crazed.","Resist the pull."],
+  ["Ravus Reverer / Darlissa Devotee","A charmed player becomes that boss's follower.","Unknown how to break it."],
+  ["Subjects","Each boss gains strength for every follower and enrages at 7 stacks.","Keep players from reaching them."],
+  ["Love Crazed","+50% attack speed and more damage until removed.","Unknown."],
+  ["Possibly also","Heartbreak (instant, 15 yards, kills a charmed target), Love Overwhelming (60s, +60% attack speed) and Passion Nova (2s cast, 30-yard Shadow blast). Not confirmed for this fight.","Unknown."]],
+ wipe:[],
+ roles:{
+ tank:["Tanks: prep notes from game files",[["Expect",["Two bosses, likely one each. Watch for charmed players with Love Crazed (+50% attack speed) hitting you or the healers."]]]],
+ healer:["Healers: prep notes from game files",[["Expect",["The pull covers 40 yards, so healers will be pulled in too. Charmed players may need to be healed or controlled; nothing is known yet."]]]],
+ melee:["Melee: prep notes from game files",[["Expect",["You start closest to the bosses, so watch for the pull and the charm. Each charmed player strengthens a boss."]]]],
+ ranged:["Ranged: prep notes from game files",[["Expect",["Fight the pull and stay away from the bosses. If damage is shared, split it however the raid decides."]]]]}},
+
+{id:"sonya",name:"Sonya Darkhallow",short:"Final boss",locked:true,
+ head:"Not killed yet: a shadow assassin with knives, knockbacks and pools",
+ intro:"Probably the final boss, behind the Vord'anaar Prison door. The game files call her encounter \"The Fallen Warden\", and she has been titled \"The Iron Raven\". No raid has reached her, so there are no tactics yet. These abilities come from the game files and may change.",
+ facts:["Final boss (probably)","No phases described","0 kills as of 12 Dec"],
+ big:[["30 yd","Shadow Wave knockback"],["15 s","Fan of Knives bleed"]],
+ ab:[["Fan of Knives","0.5s cast. Physical damage to everyone around her, then a bleed every 3s for 15s.","Expect to heal through bleeds."],
+  ["Shadowstep","Teleports next to a player, then sends a shadow wave at their spot.","Unknown."],
+  ["Shadow Barrage","3s cast. Shadow damage around her, a knockback, and a pool left behind.","Watch where you'll land."],
+  ["Shadow Pool","Left after Barrage; damages anyone standing in it.","Stay out."],
+  ["Shadow Wave","2s channel. Shadow damage within 30 yards and a knockback.","Position so the knockback is safe."],
+  ["Enveloping Shadows","3s cast. Shadow damage to the whole raid, then knives at one player's spot.","Move off the marked spot."],
+  ["Possibly also","Avatar of Vengeance (spell reflect), Spirits of Vengeance (invulnerable spirits attacking random players), Shadow Strike, Shadow Trap and Mark of the Raven. Not confirmed as hers.","Unknown."]],
+ wipe:[],
+ roles:{
+ tank:["Tank: prep notes from game files",[["Expect",["Knockbacks from Barrage and Shadow Wave: tank with your back to a wall. She teleports with Shadowstep, so expect to lose her."]]]],
+ healer:["Healers: prep notes from game files",[["Expect",["Fan of Knives bleeds and Enveloping Shadows hit everyone around her or the whole raid. Shadow Protection and Shadow resistance will likely help."]]]],
+ melee:["Melee: prep notes from game files",[["Expect",["Fan of Knives hits everyone around her, so melee take the most. Watch the knockbacks and stay out of pools."]]]],
+ ranged:["Ranged: prep notes from game files",[["Expect",["Shadow Wave reaches 30 yards. Move off the Enveloping Shadows knife spot when you're marked."]]]]}}
+];
+
+const R=["all","tank","healer","melee","ranged"];
+const RN={tank:"Tank",healer:"Healer",melee:"Melee DPS",ranged:"Ranged DPS"};
+const C={chillhowl:"#7fd6ff",tangleclaw:"#ffa45c",khalith:"#a3ef6f",well:"#4fe3d2",amethrax:"#d29bff",dellynar:"#82a9ff",ravus:"#ff8ab3",sonya:"#cfcfe8"};
+const V={chillhowl:"chillhowl",tangleclaw:"tangleclaw",khalith:"khalith",well:"sorrow",amethrax:"amethrax"};
+const st={b:"chillhowl",r:"all"};
+const $=id=>document.getElementById(id);
+const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const ini=n=>n.replace(/^(The|Elder)\s/,'').split(/\s|'/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('');
+
+$("sel").innerHTML=B.map((b,i)=>(i===5?`<div class="gate">${ic("lock")}Brooch of the Wardens</div>`:'')+`<button id="b-${b.id}" data-b="${b.id}" class="${b.locked?'lk':''}" style="--c:${C[b.id]}" aria-pressed="false"><span class="hex">${i+1}</span><span class="nm">${b.name}</span><small>${b.locked?"Locked":b.short}</small></button>`).join('');
+
+const emblem=b=>`<svg class="emb" viewBox="0 0 200 200" aria-hidden="true"><polygon points="100,6 182,53 182,147 100,194 18,147 18,53" fill="none" stroke="var(--ac)" stroke-width="3"/><polygon points="100,26 164,63 164,137 100,174 36,137 36,63" fill="color-mix(in srgb,var(--ac) 16%,#000)" stroke="var(--ac)" stroke-width="1.5" opacity=".9"/><text x="100" y="124" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="74" fill="var(--ac)">${ini(b.name)}</text>${b.locked?'<g transform="translate(86 140)" stroke="var(--ac)" stroke-width="2.5" fill="none"><rect x="2" y="10" width="24" height="16" rx="3"/><path d="M7 10V6a7 7 0 0 1 14 0v4"/></g>':''}</svg>`;
+
+const render=(b,i)=>{
+ let n=0;const T=(cls,html)=>`<section class="t ${cls}" style="--n:${n++}">${html}</section>`;
+ let h=T("hero s4",`<div><div class="chips"><span class="${b.locked?'lk':'k'}">${b.locked?'Not killed yet':'Boss '+(i+1)+' of 8'}</span>${b.facts.map(f=>`<span>${f}</span>`).join('')}</div><h2 class="d">${b.name}</h2><p class="lede">${b.head}</p><p>${b.intro}</p></div>${emblem(b)}`);
+ const v=V[b.id];if(v)h+=T("vid s4",`<h3>${ic("play")}Watch the fight</h3><video controls preload="none" playsinline poster="videos/${v}.jpg" src="videos/${v}.mp4" aria-label="${b.name} fight explainer video"></video>`);
+ h+=b.big.map(([v,s])=>T("stat",`<b>${v}</b><span>${s}</span>`)).join('');
+ if(b.fix)h+=T("note s2",`${ic("alert")}<p><strong>December 10 hotfix.</strong> ${b.fix}</p>`);
+ if(b.locked)h+=T("note v s2",`${ic("lock")}<p><strong>No kills yet.</strong> Abilities come from the game files, not a fight. The sources' damage numbers differ by about 30 times, so none are shown. Role advice is prep notes only.</p>`);
+ h+=b.ab.map(r=>T("ab"+(r[1].length>150?" s2":""),`<h4>${r[0]}</h4><p>${r[1]}</p><div class="do">${ic("check")}<span>${r[2]}</span></div>`)).join('');
+ if(b.tl){const{T:Tm,rows,cap}=b.tl;h+=T("s4",`<h3>${ic("loop")}The loop, first ${Tm} seconds</h3><div class="tl">${rows.map(([nm,c,s,e,d])=>{let o='';for(let t=s;t<Tm;t+=e)o+=`<em class="${c}" style="left:${t/Tm*100}%;width:${Math.max(d/Tm*100,1.6)}%"></em>`;return`<div class="row"><span>${nm}</span><div class="lane">${o}</div></div>`}).join('')}</div><div class="ax" aria-hidden="true"><span>0s</span><span>30s</span><span>60s</span><span>90s</span></div><p class="small">${cap}</p>`)}
+ if(b.steps)h+=T("s4",`<h3>${ic("loop")}${b.steps.t}</h3><div class="steps">${b.steps.s.map(([x,k])=>`<span class="${k||''}">${x}</span>`).join('<i>›</i>')}</div><p class="small">${b.steps.cap}</p>`);
+ for(const k of ["tank","healer","melee","ranged"]){const[t,cards]=b.roles[k];h+=T("role s2 "+k,`<h3>${ic(k)}${RN[k]}</h3><p class="rt">${t.replace(/^[^:]*:\s*(.)/,(m,c)=>c.toUpperCase())}</p>${cards.map(([hh,l])=>`<h4>${hh}</h4>${list(l)}`).join('')}`)}
+ if(b.wipe.length)h+=T("s2",`<h3>${ic("skull")}Common reasons for wipes</h3><ol>${b.wipe.map(w=>`<li>${w}</li>`).join('')}</ol>`);
+ for(const[t,l]of b.extra||[])h+=T("s2",`<h3>${ic("bolt")}${t}</h3>${list(l)}`);
+ return h};
+
+const show=()=>{
+ const i=Math.max(0,B.findIndex(x=>x.id===st.b)),b=B[i];
+ document.documentElement.style.setProperty("--ac",C[b.id]);
+ for(const x of B)$("b-"+x.id).setAttribute("aria-pressed",x.id===b.id);
+ for(const c of document.querySelectorAll(".chip"))c.setAttribute("aria-pressed",c.dataset.r===st.r);
+ $("nb").textContent=b.name;
+ $("out").dataset.r=st.r;
+ $("out").innerHTML=render(b,i);
+};
+const fromHash=()=>{
+ const h=location.hash.slice(1);
+ const b=B.find(x=>h.startsWith(x.id));
+ if(b){st.b=b.id;const r=h.slice(b.id.length+1);st.r=R.includes(r)?r:"all"}
+ else if(R.includes(h))st.r=h;
+ show()};
+const go=()=>{const h=st.b+"-"+st.r;if(location.hash.slice(1)!==h)history.replaceState(null,"","#"+h);show()};
+$("sel").addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;st.b=x.dataset.b;go()});
+$("roles").addEventListener("click",e=>{const x=e.target.closest(".chip");if(!x)return;st.r=x.dataset.r;go();$("out").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+window.addEventListener("hashchange",fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>

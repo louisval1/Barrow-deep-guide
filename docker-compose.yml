@@ -1,0 +1,7 @@
+services:
+  barrow-deeps:
+    build: .
+    image: barrow-deeps-guide
+    ports:
+      - "8080:80"
+    restart: unless-stopped
