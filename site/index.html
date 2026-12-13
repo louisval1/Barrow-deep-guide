@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-skin="codex" data-lay="codex" data-var="bleed" data-sel="fan">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WoW Forever raid companion</title>
-<meta name="claude:search" content="A boss-by-boss companion for the Barrow Deeps, a 10-player WoW Forever raid, covering all eight encounters from Chillhowl to Sonya Darkhallow. Pick a boss from a row of glowing hex badges, then watch its fight explainer video where there is one and read its key numbers, ability tiles, fight loop and tank, healer, melee and ranged advice laid out as a bento grid, with chips to focus on one role. It has a black game-UI look with big condensed headlines and a neon colour per boss.">
+<meta name="claude:search" content="A boss-by-boss companion for two WoW Forever raids, the 10-player Barrow Deeps and the 20-player Hyjal Summit. Pick a raid with a sliding switch, then pick a boss from a fanned hand of halftone poster cards. Each boss gets one rounded panel with its manga-style poster art showing through a dot screen behind a huge condensed title, its fight explainer video, key numbers, every ability with what to do about it, the fight loop, advice for tank, healer, melee and ranged, and common reasons for wipes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&family=Big+Shoulders+Display:wght@800;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#000;--tile:#111214;--tile2:#17191c;--line:#26292e;--ink:#f2f4f7;--dim:#a8afb9;--ac:#7fd6ff;--hot:#ff6b57;--vio:#b9a2ff}
 *{box-sizing:border-box;min-width:0}
@@ -96,6 +96,107 @@ footer a{color:var(--ac)}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.s4,.hero{grid-column:1/-1}}
 @media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.s2{grid-column:auto}.hero{grid-template-columns:minmax(0,1fr)}.emb{display:none}.tl .row{grid-template-columns:92px minmax(0,1fr)}.ax{margin-left:102px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ===== style options: shared ===== */
+#skins{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;display:flex;gap:4px;align-items:center;max-width:calc(100vw - 24px);overflow-x:auto;padding:6px;border-radius:999px;background:#141418;border:1px solid #3a3a44;box-shadow:0 10px 30px #0008;font:600 14px/1 system-ui,sans-serif;color:#fff}
+#skins span{padding:0 8px 0 12px;color:#aaa;flex:none}
+#skins button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;color:#ddd;font:inherit}
+#skins button:hover{background:#2a2a33}
+#skins button[aria-pressed=true]{background:#ff3d7f;color:#fff}
+html[data-skin] #sel .hex{clip-path:none;border-radius:50%;width:58px;height:58px}
+html[data-skin] .gate{border:0;border-radius:999px;width:auto;max-width:120px;padding:8px 12px;align-self:center;background:var(--tile2)}
+html[data-skin] .grid{align-items:start}
+html[data-skin] .ab .do{border-radius:16px}
+/* ===== new layouts: shared ===== */
+[data-lay] #out{display:block;padding-top:22px;padding-bottom:60px}
+[data-lay] .fx{display:flex;gap:12px;align-items:flex-start;margin:18px 0;padding:14px 18px;border-radius:22px;font-size:16px}
+[data-lay] .fx svg{color:var(--hot);width:22px;height:22px;margin-top:3px}
+[data-lay] .fx.v svg{color:var(--vio)}
+[data-lay] h5{margin:14px 0 6px;font-size:15px;color:var(--dim)}
+[data-lay] .rt{font-weight:700;margin:0 0 10px}
+[data-lay] .do{display:flex;gap:8px;font-weight:700}
+[data-lay] .do svg{color:var(--ac);margin-top:3px}
+[data-lay] video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:22px;margin:24px 0}
+[data-lay] .lp{margin:30px 0}
+[data-lay] .lp h4{display:flex;align-items:center;gap:8px;font-size:20px;margin:0 0 12px}
+[data-lay] .lp h4 svg{color:var(--ac)}
+
+/* 1 · Codex */
+.cx{background:var(--tile);border:1px solid var(--line);border-radius:40px;padding:clamp(22px,3.8vw,48px);box-shadow:0 40px 90px -50px color-mix(in srgb,var(--ac) 60%,transparent)}
+.cx-h{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
+.cx-h h2{font-size:clamp(54px,7vw,100px);line-height:.88;margin:6px 0 12px;color:#fff}
+.cx-k{margin:0;color:var(--ac);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.cx-h p{color:#d5dae1}.cx-h .lede{color:var(--ac)}
+.cx-h .chips{margin-top:14px}
+.cx-h video{margin:0;border-radius:26px}
+.cx-h .emb{justify-self:center}
+.cx-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 0;margin:34px 0 10px;padding:22px 0;border-block:1px solid var(--line)}
+.cx-s div{padding:0 22px;border-left:1px solid var(--line)}.cx-s div:first-child{border-left:0;padding-left:0}
+.cx-s b{display:block;font-size:clamp(42px,4.6vw,58px);line-height:.95;color:var(--ac)}
+.cx-s span{color:var(--dim);font-size:15px}
+.cx .fx{background:color-mix(in srgb,var(--hot) 11%,transparent)}
+.cx-t{font:32px/1 "Bebas Neue",sans-serif;margin:38px 0 6px;color:#fff;letter-spacing:.02em}
+.cx-a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;margin:0}
+.cx-a div{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.cx-a dt{font-weight:700;color:var(--ac);font-size:18px;margin-bottom:4px}
+.cx-a dd{margin:0 0 10px;color:#d5dae1;font-size:15px}
+.cx-a dd.do{color:#fff;margin:0}
+.cx-r{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+.cx-r h4,.cx-w h4{display:flex;align-items:center;gap:8px;font-size:19px;margin:0 0 8px;color:#fff}
+.cx-r h4 svg,.cx-w h4 svg{color:var(--ac)}
+.cx-w{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.cx-w:empty{display:none}
+@media(max-width:780px){.cx-h,.cx-a{grid-template-columns:minmax(0,1fr)}.cx-s div{border-left:0;padding-left:0}}
+
+/* ===== one bubble: round 2 ===== */
+.cx-art{display:none}
+[data-var] .cx-k{text-transform:none;letter-spacing:0;font-size:15px}
+.cx-th{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+
+/* 1 · Halftone bleed */
+[data-var=bleed] body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+[data-var=bleed] .cx{position:relative;overflow:hidden;background:#0d1014;border-color:#23272e;border-radius:46px}
+[data-var=bleed] .cx-art{display:block;position:absolute;top:0;right:0;width:min(62%,760px);height:min(640px,90vw);background:var(--art) 90% 45%/auto 210% no-repeat;opacity:1;
+ -webkit-mask-image:radial-gradient(circle,#000 52%,transparent 58%),radial-gradient(95% 100% at 100% 0,#000 25%,transparent 72%);-webkit-mask-size:6px 6px,100% 100%;-webkit-mask-composite:source-in;
+ mask-image:radial-gradient(circle,#000 52%,transparent 58%),radial-gradient(95% 100% at 100% 0,#000 25%,transparent 72%);mask-size:6px 6px,100% 100%;mask-composite:intersect}
+[data-var=bleed] .cx>*{position:relative}
+[data-var=bleed] .cx-art{position:absolute}
+[data-var=bleed] .cx-h{grid-template-columns:minmax(0,1fr)}
+[data-var=bleed] .cx-h>div{max-width:60ch;padding-top:clamp(20px,6vw,90px)}
+[data-var=bleed] .cx-h h2,[data-var=bleed] .cx-t,[data-var=bleed] .cx-s b{font-family:"Big Shoulders Display",sans-serif;font-weight:900;letter-spacing:-.01em}
+[data-var=bleed] .cx-h h2{font-size:clamp(68px,11vw,164px);line-height:.8;margin:8px 0 18px}
+[data-var=bleed] .cx-h .lede{font-size:clamp(20px,2.2vw,26px)}
+[data-var=bleed] .cx-h video{margin-top:8px}
+[data-var=bleed] .cx-s b{font-size:clamp(46px,5.5vw,70px)}
+[data-var=bleed] .cx-t{font-size:40px}
+
+/* ===== boss picker variations ===== */
+[data-sel] .top h1{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:clamp(42px,5vw,64px);letter-spacing:-.01em}
+[data-sel] #raids{position:relative;display:inline-flex;gap:0;margin-top:20px;padding:4px;border-radius:999px;background:#14171c}
+[data-sel] #raids::before{content:"";position:absolute;top:4px;bottom:4px;left:0;width:var(--w,0);transform:translateX(var(--x,0));border-radius:999px;background:#fff;transition:transform .45s cubic-bezier(.3,1.25,.4,1),width .45s}
+[data-sel] #raids button,[data-sel] #raids button:hover,[data-sel] #raids button[aria-pressed=true]{position:relative;z-index:1;background:none;border:0;color:#aeb4bd;font:800 19px/1 "Big Shoulders Display",sans-serif;letter-spacing:.01em;transition:color .3s}
+[data-sel] #raids button[aria-pressed=true]{color:#000}
+[data-sel] #sel{display:block;overflow:visible;padding:22px 0 20px}
+[data-sel] #sel button,[data-sel] #sel button:hover,[data-sel] #sel button[aria-pressed=true]{flex:none;padding:0;border:0;border-radius:0;background:none;text-align:left;gap:0;transition:none;color:inherit}
+[data-sel] #sel small{font-size:13px;color:var(--dim)}
+
+/* 4 · Fanned hand of cards */
+[data-sel] #sel .fan{display:flex;justify-content:center;padding:34px 0 10px}
+[data-sel] #sel .fc{position:relative;flex:none;width:128px;height:178px;margin:0 -24px;border-radius:22px;overflow:hidden;background:#14171c;box-shadow:0 0 0 2px #000,0 12px 30px -10px #000;transform-origin:50% 120%;z-index:var(--z);transform:translateY(var(--y)) rotate(calc(var(--o)*3.2deg));transition:transform .45s cubic-bezier(.3,1.3,.5,1),box-shadow .3s}
+[data-sel] #sel .fc::before{content:"";position:absolute;inset:0;background:var(--art,none) 88% 40%/auto 240% no-repeat;opacity:.55;transition:opacity .3s}
+[data-sel] #sel .fc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#000e);pointer-events:none}
+[data-sel] #sel .fc:hover{transform:translateY(calc(var(--y) - 16px)) rotate(calc(var(--o)*3.2deg));z-index:30}
+[data-sel] #sel .fc:hover::before,[data-sel] #sel .fc[aria-pressed=true]::before{opacity:1}
+[data-sel] #sel .fc[aria-pressed=true]{transform:translateY(-26px) rotate(0) scale(1.08);z-index:40;box-shadow:0 0 0 2px #000,0 0 0 5px var(--c),0 20px 40px -12px #000}
+[data-sel] #sel .fc-n{position:absolute;z-index:1;top:10px;left:12px;font:900 30px/1 "Big Shoulders Display",sans-serif;color:var(--c);text-shadow:0 2px 6px #000}
+[data-sel] #sel .fc.lk .fc-n{color:var(--dim)}
+[data-sel] #sel .fc-t{position:absolute;z-index:1;left:12px;right:10px;bottom:10px;display:flex;flex-direction:column}
+[data-sel] #sel .fc-t b{font:800 18px/1 "Big Shoulders Display",sans-serif}
+[data-sel] #sel .fc-t small{font-size:12px;color:#c9ced6}
+[data-sel] #sel .fc-g{position:absolute;z-index:1;top:10px;right:8px;max-width:70px;display:flex;align-items:center;gap:3px;padding:3px 7px;border-radius:999px;background:#000c;color:var(--vio);font-size:10px;font-weight:700;line-height:1.1}
+[data-sel] #sel .fc-g svg{width:11px;height:11px;flex:none}
+@media(max-width:900px){[data-sel] #sel .fc{width:96px;height:140px;margin:0 -30px}[data-sel] #sel .fc-t b{font-size:15px}[data-sel] #sel .fc-t small,[data-sel] #sel .fc-g{display:none}}
+@media(max-width:560px){[data-sel] #sel .fan{flex-wrap:wrap;gap:10px;padding-top:10px}[data-sel] #sel .fc,[data-sel] #sel .fc:hover{margin:0;width:calc(25% - 8px);transform:none}[data-sel] #sel .fc[aria-pressed=true]{transform:scale(1.04)}}
+
 </style>
 </head>
 <body>
@@ -607,8 +708,8 @@ const C={chillhowl:"#7fd6ff",tangleclaw:"#ffa45c",khalith:"#a3ef6f",well:"#4fe3d
 const V={chillhowl:"chillhowl",tangleclaw:"tangleclaw",khalith:"khalith",well:"sorrow",amethrax:"amethrax",bandalar:"bandalar","ancient-of-decay":"ancient-of-decay","time-lost-battalion":"time-lost-battalion","sylvestris-dusksong":"sylvestris-dusksong","old-gloomlurker":"old-gloomlurker","gharalis-the-abyssal":"gharalis-the-abyssal","kathris-the-haunted":"kathris-the-haunted","anara-chillwind":"anara-chillwind","elder-minderel":"elder-minderel","tracker-stillwind":"tracker-stillwind","council-of-thorns":"council-of-thorns","nythus-the-dreambound":"nythus-the-dreambound","the-wild-king":"the-wild-king"};
 // gates: index of the boss the label sits before → [locked?, label]
 const RAIDS={
- barrow:{name:"Barrow Deeps",sub:"Raid companion · 10 players · level 60 · checked 12 Dec 2026",B,gates:{5:[1,"Brooch of the Wardens"]}},
- hyjal:{name:"Hyjal Summit",sub:"Raid companion · 20 players · level 60 · checked 13 Dec 2026",B:H,gates:{1:[0,"Verdant Labyrinth"],4:[0,"Undergrove"],7:[0,"Southern Peaks"],10:[1,"Rootspire"]}}};
+ barrow:{name:"Barrow Deeps",sub:"10-player raid, level 60. Checked 12 Dec 2026.",B,gates:{5:[1,"Brooch of the Wardens"]}},
+ hyjal:{name:"Hyjal Summit",sub:"20-player raid, level 60. Checked 13 Dec 2026.",B:H,gates:{1:[0,"Verdant Labyrinth"],4:[0,"Undergrove"],7:[0,"Southern Peaks"],10:[1,"Rootspire"]}}};
 const st={raid:"barrow",b:"chillhowl",r:"all"};
 const $=id=>document.getElementById(id);
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -620,7 +721,7 @@ const drawSel=R0=>{$("rn").textContent=R0.name;$("rs").textContent=R0.sub;
  for(const f of document.querySelectorAll("footer [data-for]"))f.classList.toggle("on",f.dataset.for===st.raid);
  $("sel").innerHTML=R0.B.map((b,i)=>{const g=R0.gates[i];return(g?`<div class="gate${g[0]?'':' w'}">${g[0]?ic("lock"):''}${g[1]}</div>`:'')+`<button id="b-${b.id}" data-b="${b.id}" class="${b.locked?'lk':''}" style="--c:${C[b.id]}" aria-pressed="false"><span class="hex">${i+1}</span><span class="nm">${b.name}</span><small>${b.locked?"Locked":b.short}</small></button>`}).join('')};
 
-const emblem=b=>`<svg class="emb" viewBox="0 0 200 200" aria-hidden="true"><polygon points="100,6 182,53 182,147 100,194 18,147 18,53" fill="none" stroke="var(--ac)" stroke-width="3"/><polygon points="100,26 164,63 164,137 100,174 36,137 36,63" fill="color-mix(in srgb,var(--ac) 16%,#000)" stroke="var(--ac)" stroke-width="1.5" opacity=".9"/><text x="100" y="124" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="74" fill="var(--ac)">${ini(b.name)}</text>${b.locked?'<g transform="translate(86 140)" stroke="var(--ac)" stroke-width="2.5" fill="none"><rect x="2" y="10" width="24" height="16" rx="3"/><path d="M7 10V6a7 7 0 0 1 14 0v4"/></g>':''}</svg>`;
+const emblem=b=>`<svg class="emb" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94" fill="none" stroke="var(--ac)" stroke-width="3"/><circle cx="100" cy="100" r="76" fill="color-mix(in srgb,var(--ac) 16%,#000)" stroke="var(--ac)" stroke-width="1.5" opacity=".9"/><text x="100" y="124" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="74" fill="var(--ac)">${ini(b.name)}</text>${b.locked?'<g transform="translate(86 140)" stroke="var(--ac)" stroke-width="2.5" fill="none"><rect x="2" y="10" width="24" height="16" rx="3"/><path d="M7 10V6a7 7 0 0 1 14 0v4"/></g>':''}</svg>`;
 
 const render=(b,i,N)=>{
  let n=0;const T=(cls,html)=>`<section class="t ${cls}" style="--n:${n++}">${html}</section>`;
@@ -637,15 +738,72 @@ const render=(b,i,N)=>{
  for(const[t,l]of b.extra||[])h+=T("s2",`<h3>${ic("bolt")}${t}</h3>${list(l)}`);
  return h};
 
+const D={};
+const art=b=>V[b.id]?`videos/${V[b.id]}.jpg`:'';
+const vidEl=(b,c)=>{const v=V[b.id];return v?`<video class="${c}" controls preload="none" playsinline poster="videos/${v}.jpg" src="videos/${v}.mp4" aria-label="${b.name} fight explainer video"></video>`:''};
+const RK=()=>st.r==="all"?["tank","healer","melee","ranged"]:[st.r];
+const rt=t=>t.replace(/^[^:]*:\s*(.)/,(m,c)=>c.toUpperCase());
+const rcards=c=>c.map(([hh,l])=>`<h5>${hh}</h5>${list(l)}`).join('');
+const tag=(b,i,N)=>b.locked?'Not killed yet':'Boss '+(i+1)+' of '+N;
+const chipsN=b=>`<div class="chips">${b.facts.map(f=>`<span>${f}</span>`).join('')}</div>`;
+const statsN=(b,c)=>`<div class="${c}">${b.big.map(([v,s])=>`<div><b class="d">${v}</b><span>${s}</span></div>`).join('')}</div>`;
+const notesN=b=>(b.fix?`<p class="fx">${ic("alert")}<span><strong>December 10 hotfix.</strong> ${b.fix}</span></p>`:'')+(b.locked?`<p class="fx v">${ic("lock")}<span><strong>No kills yet.</strong> Abilities come from the game files, not a fight. Damage numbers are left out because the sources disagree. Role advice is prep notes only.</span></p>`:'');
+const stepsN=b=>b.steps?`<div class="lp"><h4>${ic("loop")}${b.steps.t}</h4><div class="steps">${b.steps.s.map(([x,k])=>`<span class="${k||''}">${x}</span>`).join('<i>›</i>')}</div><p class="small">${b.steps.cap}</p></div>`:'';
+const tlN=b=>{if(!b.tl)return'';const{T:Tm,rows,cap}=b.tl;return`<div class="lp"><h4>${ic("loop")}The loop, first ${Tm} seconds</h4><div class="tl">${rows.map(([nm,c,s,e,d])=>{let o='';for(let t=s;t<Tm;t+=e)o+=`<em class="${c}" style="left:${t/Tm*100}%;width:${Math.max(d/Tm*100,1.6)}%"></em>`;return`<div class="row"><span>${nm}</span><div class="lane">${o}</div></div>`}).join('')}</div><div class="ax" aria-hidden="true"><span>0s</span><span>30s</span><span>60s</span><span>90s</span></div><p class="small">${cap}</p></div>`};
+const roleSec=(b,k,tagName)=>{const[t,c]=b.roles[k];return`<${tagName||'section'}><h4>${ic(k)}${RN[k]}</h4><p class="rt">${rt(t)}</p>${rcards(c)}</${tagName||'section'}>`};
+const wipeSec=b=>(b.wipe.length?`<section><h4>${ic("skull")}Common reasons for wipes</h4><ol>${b.wipe.map(w=>`<li>${w}</li>`).join('')}</ol></section>`:'')+(b.extra||[]).map(([t,l])=>`<section><h4>${ic("bolt")}${t}</h4>${list(l)}</section>`).join('');
+
+/* 1 · Codex: everything in one bubble */
+D.codex=(b,i,N)=>`<article class="cx">
+<header class="cx-h"><div><p class="cx-k">${tag(b,i,N)}</p><h2 class="d">${b.name}</h2><p class="lede">${b.head}</p><p>${b.intro}</p>${chipsN(b)}</div>${vidEl(b,'cx-v')||emblem(b)}</header>
+${statsN(b,'cx-s')}${notesN(b)}
+<h3 class="cx-t">Abilities</h3>
+<dl class="cx-a">${b.ab.map(([n,w,d])=>`<div><dt>${n}</dt><dd>${w}</dd><dd class="do">${ic("check")}<span>${d}</span></dd></div>`).join('')}</dl>
+${stepsN(b)}${tlN(b)}
+<h3 class="cx-t">Your job</h3><div class="cx-r">${RK().map(k=>roleSec(b,k)).join('')}</div>
+<div class="cx-w">${wipeSec(b)}</div></article>`;
+
+/* One bubble: round 2 variations */
+const VAR=()=>document.documentElement.dataset.var;
+D.codex=(b,i,N)=>{const ck=VAR()==="checklist",p=art(b);
+return`<article class="cx">${p?`<div class="cx-art" style="--art:url('${p}')" aria-hidden="true"></div>`:''}
+<header class="cx-h"><div><p class="cx-k">${tag(b,i,N)}</p><h2 class="d">${b.name}</h2><p class="lede">${b.head}</p><p>${b.intro}</p>${chipsN(b)}</div>${vidEl(b,'cx-v')||emblem(b)}</header>
+${statsN(b,'cx-s')}${notesN(b)}
+<div class="cx-th"><h3 class="cx-t">Abilities</h3>${ck?`<p class="ck-n" aria-live="polite"><span id="ckn">0</span> of ${b.ab.length} counters learned<i><b id="ckb"></b></i></p>`:''}</div>
+<dl class="cx-a">${b.ab.map(([n,w,d])=>`<div><dt>${n}</dt><dd>${w}</dd><dd class="do">${ck?`<label><input type="checkbox" class="ck"><span>${d}</span></label>`:`${ic("check")}<span>${d}</span>`}</dd></div>`).join('')}</dl>
+${stepsN(b)}${tlN(b)}
+<h3 class="cx-t">Your job</h3><div class="cx-r">${RK().map(k=>roleSec(b,k)).join('')}</div>
+<div class="cx-w">${wipeSec(b)}</div></article>`};
+
+
+
+/* Boss picker variations */
+const VS=()=>document.documentElement.dataset.sel;
+const nm=b=>`<b>${b.name}</b><small>${b.locked?"Locked":b.short}</small>`;
+const artV=b=>art(b)?`--art:url('${art(b)}');`:'';
+const PICK={
+ fan:(R0,L)=>{const n=L.length;return`<div class="fan">${L.map((b,i)=>{const o=i-(n-1)/2,g=R0.gates[i];return`<button id="b-${b.id}" data-b="${b.id}" class="fc${b.locked?' lk':''}" style="--c:${C[b.id]};${artV(b)}--o:${o};--y:${(o*o*1.1).toFixed(1)}px;--z:${n-Math.abs(Math.round(o))}" aria-pressed="false">${g?`<span class="fc-g">${g[0]?ic("lock"):''}${g[1]}</span>`:''}<span class="fc-n">${i+1}</span><span class="fc-t">${nm(b)}</span></button>`}).join('')}</div>`}};
+const SEL=R0=>{
+ $("rn").textContent=R0.name;$("rs").textContent=R0.sub;
+ for(const x of document.querySelectorAll("#raids button"))x.setAttribute("aria-pressed",x.dataset.raid===st.raid);
+ for(const f of document.querySelectorAll("footer [data-for]"))f.classList.toggle("on",f.dataset.for===st.raid);
+ const p=document.querySelector("#raids [aria-pressed=true]");$("raids").style.cssText=`--x:${p.offsetLeft}px;--w:${p.offsetWidth}px`;
+ const L=R0.B,k=st.raid+VS(),s=$("sel");
+ if(s.dataset.k!==k){s.dataset.k=k;s.className="sel-"+VS();s.innerHTML=PICK[VS()](R0,L)}
+ const i=Math.max(0,L.findIndex(x=>x.id===st.b));s.style.setProperty("--s",i);
+ if(VS()==="pager"){const b=L[i],a=s.querySelectorAll(".pg-a");
+  a[0].dataset.b=(L[i-1]||{}).id||"";a[0].disabled=!i;a[1].dataset.b=(L[i+1]||{}).id||"";a[1].disabled=i===L.length-1;
+  const c=s.querySelector(".pg-c");c.style.cssText=`--c:${C[b.id]};${artV(b)}`;c.innerHTML=`<span class="pg-p"></span><span class="pg-n">${i+1}<small>of ${L.length}</small></span><span class="pg-t">${nm(b)}</span>`;c.classList.remove("go");void c.offsetWidth;c.classList.add("go")}};
+
 const show=()=>{
- const R0=RAIDS[st.raid],L=R0.B;drawSel(R0);
+ const R0=RAIDS[st.raid],L=R0.B;(VS()?SEL:drawSel)(R0);
  const i=Math.max(0,L.findIndex(x=>x.id===st.b)),b=L[i];
  document.documentElement.style.setProperty("--ac",C[b.id]);
  for(const x of L)$("b-"+x.id).setAttribute("aria-pressed",x.id===b.id);
  for(const c of document.querySelectorAll(".chip"))c.setAttribute("aria-pressed",c.dataset.r===st.r);
  $("nb").textContent=b.name;
  $("out").dataset.r=st.r;
- $("out").innerHTML=render(b,i,L.length);
+ $("out").innerHTML=(D[document.documentElement.dataset.lay]||render)(b,i,L.length);
 };
 const fromHash=()=>{
  const h=location.hash.slice(1);
