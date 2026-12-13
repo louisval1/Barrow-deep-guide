@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WoW Forever raid companion</title>
-<meta name="claude:search" content="A boss-by-boss companion for two WoW Forever raids, the 10-player Barrow Deeps and the 20-player Hyjal Summit. Pick a raid with a sliding switch, then pick a boss from a fanned hand of halftone poster cards. Each boss gets one rounded panel with its manga-style poster art showing through a dot screen behind a huge condensed title, its fight explainer video, key numbers, every ability with what to do about it, the fight loop, advice for tank, healer, melee and ranged, and common reasons for wipes.">
+<meta name="claude:search" content="A boss-by-boss companion for three WoW Forever raids: the 10-player Barrow Deeps, the 20-player Hyjal Summit and the 40-player Onyxia's Lair. Pick a raid with a sliding switch, then pick a boss from a fanned hand of halftone poster cards. Each boss gets one rounded panel with its manga-style poster art showing through a dot screen behind a huge condensed title, its fight explainer video, key numbers, every ability with what to do about it, the fight loop, advice for tank, healer, melee and ranged, and common reasons for wipes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&family=Big+Shoulders+Display:wght@800;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -279,6 +279,7 @@ html[data-skin] .ab .do{border-radius:16px}
 [data-sel] #sel .wing .fc-t b{font-size:16px}
 @media(max-width:900px){[data-sel] #sel .wing .fc{width:96px;height:140px;margin:0 -14px}}
 @media(max-width:560px){[data-sel] #sel .wings{display:flex;flex-wrap:wrap;gap:10px}[data-sel] #sel .wing,[data-sel] #sel .wing .fan{display:contents}[data-sel] #sel .wg-h{display:none}[data-sel] #sel .wing .fc{margin:0;width:calc(25% - 8px);height:140px}}
+@media(max-width:620px){#raids button,[data-sel] #raids button:hover,[data-sel] #raids button[aria-pressed=true]{white-space:nowrap;padding:0 11px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -297,7 +298,7 @@ html[data-skin] .ab .do{border-radius:16px}
  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
 </svg>
 <div class="wrap">
- <div id="raids" aria-label="Choose a raid"><button data-raid="barrow">Barrow Deeps</button><button data-raid="hyjal">Hyjal Summit</button></div>
+ <div id="raids" aria-label="Choose a raid"><button data-raid="barrow">Barrow Deeps</button><button data-raid="hyjal">Hyjal Summit</button><button data-raid="onyxia">Onyxia's Lair</button></div>
  <div class="top"><h1 class="d" id="rn"></h1><p id="rs"></p></div>
  <div id="sel" aria-label="Choose a boss"></div>
 </div>
@@ -311,6 +312,8 @@ html[data-skin] .ab .do{border-radius:16px}
 </div></div>
 <main class="wrap"><div class="grid" id="out" data-r="all" aria-live="polite"></div>
 <footer>
+ <div data-for="onyxia"><p><strong>About this guide:</strong> no guide has published WoW Forever damage numbers or timings for Onyxia yet, so this one gives what to do rather than how hard it hits. Skycoach says its strategy is based on Classic and may change; Method and Warcraft Tavern are the most Forever-specific. Overgear's guide wouldn't load.</p>
+ <p>Sources: <a href="https://www.method.gg/wow-forever/raids/onyxias-lair/onyxia">Method</a> · <a href="https://www.theclick.gg/wow-forever-onyxia-raid-guide/">The Click</a> · <a href="https://skycoach.gg/blog/wow-forever/articles/forever-onyxias-lair-raid-guide">Skycoach</a> · <a href="https://www.warcrafttavern.com/forever/guides/onyxias-lair/">Warcraft Tavern</a></p></div>
  <div data-for="hyjal"><p><strong>December 10 hotfix:</strong> every Hyjal Summit enemy does 25% less melee damage, plus the per-boss changes listed on each boss. Kill times and wipe rates come from logs made around the hotfix, so expect shorter fights. Where guides disagree, the page says so; damage numbers are approximate.</p>
  <p>Sources: <a href="https://talentsforever.com/raids/hyjal-summit/bandalar">Talents Forever</a> · <a href="https://umbralmarket.com/forever/guides/hyjal-summit/bandalar">Umbral Market</a> · <a href="https://www.method.gg/wow-forever/raids/hyjal-summit/bandalar">Method</a> · <a href="https://www.warcrafttavern.com/forever/guides/bandalar/">Warcraft Tavern</a></p></div>
  <div data-for="barrow"><p><strong>December 10 hotfix:</strong> enemies across the raid do 25% less melee damage (guides disagree on whether this covers every enemy or just the bosses), plus per-boss changes listed on each boss. Kill and wipe statistics come from logs made before the hotfix. Where guides disagree, the page says so; damage numbers are approximate.</p>
@@ -782,16 +785,44 @@ const H=[
  melee:["Melee: kill spirits, leave pools",[["Jobs",["<strong>Kill every Wild Spirit before it reaches its player.</strong>","Leave Assimilation pools at once.","Break tombs with area damage or Sapper Charges."]]]],
  ranged:["Ranged: spread, kite spirits, stack for tombs",[["Position",["Spread for Chain Lightning; stay out of melee for Savage Slam.","Stack when tombs go up so area damage breaks them.","<strong>Fixated by a spirit? Kite it through the boss.</strong>"]]]]}}
 ];
+const O=[
+{id:"onyxia",name:"Onyxia",short:"Black dragon",
+ head:"Tank her against the north wall, stay off her front and tail, spread for Fireballs while she flies, and break the fear when she lands.",
+ intro:"Onyxia is the only boss of Onyxia's Lair, under the Wyrmbog in Dustwallow Marsh. Every raider needs their own Drakefire Amulet in their bags to enter. The fight has three phases. On the ground she hits the front with Flame Breath and Cleave and the back with Tail Sweep. At 65% she takes off, throws Fireballs, sends Deep Breath across the room, and whelps pour in from the side caves. At 40% she lands, fears the raid with Bellowing Roar, and lava cracks erupt from the floor.",
+ facts:["2-4 tanks · 6-8 healers · about 30 DPS","Three phases","About 5-8 minute fight","Difficulty 2 of 5 (Method)"],
+ fix:"Blizzard says it tuned the difficulty and adjusted Deep Breath, but hasn't published the details. No guide gives damage numbers for WoW Forever yet.",
+ big:[["40","players, all with a Drakefire Amulet in their bags"],["65%","she takes flight and the whelps come"],["40%","she lands and fears the raid"],["8-10 yd","between players while she throws Fireballs"]],
+ ab:[["Flame Breath","Heavy Fire cone in front of her, on the ground.","Only the main tank stands in front. Turn her away from the raid."],
+ ["Cleave","Hits everyone in front of her and chains to players standing close by.","Keep her facing the wall, away from the raid."],
+ ["Tail Sweep","Heavy damage behind her with a knockback. It can throw players into the whelp eggs, which hatches more whelps.","Never stand behind her. Melee stand at her sides, between her front and back feet."],
+ ["Wing Buffet","Heavy frontal damage with a knockback.","Tank with your back to the north wall so you can't be thrown out of position."],
+ ["Knock Away","Knocks the tank back and cuts their threat by 25%.","A second tank holds second place on threat, so she turns to them and not the raid."],
+ ["Fireball","Phase 2. Hits her highest-threat player and anyone near them, and wipes that player's threat.","Spread 8-10 yards apart. Keep her on focus to see who she's aiming at."],
+ ["Deep Breath","Phase 2. Announced in chat. She breathes fire across the room in the direction she faces, doing massive damage to everyone in its path.","Get out of the line she faces: if she's north or south, run east or west; if east or west, run north or south."],
+ ["Whelps","Phase 2, more possible in phase 3. They hatch from eggs in the side caves and swarm the raid.","Off-tanks round them up; area damage kills them."],
+ ["Bellowing Roar","Phase 3. Fears everyone in the room, and lava cracks erupt at the same time.","Fear Ward, Tremor Totem, Berserker Rage or Divine Shield. Keep the tanks unfeared above all."],
+ ["Eruption","Phase 3. Lava cracks in the floor erupt with fire.","Stand between the cracks, never on them."]],
+ steps:{t:"The fight",s:[["Phase 1 (100-65%): tank on the north wall, raid at her sides, nuke her"],["Phase 2 (65-40%): spread, kill whelps, ranged do the damage","k"],["Dodge Deep Breath: get out of the line she faces","k"],["Phase 3 (40-0%): tanks take her back before anyone attacks","k"],["Break the fear and stand between the lava cracks"]],cap:"Health thresholds agree across all guides. No guide has published Forever-specific timings."},
+ extra:[["Where guides disagree",["Taunt: The Click says she can't be taunted; Warcraft Tavern says Classic's taunt immunity is gone in Forever.","Horde attunement start: The Click says Blood and Thunder from Warlord Goretooth in Kargath; Warcraft Tavern says Warlord's Command in the Badlands. Alliance starts with Dragonkin Menace.","Fire: Classic Onyxia was immune to Fire. Warcraft Tavern says Forever has no damage immunities.","Raid makeup: Method says 2-4 tanks and 6-8 healers; Skycoach 3 tanks and 10 healers; Warcraft Tavern 2-3 tanks and 8-12 healers."]],
+ ["Resistances and consumables",["Blizzard recommends Fire resistance, with no confirmed minimum.","Greater Fire Protection Potions for the tanks and anyone likely to be caught by Deep Breath.","Fear Ward and Tremor Totem for phase 3."]],
+ ["Before her",["Four Onyxian Warders guard the way in: elites with Cleave, Fire Nova, Flame Lash and Pierce Armor. Pull them one at a time; Fire Nova hurts most."]]],
+ wipe:["Players knocked into the whelp eggs by Tail Sweep, hatching a flood of whelps","Standing in the path of Deep Breath","DPS attacking in phase 3 before a tank has her back, so she turns on the raid","A feared tank, so she turns and cleaves the raid","The tank off the wall, so Wing Buffet throws them out of position"],
+ roles:{tank:["Tanks: hold her on the north wall and take her back when she lands",[["Main tank",["<strong>Back to the north wall</strong>, so Wing Buffet can't move you and Flame Breath hits only you.","Second tank holds second place on threat for each Knock Away."]],["Phase 2",["Off-tanks round up the whelps and keep them on you."]],["Phase 3",["<strong>Get her back fast when she lands</strong>, with cooldowns. Make sure you have Fear Ward or a Tremor Totem nearby."]]]],
+ healer:["Healers: save mana early, then heal through Fireballs and the landing",[["Phase 1",["Mostly tank healing. Save mana for later."]],["Phase 2",["Spread out yourselves. Heal the players hit by each Fireball.","Save emergency cooldowns for Deep Breath and the landing."]],["Phase 3",["Expect the fear to interrupt your casts, and Eruption damage on top. Keep the tanks topped first."]]]],
+ melee:["Melee: stay at her sides, never in front or behind",[["Positioning",["<strong>Stand at her sides, between her front and back feet</strong>, never in front or behind.","Tail Sweep can throw you into the eggs and hatch more whelps."]],["Phase 2",["Kill whelps while she's in the air."]],["Phase 3",["Wait until a tank has her back before attacking."]]]],
+ ranged:["Ranged: phase 2 is yours, but watch your threat",[["Phase 2",["This is your damage phase; save offensive cooldowns for it.","<strong>Spread 8-10 yards apart</strong> for Fireballs, and get out of Deep Breath's line."]],["Threat",["Don't climb to top threat before phase 3. When she lands, wait for the tanks."]]]]}}
+];
 
 const R=["all","tank","healer","melee","ranged"];
 const RN={tank:"Tank",healer:"Healer",melee:"Melee DPS",ranged:"Ranged DPS"};
-const C={chillhowl:"#7fd6ff",tangleclaw:"#ffa45c",khalith:"#a3ef6f",well:"#4fe3d2",amethrax:"#d29bff",dellynar:"#82a9ff",ravus:"#ff8ab3",sonya:"#cfcfe8",
+const C={onyxia:"#ff8a3d",chillhowl:"#7fd6ff",tangleclaw:"#ffa45c",khalith:"#a3ef6f",well:"#4fe3d2",amethrax:"#d29bff",dellynar:"#82a9ff",ravus:"#ff8ab3",sonya:"#cfcfe8",
  bandalar:"#9be36b","ancient-of-decay":"#c9b458","time-lost-battalion":"#ffb347","sylvestris-dusksong":"#6fa0ff","old-gloomlurker":"#7fd8c4","gharalis-the-abyssal":"#4fa8ff","kathris-the-haunted":"#c59bff","anara-chillwind":"#b8c4ff","elder-minderel":"#f0f4ff","tracker-stillwind":"#a6e3ff","council-of-thorns":"#ff7a8a","nythus-the-dreambound":"#3fe08a","the-wild-king":"#ffd34d"};
 const V={chillhowl:"chillhowl",tangleclaw:"tangleclaw",khalith:"khalith",well:"sorrow",amethrax:"amethrax",bandalar:"bandalar","ancient-of-decay":"ancient-of-decay","time-lost-battalion":"time-lost-battalion","sylvestris-dusksong":"sylvestris-dusksong","old-gloomlurker":"old-gloomlurker","gharalis-the-abyssal":"gharalis-the-abyssal","kathris-the-haunted":"kathris-the-haunted","anara-chillwind":"anara-chillwind","elder-minderel":"elder-minderel","tracker-stillwind":"tracker-stillwind","council-of-thorns":"council-of-thorns","nythus-the-dreambound":"nythus-the-dreambound","the-wild-king":"the-wild-king"};
 // gates: index of the boss the label sits before → [locked?, label]
 const RAIDS={
  barrow:{name:"Barrow Deeps",sub:"10-player raid, level 60. Checked 12 Dec 2026.",B,gates:{5:[1,"Brooch of the Wardens"]}},
- hyjal:{name:"Hyjal Summit",sub:"20-player raid, level 60. Checked 13 Dec 2026.",B:H,gates:{1:[0,"Verdant Labyrinth"],4:[0,"Undergrove"],7:[0,"Southern Peaks"],10:[1,"Rootspire"]}}};
+ hyjal:{name:"Hyjal Summit",sub:"20-player raid, level 60. Checked 13 Dec 2026.",B:H,gates:{1:[0,"Verdant Labyrinth"],4:[0,"Undergrove"],7:[0,"Southern Peaks"],10:[1,"Rootspire"]}},
+ onyxia:{name:"Onyxia's Lair",sub:"40-player raid, level 60. Checked 13 Dec 2026.",B:O,gates:{}}};
 const st={raid:"barrow",b:"chillhowl",r:"all"};
 const $=id=>document.getElementById(id);
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -922,6 +953,7 @@ $("sel").addEventListener("click",e=>{const x=e.target.closest("button");if(!x)r
 $("roles").addEventListener("click",e=>{const x=e.target.closest(".chip");if(x)pickRole(x.dataset.r,x)});
 window.addEventListener("hashchange",fromHash);
 fromHash();
+document.fonts.ready.then(show);
 }
 </script>
 </body>
