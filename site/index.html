@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="codex" data-lay="codex" data-var="bleed" data-sel="fan" data-rf="impact" data-hand="spot" >
+<html lang="en" data-skin="codex" data-lay="codex" data-var="bleed" data-sel="fan" data-rf="impact" data-hand="spot" data-brk="burst">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -292,6 +292,59 @@ html[data-skin] .ab .do{border-radius:16px}
 @keyframes rise{from{filter:brightness(0);transform:scale(1.08)}35%{filter:brightness(.25)}to{filter:none;transform:none}}
 @media(prefers-reduced-motion:reduce){.fc-ony{animation:none}}
 @media(max-width:560px){[data-sel] #sel .fc.solo,[data-sel] #sel .fc.solo:hover{width:100%;height:190px}}
+
+/* Onyxia breaks out of her card: the card face clips, the cut-outs don't */
+[data-brk][data-sel] #sel .fc.solo{overflow:visible;background:none;z-index:6}
+[data-brk][data-sel] #sel{position:relative;z-index:6;margin-bottom:-12px}[data-brk][data-sel].stuck #sel{z-index:4}
+[data-brk] .fc.solo .fc-ony{z-index:1;border-radius:inherit;overflow:hidden}
+[data-brk][data-sel] #sel .fc.solo::after{z-index:2;border-radius:inherit}
+[data-brk] .fc.solo .fc-t{z-index:4}
+.tear{display:none;position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;clip-path:polygon(22% 0,25% 18%,30% 9%,34% 30%,39% 16%,44% 40%,50% 22%,56% 40%,61% 16%,66% 30%,70% 9%,75% 18%,78% 0);background:url("videos/onyxia-breakout.webp") 50% 57.9%/124% auto no-repeat;animation:lunge .9s .25s cubic-bezier(.2,1.3,.4,1) both}
+.tear::before{content:"";position:absolute;left:20%;right:20%;top:-10%;height:60%;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 55%,#ff6a3dbb,#ff2d3d44 45%,transparent 72%);filter:blur(4px);animation:flare 2.4s ease-in-out infinite alternate}
+@keyframes flare{to{opacity:.55}}
+.brk,.tal{display:none;position:absolute;pointer-events:none;background:center/100% 100% no-repeat}
+.brk{background-image:url("videos/onyxia-breakout.webp");width:124%;aspect-ratio:1672/941;left:-12%;bottom:-29.4%;z-index:3;animation:lunge .9s .25s cubic-bezier(.2,1.3,.4,1) both}
+.tal{background-image:url("videos/onyxia-talons.webp");width:62%;aspect-ratio:1672/941;left:19%;top:55%;z-index:3;-webkit-mask:linear-gradient(transparent 28%,#000 52%);mask:linear-gradient(transparent 28%,#000 52%);filter:drop-shadow(0 0 10px #ff2d3d88);animation:grab .8s .9s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes lunge{from{transform:translateY(16%) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes grab{from{transform:translateY(-30%);opacity:0}to{transform:none;opacity:1}}
+/* A burst out and C torn frame: the whole dragon leans out over a lair backdrop */
+[data-brk=burst] .brk,[data-brk=torn] .brk{display:block}
+[data-brk=burst] .fc.solo .fc-ony,[data-brk=torn] .fc.solo .fc-ony{background:radial-gradient(ellipse 60% 70% at 50% 40%,#ff2d3d33,transparent 70%),url("videos/onyxia-lair.jpg") center/cover;animation:none}
+[data-brk=burst][data-sel] #sel .fan,[data-brk=torn][data-sel] #sel .fan{padding-top:120px}
+[data-brk=burst][data-sel] #sel .fc.solo,[data-brk=torn][data-sel] #sel .fc.solo{height:auto;aspect-ratio:560/230}
+[data-brk=burst] .fc.solo .fc-t,[data-brk=torn] .fc.solo .fc-t{clip-path:inset(50%);width:1px;height:1px}
+[data-brk=burst] .fc.solo .fc-t,[data-brk=torn] .fc.solo .fc-t{left:0;right:0;bottom:-2px;align-items:center;text-align:center}
+[data-brk=burst] .fc.solo .fc-t b,[data-brk=torn] .fc.solo .fc-t b{text-shadow:0 0 14px #ff2d3d,0 2px 0 #000,0 0 3px #000}
+[data-brk=burst] .fc.solo .fc-t small,[data-brk=torn] .fc.solo .fc-t small{display:none}
+/* C torn frame: the top of the card is ripped open where she pushes through */
+[data-brk=torn] .fc.solo .fc-ony{clip-path:polygon(0 0,22% 0,25% 18%,30% 9%,34% 30%,39% 16%,44% 40%,50% 22%,56% 40%,61% 16%,66% 30%,70% 9%,75% 18%,78% 0,100% 0,100% 100%,0 100%)}
+[data-brk=torn][data-sel] #sel .fc.solo::after{clip-path:polygon(0 0,22% 0,25% 18%,30% 9%,34% 30%,39% 16%,44% 40%,50% 22%,56% 40%,61% 16%,66% 30%,70% 9%,75% 18%,78% 0,100% 0,100% 100%,0 100%);box-shadow:inset 0 0 0 3px #ff3b47,inset 0 0 30px #ff2d3daa}
+[data-brk=torn] .fc.solo .brk:not(.brk2){filter:brightness(.55) saturate(1.1)}
+[data-brk=torn] .fc.solo .tear{display:block}
+[data-brk=torn][data-sel] #sel .fc.solo{box-shadow:0 0 0 2px #000,0 -30px 90px -10px #ff2d3daa,0 0 70px -6px #ff2d3d}
+[data-brk=torn] .fc.solo::before{display:block!important;content:"";position:absolute;z-index:2;left:24%;right:24%;top:-14%;height:44%;background:radial-gradient(ellipse at 50% 60%,#ff5a3dcc,#ff2d3d55 40%,transparent 70%);opacity:1;filter:blur(6px)}
+/* B lurking grip: the card stays dark; only her talons come out from behind it and grip the menu */
+[data-brk=grip] .tal{display:block}
+
+/* two layers: inside the frame she lurks in shadow; what crosses the frame is lit and in front of it */
+[data-brk=burst] .fc.solo .brk:not(.brk2),[data-brk=torn] .fc.solo .brk:not(.brk2){filter:brightness(.42) saturate(.9)}
+.brk2{z-index:5;--m:linear-gradient(#000 0 0);
+ -webkit-mask:var(--m) 0 100%/34% 34% no-repeat,var(--m) 100% 100%/34% 34% no-repeat,var(--m) 50% 57.95%/80.65% 58.84% no-repeat,var(--m);-webkit-mask-composite:source-over,source-over,xor;
+ mask:var(--m) 0 100%/34% 34% no-repeat,var(--m) 100% 100%/34% 34% no-repeat,var(--m) 50% 57.95%/80.65% 58.84% no-repeat,var(--m);mask-composite:add,add,exclude}
+[data-brk=burst][data-sel] #sel .fc.solo::after,[data-brk=torn][data-sel] #sel .fc.solo::after{z-index:4;background:none;box-shadow:inset 0 0 0 2px #ff3b47,inset 0 0 26px #ff2d3d88}
+
+/* A, frameless: no card face, no border; the dragon alone, as wide as the page allows, ledge = card bottom */
+[data-brk=burst][data-sel] #sel .fc.solo,[data-brk=burst][data-sel] #sel .fc.solo:hover,[data-brk=burst][data-sel] #sel .fc.solo[aria-pressed=true]{width:min(100%,var(--dw,1100px));height:auto;aspect-ratio:var(--da,1672/781);background:none;box-shadow:none;transform:none;border-radius:0}
+[data-brk=burst] .fc.solo .fc-ony,[data-brk=burst] .fc.solo .brk2,[data-brk=burst][data-sel] #sel .fc.solo::after{display:none}
+/* full-wingspan art: chest ends at 78% of its height (= card bottom), claw tips at ~91% */
+[data-brk=burst]{--dw:1240px;--da:1942/631;--db:-28.2%}
+[data-brk=burst] .fc.solo .brk:not(.brk2){background-image:url("videos/onyxia-breakout-wide.webp");aspect-ratio:1942/809;filter:none;width:100%;left:0;bottom:var(--db);--m:linear-gradient(#000 0 0);
+ -webkit-mask:linear-gradient(#000 68%,transparent 79%),var(--m) 28.4% 100%/19% 45% no-repeat,var(--m) 71.25% 100%/20% 45% no-repeat;
+ mask:linear-gradient(#000 68%,transparent 79%),var(--m) 28.4% 100%/19% 45% no-repeat,var(--m) 71.25% 100%/20% 45% no-repeat}
+[data-brk=burst][data-sel] #sel .fan{padding-top:0;padding-bottom:max(10px,calc(min(100%,var(--dw))*.0542 - 28px))}
+[data-brk=burst][data-sel] #sel .fc.solo:focus-visible{outline:2px solid #ff3b47;outline-offset:6px}
+@media(prefers-reduced-motion:reduce){.brk,.tal,.tear::before{animation:none}}
+@media(max-width:560px){[data-brk=torn][data-sel] #sel .fan{padding-top:70px}[data-brk=burst][data-sel] #sel .fc.solo,[data-brk=torn][data-sel] #sel .fc.solo{height:auto}#sel{overflow-x:clip}}
 </style>
 </head>
 <body>
@@ -911,7 +964,7 @@ const FOC={onyxia:[.72,.5],amethrax:[.64,.45],"anara-chillwind":[.63,.5],"ancien
 // card shows ~1/3.46 of the poster width at 140% height; y kept low enough to crop out the poster title
 const focV=b=>{const[x,y]=FOC[b.id]||[.7,.5],v=Math.max(y,.56);return`--fx:${Math.round((x*3.46-.5)/2.46*100)}%;--fy:${Math.round(Math.min(1,(v*1.4-.5)/.4)*100)}%;`};
 const PICK={
- fan:(R0,L)=>{const n=L.length,card=(b,i,o,g)=>{return`<button id="b-${b.id}" data-b="${b.id}" class="fc${b.locked?' lk':''}${n===1?' solo':art(b)?'':' ph'}" style="--c:${C[b.id]};${artV(b)}${focV(b)}--o:${o};--y:${(o*o*1.1).toFixed(1)}px;--z:${n-Math.abs(Math.round(o))}" aria-pressed="false">${g?`<span class="fc-g">${g[0]?ic("lock"):''}${g[1]}</span>`:''}<span class="fc-n">${i+1}</span>${n===1?'<span class="fc-ony" aria-hidden="true"></span>':art(b)?'':`<span class="fc-ph" aria-hidden="true">${ini(b.name)}</span>`}<span class="fc-t">${nm(b)}</span></button>`};
+ fan:(R0,L)=>{const n=L.length,card=(b,i,o,g)=>{return`<button id="b-${b.id}" data-b="${b.id}" class="fc${b.locked?' lk':''}${n===1?' solo':art(b)?'':' ph'}" style="--c:${C[b.id]};${artV(b)}${focV(b)}--o:${o};--y:${(o*o*1.1).toFixed(1)}px;--z:${n-Math.abs(Math.round(o))}" aria-pressed="false">${g?`<span class="fc-g">${g[0]?ic("lock"):''}${g[1]}</span>`:''}<span class="fc-n">${i+1}</span>${n===1?'<span class="fc-ony" aria-hidden="true"></span><span class="brk" aria-hidden="true"></span><span class="brk brk2" aria-hidden="true"></span><span class="tear" aria-hidden="true"></span><span class="tal" aria-hidden="true"></span>':art(b)?'':`<span class="fc-ph" aria-hidden="true">${ini(b.name)}</span>`}<span class="fc-t">${nm(b)}</span></button>`};
  if(document.documentElement.dataset.hand!=="wings"||n<=8)return`<div class="fan">${L.map((b,i)=>card(b,i,i-(n-1)/2,R0.gates[i])).join('')}</div>`;
  const cut=[0,...Object.keys(R0.gates).map(Number)],W=cut.map((c,k)=>[R0.gates[c],L.slice(c,cut[k+1]).map((b,j)=>c+j)]);
  return`<div class="wings">${W.map(([g,ix])=>`<div class="wing">${g?`<p class="wg-h">${g[0]?ic("lock"):''}${g[1]}</p>`:`<p class="wg-h">&nbsp;</p>`}<div class="fan">${ix.map(i=>card(L[i],i,i-ix[0]-(ix.length-1)/2,0)).join('')}</div></div>`).join('')}</div>`}};
@@ -965,6 +1018,7 @@ $("sel").addEventListener("click",e=>{const x=e.target.closest("button");if(!x)r
 $("roles").addEventListener("click",e=>{const x=e.target.closest(".chip");if(x)pickRole(x.dataset.r,x)});
 window.addEventListener("hashchange",fromHash);
 fromHash();
+{const bar=document.querySelector('.bar');addEventListener('scroll',()=>document.documentElement.classList.toggle('stuck',bar.getBoundingClientRect().top<=0),{passive:true})}
 document.fonts.ready.then(show);
 }
 </script>
