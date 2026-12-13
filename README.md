@@ -1,4 +1,4 @@
-# Barrow Deeps raid companion
+# Wow Forever Raid companion guide
 
 A static site served by nginx.
 
