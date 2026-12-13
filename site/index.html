@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="codex" data-lay="codex" data-var="bleed" data-sel="fan" data-rf="impact" data-hand="spot">
+<html lang="en" data-skin="codex" data-lay="codex" data-var="bleed" data-sel="fan" data-rf="impact" data-hand="spot" >
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -280,6 +280,18 @@ html[data-skin] .ab .do{border-radius:16px}
 @media(max-width:900px){[data-sel] #sel .wing .fc{width:96px;height:140px;margin:0 -14px}}
 @media(max-width:560px){[data-sel] #sel .wings{display:flex;flex-wrap:wrap;gap:10px}[data-sel] #sel .wing,[data-sel] #sel .wing .fan{display:contents}[data-sel] #sel .wg-h{display:none}[data-sel] #sel .wing .fc{margin:0;width:calc(25% - 8px);height:140px}}
 @media(max-width:620px){#raids button,[data-sel] #raids button:hover,[data-sel] #raids button[aria-pressed=true]{white-space:nowrap;padding:0 11px;font-size:17px}}
+
+/* one-boss raid card: wide, Onyxia glaring out in red, lit up from the dark when the raid opens */
+[data-sel] #sel .fc.solo{width:min(560px,100%);height:300px;margin:0;border-radius:26px;background:#000;box-shadow:0 0 0 2px #000,0 0 0 3px #ff2d3d66,0 20px 70px -10px #ff2d3d88}
+[data-sel] #sel .fc.solo::before{display:none}
+[data-sel] #sel .fc.solo::after{background:linear-gradient(transparent 60%,#000e)}
+[data-sel] #sel .fc.solo[aria-pressed=true]{transform:translateY(-8px);box-shadow:0 0 0 2px #000,0 0 0 4px #ff2d3d,0 0 80px -6px #ff2d3d}
+[data-sel] #sel .fc.solo .fc-n{display:none}
+[data-sel] #sel .fc.solo .fc-t b{font-size:34px;color:#fff;text-shadow:0 0 14px #ff2d3d,0 0 2px #000}
+.fc-ony{position:absolute;inset:0;background:url("videos/onyxia-card.jpg") 50% 30%/cover no-repeat;animation:rise 1.6s cubic-bezier(.3,0,.2,1) both}
+@keyframes rise{from{filter:brightness(0);transform:scale(1.08)}35%{filter:brightness(.25)}to{filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.fc-ony{animation:none}}
+@media(max-width:560px){[data-sel] #sel .fc.solo,[data-sel] #sel .fc.solo:hover{width:100%;height:190px}}
 </style>
 </head>
 <body>
@@ -899,7 +911,7 @@ const FOC={onyxia:[.72,.5],amethrax:[.64,.45],"anara-chillwind":[.63,.5],"ancien
 // card shows ~1/3.46 of the poster width at 140% height; y kept low enough to crop out the poster title
 const focV=b=>{const[x,y]=FOC[b.id]||[.7,.5],v=Math.max(y,.56);return`--fx:${Math.round((x*3.46-.5)/2.46*100)}%;--fy:${Math.round(Math.min(1,(v*1.4-.5)/.4)*100)}%;`};
 const PICK={
- fan:(R0,L)=>{const n=L.length,card=(b,i,o,g)=>{return`<button id="b-${b.id}" data-b="${b.id}" class="fc${b.locked?' lk':''}${art(b)?'':' ph'}" style="--c:${C[b.id]};${artV(b)}${focV(b)}--o:${o};--y:${(o*o*1.1).toFixed(1)}px;--z:${n-Math.abs(Math.round(o))}" aria-pressed="false">${g?`<span class="fc-g">${g[0]?ic("lock"):''}${g[1]}</span>`:''}<span class="fc-n">${i+1}</span>${art(b)?'':`<span class="fc-ph" aria-hidden="true">${ini(b.name)}</span>`}<span class="fc-t">${nm(b)}</span></button>`};
+ fan:(R0,L)=>{const n=L.length,card=(b,i,o,g)=>{return`<button id="b-${b.id}" data-b="${b.id}" class="fc${b.locked?' lk':''}${n===1?' solo':art(b)?'':' ph'}" style="--c:${C[b.id]};${artV(b)}${focV(b)}--o:${o};--y:${(o*o*1.1).toFixed(1)}px;--z:${n-Math.abs(Math.round(o))}" aria-pressed="false">${g?`<span class="fc-g">${g[0]?ic("lock"):''}${g[1]}</span>`:''}<span class="fc-n">${i+1}</span>${n===1?'<span class="fc-ony" aria-hidden="true"></span>':art(b)?'':`<span class="fc-ph" aria-hidden="true">${ini(b.name)}</span>`}<span class="fc-t">${nm(b)}</span></button>`};
  if(document.documentElement.dataset.hand!=="wings"||n<=8)return`<div class="fan">${L.map((b,i)=>card(b,i,i-(n-1)/2,R0.gates[i])).join('')}</div>`;
  const cut=[0,...Object.keys(R0.gates).map(Number)],W=cut.map((c,k)=>[R0.gates[c],L.slice(c,cut[k+1]).map((b,j)=>c+j)]);
  return`<div class="wings">${W.map(([g,ix])=>`<div class="wing">${g?`<p class="wg-h">${g[0]?ic("lock"):''}${g[1]}</p>`:`<p class="wg-h">&nbsp;</p>`}<div class="fan">${ix.map(i=>card(L[i],i,i-ix[0]-(ix.length-1)/2,0)).join('')}</div></div>`).join('')}</div>`}};
