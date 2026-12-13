@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barrow Deeps raid companion</title>
+<title>WoW Forever raid companion</title>
 <meta name="claude:search" content="A boss-by-boss companion for the Barrow Deeps, a 10-player WoW Forever raid, covering all eight encounters from Chillhowl to Sonya Darkhallow. Pick a boss from a row of glowing hex badges, then watch its fight explainer video where there is one and read its key numbers, ability tiles, fight loop and tank, healer, melee and ranged advice laid out as a bento grid, with chips to focus on one role. It has a black game-UI look with big condensed headlines and a neon colour per boss.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,6 +16,13 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 button{cursor:pointer;font:inherit;color:inherit}
 button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 .wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+#raids{display:flex;gap:6px;padding-top:20px}
+#raids button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--tile);color:var(--dim);font:20px/1 "Bebas Neue",sans-serif;letter-spacing:.04em}
+#raids button:hover{border-color:var(--ink);color:var(--ink)}
+#raids button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#000}
+footer [data-for]{display:none}
+footer [data-for].on{display:block}
+.gate.w{color:var(--dim);border-color:var(--line)}
 .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-top:24px}
 .top h1{font-size:clamp(34px,4.5vw,48px);line-height:1;margin:0}
 .top p{margin:0;color:var(--dim);font-size:15px}
@@ -107,7 +114,8 @@ footer a{color:var(--ac)}
  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
 </svg>
 <div class="wrap">
- <div class="top"><h1 class="d">Barrow Deeps</h1><p>Raid companion · 10 players · level 60 · checked 12 Dec 2026</p></div>
+ <div id="raids" aria-label="Choose a raid"><button data-raid="barrow">Barrow Deeps</button><button data-raid="hyjal">Hyjal Summit</button></div>
+ <div class="top"><h1 class="d" id="rn"></h1><p id="rs"></p></div>
  <div id="sel" aria-label="Choose a boss"></div>
 </div>
 <div class="bar"><div class="wrap" id="roles">
@@ -120,8 +128,10 @@ footer a{color:var(--ac)}
 </div></div>
 <main class="wrap"><div class="grid" id="out" data-r="all" aria-live="polite"></div>
 <footer>
- <p><strong>December 10 hotfix:</strong> enemies across the raid do 25% less melee damage (guides disagree on whether this covers every enemy or just the bosses), plus per-boss changes listed on each boss. Kill and wipe statistics come from logs made before the hotfix. Where guides disagree, the page says so; damage numbers are approximate.</p>
- <p>Sources: <a href="https://talentsforever.com/raids/barrow-deeps/chillhowl">TalentsForever</a> · <a href="https://umbralmarket.com/forever/guides/barrow-deeps">Umbral Market</a> · <a href="https://www.method.gg/wow-forever/raids/the-barrow-deeps">Method</a> · <a href="https://www.neverff.com/wow-forever/raids/barrow-deeps">NeverFF</a> · <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-raids-overview/">ConquestCapped</a> · <a href="https://www.mmowire.com/wow-forever/wow-forever-chillhowl-boss-guide">MMOWire</a> · <a href="https://warcraft.wiki.gg/wiki/Barrow_Deeps_(instance)">Warcraft Wiki</a></p>
+ <div data-for="hyjal"><p><strong>December 10 hotfix:</strong> every Hyjal Summit enemy does 25% less melee damage, plus the per-boss changes listed on each boss. Kill times and wipe rates come from logs made around the hotfix, so expect shorter fights. Where guides disagree, the page says so; damage numbers are approximate.</p>
+ <p>Sources: <a href="https://talentsforever.com/raids/hyjal-summit/bandalar">Talents Forever</a> · <a href="https://umbralmarket.com/forever/guides/hyjal-summit/bandalar">Umbral Market</a> · <a href="https://www.method.gg/wow-forever/raids/hyjal-summit/bandalar">Method</a> · <a href="https://www.warcrafttavern.com/forever/guides/bandalar/">Warcraft Tavern</a></p></div>
+ <div data-for="barrow"><p><strong>December 10 hotfix:</strong> enemies across the raid do 25% less melee damage (guides disagree on whether this covers every enemy or just the bosses), plus per-boss changes listed on each boss. Kill and wipe statistics come from logs made before the hotfix. Where guides disagree, the page says so; damage numbers are approximate.</p>
+ <p>Sources: <a href="https://talentsforever.com/raids/barrow-deeps/chillhowl">TalentsForever</a> · <a href="https://umbralmarket.com/forever/guides/barrow-deeps">Umbral Market</a> · <a href="https://www.method.gg/wow-forever/raids/the-barrow-deeps">Method</a> · <a href="https://www.neverff.com/wow-forever/raids/barrow-deeps">NeverFF</a> · <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-raids-overview/">ConquestCapped</a> · <a href="https://www.mmowire.com/wow-forever/wow-forever-chillhowl-boss-guide">MMOWire</a> · <a href="https://warcraft.wiki.gg/wiki/Barrow_Deeps_(instance)">Warcraft Wiki</a></p></div>
 </footer></main>
 <script>
 {
@@ -290,23 +300,331 @@ const B=[
  ranged:["Ranged: prep notes from game files",[["Expect",["Shadow Wave reaches 30 yards. Move off the Enveloping Shadows knife spot when you're marked."]]]]}}
 ];
 
+// Hyjal Summit boss data (WoW Forever, 20 players). Researched 13 Dec 2026 from Talents Forever, Umbral Market, Method and Warcraft Tavern.
+const H=[
+{id:"bandalar",name:"Bandalar",short:"Summit Guardian",
+ head:"Face him away from the raid, drag every Treant wave onto him, and run 10+ yards out when Heaven's Wrath marks you.",
+ intro:"Bandalar, the Summit Guardian, is the first boss of Hyjal Summit. It is one phase on a predictable timer: a frontal cone for the tank, roots and explosions for the raid, and a Treant wave about once a minute. Every melee swing costs Nature damage through Thorns Aura, so ranged should carry most of the boss damage.",
+ facts:["2-3 tanks · 4-5 healers · 12-14 DPS","One phase","About 3:09 kill","63% of pulls wipe"],
+ fix:"Boss and Treant health about 20% lower, and Thorns Aura does 15% less damage.",
+ big:[["3","players marked by each Heaven's Wrath; each runs 10+ yards from everyone"],["146","Nature damage per melee swing from Thorns Aura, about half of all damage"],["15 yd","Wild Slash frontal cone: only the tank stands in front"],["1 min","between Treant waves, the first at about 20 seconds"]],
+ ab:[["Thorns Aura","Passive. Everyone who hits him in melee takes about 146 Nature per swing, all fight, tanks included. The biggest single damage source in the fastest kills.","Heal melee through it. Bring only as much melee as healers can carry; ranged do most of the boss damage."],
+ ["Wild Slash","1-second cast. About 5,300 Nature to everyone in a 15-yard cone in front of him, roughly every 20 seconds.","Tank turns him away from the raid. Nobody else stands in front. Tank uses a cooldown if low before the cast."],
+ ["Heaven's Wrath","2-second cast that marks three players and can't be dispelled. About 5 seconds later each explodes for about 3,000 Nature to themselves and everyone within 10 yards. First at about 48 seconds, then about every minute.","Marked players run 10+ yards from everyone, including each other. Everyone else is pre-spread about 10 yards apart."],
+ ["Entangling Roots","3-second cast that roots several players for 9 seconds, a few seconds before Heaven's Wrath. Magic, so it can be dispelled.","Paladins and priests dispel at once, starting with anyone rooted who also has the Heaven's Wrath mark."],
+ ["Force of Nature","10-second channel that summons about 7 Treants (about 28,000-35,000 health each, sources differ). First at about 20 seconds, then about every minute. About a fifth of damage taken.","Off-tank picks up every Treant and drags it onto the boss; the raid cleaves them there."],
+ ["Tranquility","Channelled heal on him and nearby creatures. Not cast in the fastest kills.","Interrupt it or burst through."],
+ ["Barkskin","Bark shield that absorbs damage until broken. Not cast in the fastest kills.","Keep damage up until it breaks."]],
+ steps:{t:"The loop",s:[["Tank turns him away from the raid"],["Off-tank drags each Treant wave onto the boss; cleave them there"],["Heaven's Wrath: marked players run 10+ yards out","k"],["Dispel Entangling Roots fast, mark-carriers first","k"],["Heal melee through Thorns Aura"]],cap:"Method gives the first Treant wave at about 15 seconds in one section and 20 in another; the other guides say about 20."},
+ extra:[["Where guides disagree",["Treant health: about 28,000 (Talents Forever), 29,000 (Umbral), 30,000 (Method) or 35,100 (Warcraft Tavern). The hotfix cut it by about 20%, so older figures run high.","Boss health: about 1.52 million (Umbral) or 1.88 million (cited by Talents Forever)."]],["Resistances and consumables",["Nature resistance: Thorns Aura, Wild Slash and Heaven's Wrath are all Nature.","Goblin Sapper Charges help on Treant packs; Major Mana Potions for healers."]]],
+ wipe:["Heaven's Wrath marks not running out, or marked players standing together (about a third of wipes)","Roots not dispelled before Heaven's Wrath, so the marked player can't move","Too much melee on the boss, so Thorns Aura drains the healers","Wild Slash on a tank who isn't topped up, or on the raid","Treant waves left loose around the platform"],
+ roles:{tank:["Tanks: one on the boss facing away, one or two on the Treants",[["Boss tank",["<strong>Turn him away from the raid</strong>: Wild Slash is a 15-yard cone in front.","Use a cooldown before Wild Slash if you're low.","Method recommends two tanks minimum, a third helps early on."]],["Add tank",["<strong>Pick up every Treant wave and drag it onto the boss</strong> so the raid can cleave it.","Have a healer assigned to you before the pull."]]]],
+ healer:["Healers: carry melee through Thorns Aura and dispel the roots",[["Dispels",["Paladins and priests dispel Entangling Roots, <strong>mark-carriers first</strong>.","Heaven's Wrath itself can't be dispelled, so get the root off."]],["Healing",["Expect a spike every Heaven's Wrath; save big heals for it.","Pre-place area heals such as Prayer of Mending on melee.","2-3 healers on the boss tank, 2 on the add tanks."]]]],
+ melee:["Melee: cleave the Treants, go easy on the boss",[["Positioning",["Cleave the Treants the off-tank drags over; every swing on the boss costs you health.","<strong>Marked by Heaven's Wrath? You have about 5 seconds to get 10 yards from everyone.</strong>","Some groups pull melee off the boss entirely to save healing."]]]],
+ ranged:["Ranged: you carry the boss damage",[["Spread",["Spread about 10 yards apart on the lower half of the platform before the pull.","<strong>With the mark, run 10 yards from everyone</strong>, wait for the blast, then come back."]],["Damage",["Most boss damage should come from you, since melee pay for every swing."]]]]}},
+
+{id:"ancient-of-decay",name:"Ancient of Decay",short:"Fungus floor",
+ head:"Dispel Mycosis at the edge of the group, never in the melee spot, and move together when Putrefaction starts.",
+ intro:"The Ancient of Decay is a rotting tree ancient, the first boss of the Verdant Labyrinth. The fight is about the floor: every Mycosis dispel leaves a fungus patch where the player stood, and those patches spread damage and use up space. Two tanks swap on Rotting Breath, and Putrefaction forces the raid onto fresh ground.",
+ facts:["2-3 tanks · 4-5 healers · 12-14 DPS","One phase","About 3:43 kill","82% of pulls wipe"],
+ fix:"Boss health about 20% lower, his swings 25% weaker, and Mycosis 20% weaker.",
+ big:[["45%","of all damage in the fastest kills was Mycosis"],["412","Nature damage per second from each Mycosis until dispelled"],["2","Rotting Breath stacks at most before the tanks swap"],["20%","more Nature damage taken per Spore-Scarred stack"]],
+ ab:[["Mycosis","Disease on two random players, again and again: about 412 Nature per second, can kill in about 19 seconds. Dispelling it leaves a fungus patch where the player stood.","Walk to the assigned edge of the group, then get dispelled by a priest, shaman or paladin (druids can't). Dispel yourself first if you can."],
+ ["Fungus patches","Left by each Mycosis dispel. Standing on or walking over one can re-infect you.","Keep patches out of the melee spot and the walking path. Never dispel in the middle of the group."],
+ ["Spore Explosion","Fungi that grow all fight (close to 200 in one kill) cast a 5-second Spore Explosion on anyone next to them, about 3,600 damage. Started nearly half of all wipes.","Step away as soon as one starts casting."],
+ ["Rotting Breath","Frontal cone of about 15 yards: about 3,400 damage and 25% less healing received for 30 seconds. Stacks; can't be dispelled.","Boss faces away from the raid. Tanks swap at 1-2 stacks."],
+ ["Putrid Strike","Heavy tank hit, about 3,000 to 7,000 depending on source.","Normal tank healing, mind the breath's healing cut."],
+ ["Putrefaction","Channel roughly every 30-40 seconds (about 7 seconds per Method, 3 per the game files). Mushrooms spawn where each player stood when the cast began, then explode.","Move as the cast starts, together as a group, tanks and boss included. Keep the path clear."],
+ ["Spore-Scarred","Stacking debuff: 20% more Nature damage taken per stack. Can't be removed.","Healers watch players with stacks first. A third tank helps if tank stacks build."]],
+ steps:{t:"The loop",s:[["Boss faces away from the raid"],["Mycosis: walk to the edge, then get dispelled","k"],["Putrefaction: the whole raid moves to fresh ground together"],["Tanks swap at 1-2 Rotting Breath stacks","k"],["When one side fills up, move the boss to the other"]],cap:"Guides agree on the loop; they disagree on how far and how fast to move on Putrefaction."},
+ extra:[["Where guides disagree",["Putrefaction: Talents Forever and Warcraft Tavern say move the moment the cast starts; Method says move as little as possible and stack on assigned players; Umbral says move on the raid leader's call.","Swap threshold: every 1-2 stacks (Method) or never past 2 (Warcraft Tavern).","Umbral: clear the trash pack to the left of the arena before pulling."]],["Dispels and resistances",["Priests, shamans and paladins remove Mycosis; druids can't. Bring as many disease dispellers as you can.","Nature resistance and Greater Nature Protection Potions."]]],
+ wipe:["Mycosis dispels falling behind, so too many players are infected at once","Patches dropped in the wrong spot until there's no clear path left","Standing next to a fungus when its Spore Explosion lands","Raid not moving together on Putrefaction","Rotting Breath past 2 stacks on one tank"],
+ roles:{tank:["Tanks: swap on Rotting Breath and lead the moves",[["Rotting Breath",["Keep the boss facing away from the raid.","<strong>Swap at 1-2 stacks</strong>; never let it pass 2.","Putrid Strike hits hard while your healing is cut."]],["Positioning",["Move the boss to fresh ground on Putrefaction.","If tank Spore-Scarred stacks build, a third tank can rotate in."]]]],
+ healer:["Healers: dispel Mycosis in the right spot",[["Dispels",["Fixed dispel order (priests, shamans, paladins) with names called.","<strong>Dispel only at the assigned edge spot</strong>, never in the melee group.","Infected? Dispel yourself first."]],["Healing",["Plan for 25% less healing on the breath tank.","Players with Spore-Scarred take 20% more Nature: heal them first."]]]],
+ melee:["Melee: stay off his front and off the patches",[["Positioning",["Stay out of the front cone and off fungus patches.","<strong>Got Mycosis? Walk to the edge before you're dispelled</strong>, so the patch lands away from melee.","Move with the raid on Putrefaction; don't run far or fast."]]]],
+ ranged:["Ranged: step off the fungi and move with the group",[["Floor",["<strong>Step away when a fungus starts its Spore Explosion.</strong>","Move the moment Putrefaction starts, with your group."]],["Priorities",["Dispels matter more than single-target damage here."]]]]}},
+
+{id:"time-lost-battalion",name:"Time-Lost Battalion",short:"Three commanders",
+ head:"One tank on the active commander, dispel Fel Kindling fast, spread for Chaotic Attack, and never stand in front of Basaltus.",
+ intro:"Three commanders, Vaelorian, Basaltus and Astraea, plus waves of troops, fought as one encounter. Each commander takes over as the previous one drops to about half health, then retreats; after all three have had a turn they return in the same order at low health and die one at a time. It is a handover and spread check with heavy dispel needs.",
+ facts:["2-3 tanks · 4-5 healers · 12-14 DPS","Two passes over three commanders","About 5:43 kill","75% of pulls wipe"],
+ fix:"Their swings do 25% less damage; Chaotic Attack and Phasic Rend do 10% less.",
+ big:[["3","commanders, each takes a turn, then each returns to die"],["10 yd","spread for Chaotic Attack missiles"],["~850k","health per commander (Umbral)"],["4","players get Fel Kindling at a time: dispel them"]],
+ ab:[["Chaos Brand (Vaelorian)","Brands the tank for about 8 seconds: about 620 Fire per second, and leaves Fel Fire patches where the tank walks.","Tank walks outward, dragging the fire trail away from the raid."],
+ ["Fel Fire (Vaelorian)","Ground patches from Chaos Brand: about 940 Fire per second.","Nobody stands in them."],
+ ["Fel Kindling (Vaelorian)","1.5-second cast, then four random players get a 20-second Magic debuff: about 515 Fire per second to them and nearby allies.","Dispel at once (priests, paladins). Spread from others until it's gone."],
+ ["Metamorphosis (Vaelorian)","3-second cast. He becomes a demon for 10-20 seconds (sources differ) and casts Chaotic Attack. Turning back resets threat.","Tank cooldown, raid spreads. Taunt the moment he returns to human form."],
+ ["Chaotic Attack (Vaelorian)","Fel missiles at random players, about 1,400 Chaos to everyone within 10 yards.","Spread about 10 yards apart."],
+ ["Boulder Toss (Basaltus)","Rolls a boulder toward a player's spot in the direction he faces. Can kill in one hit and launches the target.","Never stand in front of him. Tank turns him away; call the boulder and move off the spot."],
+ ["Avalanche Wave (Basaltus)","4-second cast: about 600-940 Physical to everyone, launching them into the air.","Top the raid up during the cast."],
+ ["Curse of the Mountain (Basaltus)","Roots one player for about 10 seconds with Shadow ticks, usually right before a Boulder Toss.","Decurse at once (mages, druids)."],
+ ["Phasic Rend (Astraea)","Stacking Arcane debuff on the tank; raid takes Arcane damage when it falls off. About a fifth of all damage.","Keep the tank topped up; two stacks are usually fine, so swaps are rare."],
+ ["Prismatic Aegis (Astraea)","She channels a big absorb shield (about 100,000) and pulses about 2,300 Arcane to everyone nearby while it lasts. Spawns orbs and puddles.","Everyone breaks the shield; healers heal through the pulses; dodge orbs and puddles."],
+ ["Arcane Bloom (Astraea)","Magic damage over time, about 940 per second. Explodes when it ends or is dispelled, hitting nearby players and launching the target.","Run out of the raid first, then get dispelled."],
+ ["Troops","Archers, Huntresses, Dryads (Poison Spear), Druids of the Claw and Treant Saplings, three at a time.","Off-tank drags them to the boss; cleave them in passing."]],
+ steps:{t:"Phases",s:[["Vaelorian: spread, dispel Fel Kindling"],["~50%: Basaltus joins, tank 2 picks him up","k"],["Basaltus ~50%: Astraea joins, break her shield"],["Return pass: taunt each commander the moment it returns","k"],["Damage on the active commander; troops in passing"]],cap:"Handover points vary by source: in at about 40-50%, out at 35-40%. Method says the second pass hands over at 10%."},
+ extra:[["Where guides disagree",["Handover: in at about 50% and out at 40% (Method); 40-45% in, 35% out (Umbral).","Metamorphosis: 10 seconds (Method) or 20 (Talents Forever, Umbral).","Avalanche Wave: Method says ignore it; the others say top the raid up first.","Method: put your strongest tank on Basaltus, who hits hardest."]],["Dispels and resistances",["Magic dispels for Fel Kindling and Arcane Bloom; decurse for Curse of the Mountain; poison cures for the Dryads.","Fire resistance and Greater Fire Protection Potions for Vaelorian."]]],
+ wipe:["Boulder Toss on someone who didn't move, or Basaltus facing the raid","Chaotic Attack on clumped players","Fel Kindling not dispelled, or carriers standing together","No tank ready when a commander returns","Arcane Bloom dispelled inside the group","Prismatic Aegis not broken fast"],
+ roles:{tank:["Tanks: one on the active commander, one ready for the next, one on troops",[["Active commander",["Walk Chaos Brand's fire trail away from the raid.","<strong>Taunt the moment Vaelorian leaves Metamorphosis.</strong>"]],["Next commander",["Pick up Basaltus at about 50%; <strong>keep him facing away</strong>.","Strongest tank on Basaltus (Method)."]],["Troops",["Drag each wave to the boss for cleave. Have a healer assigned."]]]],
+ healer:["Healers: dispel fast, heal Avalanche and Aegis",[["Dispels",["<strong>Fel Kindling at once</strong> (priests, paladins).","Curse of the Mountain quickly (mages, druids).","Arcane Bloom only after its target is clear of the group."]],["Healing",["Top the raid up during each Avalanche Wave cast.","Phasic Rend tank needs steady heals.","Heal through Prismatic Aegis pulses until the shield breaks."]]]],
+ melee:["Melee: never in front of Basaltus",[["Positioning",["<strong>Never stand in front of Basaltus</strong>; watch which way he faces.","Stand apart while Chaotic Attack is going.","With Fel Kindling or Arcane Bloom, step away from others."]]]],
+ ranged:["Ranged: spread 10 yards and break the shield",[["Spread",["Keep about 10 yards apart.","Stay out of Basaltus's front and out of fel fire."]],["Damage",["<strong>Switch to Prismatic Aegis and break it.</strong>","Save cooldowns for the returning commanders."]]]]}},
+
+{id:"sylvestris-dusksong",name:"Sylvestris Dusksong",short:"Archer and hippogryph",
+ head:"Spread 11 yards for Ricochet, walk out of Rain of Arrows at once, and decurse every Ruination within 10 seconds.",
+ intro:"Sylvestris Dusksong is a night elf archer fighting with her storm hippogryph Stormwraith. They share one health pool of about 2.8 million, so damage on either counts. Elune's Grace makes one of them nearly immune at set points, so the raid switches to the other. It is a spread and decurse check more than a damage check.",
+ facts:["2 tanks · 4-5 healers · about 14 DPS","Three phases","About 4:54 kill","53% of pulls wipe"],
+ big:[["11 yd","spread so Ricochet and Storm Leap find no one close"],["10 sec","to remove Ruination before it hits for about 9,000"],["2.8M","health shared by Sylvestris and Stormwraith"],["2-3","Rupture stacks before the Stormwraith tank swaps"]],
+ ab:[["Everlasting Bond","Sylvestris and Stormwraith share one pool of about 2.8 million.","Damage either one; both die together."],
+ ["Ricochet","2-second cast. An arrow bounces between players up to 20 times, about 1,900 Physical each. About a fifth of damage.","Spread at least 11 yards. Heal the raid after."],
+ ["Rain of Arrows","Lands on a random player's spot: about 1,900 Physical per second for about 20 seconds.","Walk out at once. Tanks move the boss if it lands on melee."],
+ ["Charged Shot","4-second cast on the tank for about 7,800 Physical, roughly every 20 seconds. Knocks back and wipes threat.","Stand her by the pillar. Off-tank taunts during the cast. Cooldown on the target."],
+ ["Elune's Grace","99% less damage taken. Lands on Sylvestris at about 80% as Stormwraith comes in, then moves to Stormwraith at about 60%.","Hit the one without the shield; switch when it moves."],
+ ["Shoot","Steady shots of about 750. About an eighth of damage.","Heal through it."],
+ ["Ruination","Curse on 8 players about every 20 seconds. Hits for about 8,700-10,000 Shadow after 10 seconds.","Decurse every one immediately. Only mages and druids can."],
+ ["Storm Leap","Stormwraith leaps onto a random player: about 2,300 Nature to everyone within 10 yards, plus a 30% slow.","Stay 10-11 yards apart. Melee at max range."],
+ ["Rupture","Stormwraith's stacking bleed on its tank, about 520-600 per second for 10 seconds.","Swap every 2-3 stacks."],
+ ["Lightning Aura","Stormwraith's aura hits nearby players for about 164 Nature three times a second.","Melee expect steady damage; ranged stay away from it."]],
+ steps:{t:"Phases",s:[["Sylvestris: spread 11 yards, taunt through Charged Shot","k"],["~80%: she's shielded, Stormwraith comes in"],["Stormwraith: swap on Rupture, decurse all 8 Ruinations","k"],["~60%: she mounts up; one tank on each, swap after each Charged Shot"],["Walk out of every Rain of Arrows","k"]],cap:"Guides differ on when Stormwraith lands (pull vs about 75-80%) and when she mounts (about 60% vs 50%)."},
+ extra:[["Where guides disagree",["Stormwraith's start: active at about 80% (Method), or flies off at the pull and lands at 75-80% (Warcraft Tavern, Talents Forever).","Mount point: about 60% (Method, Warcraft Tavern) or 50% (Talents Forever).","Ruination count: treat it as 8 per cast; Method's numbers vary between sections.","No boss-specific Dec 10 change was listed."]],["Resistances",["Nature resistance for melee (Lightning Aura, Storm Leap); Greater Nature Protection Potion.","Bring enough mages and druids to remove every Ruination."]]],
+ wipe:["Shoot and Lightning Aura wearing healers down","Ruination not removed within 10 seconds","Storm Leap or Ricochet hitting a clump","Standing in Rain of Arrows","Charged Shot on a tank with no cooldown","Stacking to reposition right before a Storm Leap"],
+ roles:{tank:["Tanks: time Charged Shot, swap on Rupture",[["Sylvestris",["Stand her by the pillar for the knockback.","<strong>Taunt during the Charged Shot cast</strong>, not after."]],["Stormwraith",["Pick it up when it lands.","<strong>Swap every 2-3 Rupture stacks.</strong>"]],["Final phase",["One boss each; swap after each Charged Shot. Move the boss if Rain of Arrows lands on melee."]]]],
+ healer:["Healers: heal the raid through Ricochet, Storm Leap and Lightning Aura",[["Raid",["Heal after each Ricochet and Storm Leap.","Prayer of Mending helps with Lightning Aura."]],["Tanks",["Top up the Charged Shot target before the cast ends.","Keep the Rupture tank up."]],["Curses",["Healers can't remove Ruination: call it for mages and druids."]]]],
+ melee:["Melee: two groups at max range, no clumping",[["Positioning",["Split left and right of the boss at max melee range.","Don't stack to fight Ricochet.","Lightning Aura is steady damage in the final phase."]]]],
+ ranged:["Ranged: spread 11 yards, walk out, decurse",[["Spread",["<strong>Spread at least 11 yards</strong> and use the whole room."]],["Decurse (mages, druids)",["<strong>Remove every Ruination within 10 seconds.</strong>","Spread across the room so you can reach anyone."]],["Move",["Walk out of Rain of Arrows right away."]]]]}},
+
+{id:"old-gloomlurker",name:"Old Gloomlurker",short:"Fog hides the adds",
+ head:"Find each Mist-Forgotten Horror fast and kill it away from the boss, and taunt after every Mournful Blow.",
+ intro:"Old Gloomlurker hides in the lake of the Undergrove, and the fog hides players and enemies beyond about 30 yards. The real fight is finding the Horrors he summons, since each one drains the raid until it dies. The boss is one phase with a threat-wiping knockback; a clean kill takes about three minutes.",
+ facts:["2 tanks · 4-5 healers · 14 DPS","One phase plus adds","About 2:48 kill","69% of pulls wipe"],
+ fix:"Horrors have 25% less health; Gruesome Wail does 10% less.",
+ big:[["30 yd","fog: you can't see anything further away"],["~56k","health per Horror after the hotfix"],["55%","of raid damage in fast kills came from Horrors' Writhing Agony"],["45 sec","between Horrors, the first at about 30 seconds"]],
+ ab:[["Unnerving Mist","Fog: players and enemies beyond about 30 yards (Method: 23) can't be seen until he dies.","Raid markers and call-outs; keep the group close enough to see each other."],
+ ["Beseech the Mists","3-second cast. Summons a Mist-Forgotten Horror at a random spot within 50 yards, first at about 30 seconds, then about every 45.","Call the spot at once. DPS and two healers go to it; tanks stay with the boss."],
+ ["Writhing Agony","Each live Horror pulses about 328 Nature to the raid every 2 seconds. Over half of damage and deaths.","Kill the Horror fast; heal hardest while one is alive."],
+ ["Renewing Fog","While the boss is near, a Horror heals 10% of its health every second.","Keep the Horror and the boss apart."],
+ ["Gruesome Wail","About 1,700 Physical to everyone within 30 yards, every 15-20 seconds.","Ranged and healers stand past 30 yards; heal melee after each."],
+ ["Mournful Blow","Knocks back the tank and wipes their threat, about every 40 seconds.","Off-tank taunts at once; DPS pause a moment."],
+ ["Foglurker","Melee add with about 1.2 million health that hits hard.","Second tank with its own healing, or cleave it down."]],
+ steps:{t:"Kill priority",s:[["Tank pulls him from the lake; nobody leaves the water after, or he resets"],["Call each Horror's spot the moment it appears","k"],["Kill the Horror away from the boss","k"],["Taunt after every Mournful Blow"],["Heal melee through Gruesome Wail"]],cap:"Method uses a marker perimeter; Warcraft Tavern and Talents Forever describe the lake pull."},
+ extra:[["Where guides disagree",["Fog range: 23 yards (Method) or about 30 (others).","Horror health: 75,000 (Warcraft Tavern, likely pre-hotfix) or about 56,000.","Foglurker: needs its own tank (Warcraft Tavern) or can be cleaved (Umbral); Method doesn't mention it."]],["Tips",["Hunters can track Horrors on the minimap; Hunter's Mark and raid markers help.","Writhing Agony is Nature: Nature resistance from a shaman or hunter helps.","Gruesome Wail is physical, so armour reduces it."]]],
+ wipe:["A Horror left alive or fought next to the boss","Nobody calls where the Horror spawned","No taunt after Mournful Blow","Ranged and healers inside 30 yards for Gruesome Wail","Someone leaves the lake after the pull and resets him"],
+ roles:{tank:["Tanks: hold him in the middle, taunt on every Mournful Blow",[["Boss",["Tank him in the middle of the markers.","Move him away from any Horror."]],["Mournful Blow",["<strong>Off-tank taunts right after each one.</strong>"]],["Foglurker",["About 1.2 million health and hits hard: give it a tank and a healer."]]]],
+ healer:["Healers: heal hardest while a Horror lives",[["Split",["Two healers go with the DPS to the Horror; two stay with the tanks."]],["Healing",["<strong>Writhing Agony is the big damage</strong>: about 328 Nature every 2 seconds per live Horror.","Top melee up after each Gruesome Wail; stand past 30 yards yourself."]]]],
+ melee:["Melee: go to the Horror and burn it away from the boss",[["Horror",["<strong>Switch the moment it's called.</strong>","Pull it away from the boss, or it heals 10% per second."]],["Wail",["You take every Gruesome Wail; expect it every 15-20 seconds."]]]],
+ ranged:["Ranged: stay past 30 yards and burn the Horror",[["Position",["<strong>Stand past 30 yards</strong> so Gruesome Wail misses you."]],["Horror",["Hunters track it on the minimap.","Burst the Horror, not the boss."]]]]}},
+
+{id:"gharalis-the-abyssal",name:"Gharalis the Abyssal",short:"Husk and ghost",
+ head:"Heal through Boiling Scream, swap on every Vicious Bite, and burn the husk, then Kathris, then the husk again.",
+ intro:"Gharalis is a rotting lizard-like beast that only climbs onto his platform once pearls from the lake fill the empty stands. When his body hits 0%, the ghost of Kathris the Haunted comes out; she later re-enters and the body comes back at full health. The fight ends when Kathris flees at about 40%.",
+ facts:["2 tanks · 4-5 healers · 14 DPS","Pearls, husk, ghost, husk","About 2:54 kill","72% of pulls wipe"],
+ fix:"Gharalis's swings do 25% less damage. Boiling Scream does 10% less on the hit and 20% less on the bleed.",
+ big:[["3","pearls to carry from the lake before the pull"],["54%","of raid damage in the fastest kills was Boiling Scream"],["~60%","Kathris's health to aim for before she re-enters"],["40%","Kathris's health that ends the fight"]],
+ ab:[["Pearls of Elune","Setup: pearls in the lake must go to the empty stands; one lasts about a minute once picked up. Fish packs (Underdusk Frenzy) one-shot anyone.","Send three players at once with water breathing or Aquatic Form. Soothe or avoid the fish."],
+ ["Vicious Bite","About 9,800 Physical to the tank, then about 1,250 per second for 20 seconds. About every 20 seconds.","Taunt swap after every bite."],
+ ["Boiling Scream","2-second cast: about 1,000-1,240 to everyone within 60 yards, then a bleed for 30 seconds. Can't be dispelled.","Raise the raid before each cast; use healing cooldowns."],
+ ["Reeking Miasma","Debuff on up to three players: 30% slow and Nature ticks to them and nearby allies. Healers can't dispel it.","Leave the group and jump in the water to wash it off."],
+ ["Rotting Spit","Three acid bolts of about 1,560, each leaving an acid pool for about 40 seconds.","Spread and step out of the acid. Tank walks him in a slow circle."],
+ ["Boiling Water","When the water bubbles: about 3,100 every half second to anyone in it.","Leave the water the moment it boils."],
+ ["Kathris ghost","At 0%, Kathris comes out with about 620,000 health for about 30 seconds. Melee only.","Off-tank picks her up; push her to about 60%."],
+ ["Unstable Possession","When Kathris re-enters, the husk returns at full health, dealing 5% more and taking 20% more damage.","Save cooldowns and potions for this phase."],
+ ["Piercing Wail","As Kathris flees at about 40%, every player is stunned for 8 seconds.","Top everyone up before the second husk dies."]],
+ steps:{t:"Phases",s:[["Carry the pearls to the stands","k"],["Husk to 0%: swap on Vicious Bite, heal Boiling Scream"],["Kathris ghost: about 30 seconds, push her to ~60%"],["Second husk: cooldowns and potions","k"],["Kathris at ~40%: Piercing Wail ends the fight"]],cap:"Method says four pearls; Umbral and Talents Forever say three carried, with one already in place."},
+ extra:[["Where guides disagree",["Pearls: four (Method) or three (Umbral, Talents Forever).","Positioning: near the water (Method), from an outer edge (Warcraft Tavern), or a slow circle round the platform (Umbral, Talents Forever)."]],["Utility",["Water Breathing or Unending Breath from shamans and warlocks; druids use Aquatic Form.","Mind Soothe or Soothe Animal for the fish packs.","Nature resistance and Greater Nature Protection Potions for Miasma and acid."]]],
+ wipe:["Tank deaths with no swap after Vicious Bite (the most common first death)","Boiling Scream landing on a raid that isn't topped up","Reeking Miasma not washed off","Standing in boiling water","Acid pools stacked in one spot","Piercing Wail stun while the raid is low"],
+ roles:{tank:["Tanks: swap on every Vicious Bite",[["Vicious Bite",["<strong>Taunt swap after every bite</strong>: about 9,800 then a 20-second bleed."]],["Positioning",["Keep him near the water so Miasma carriers can wash off; walk him slowly to dodge acid."]],["Kathris",["Off-tank picks her up at 0%, near the body so the husk is easy to grab back."]]]],
+ healer:["Healers: pre-heal every Boiling Scream",[["Boiling Scream",["<strong>Raise the raid before each cast</strong>: it's half of all damage and can't be dispelled."]],["Other",["Heal Miasma carriers on their way to the water.","Keep the bitten tank up through the bleed.","Top everyone up before Piercing Wail's 8-second stun."]]]],
+ melee:["Melee: burn husk, ghost, husk",[["Damage",["Burn the husk to 0%, then everything on Kathris for her 30 seconds.","<strong>Save cooldowns for the second husk</strong>, which takes 20% more damage."]],["Movement",["Step out of acid. With Miasma, wash it off in the water and come back."]]]],
+ ranged:["Ranged: carry pearls, spread for Rotting Spit",[["Pearls",["Three players go together; a pearl lasts about a minute.","<strong>Don't pull the fish packs</strong>: they one-shot even tanks."]],["Fight",["Spread for Rotting Spit and leave the acid pools.","Stand near the water so you can wash off Miasma fast."]]]]}},
+
+{id:"kathris-the-haunted",name:"Kathris the Haunted",short:"Soul clones",
+ head:"Kick every Shriek, decurse Tortured Mind, and kill each set of Fragmented Souls with area damage before they reach her.",
+ intro:"Kathris is the ghost who fled Gharalis's body, fought as her own boss deeper in the Undergrove. The main phase is a tank swap and interrupt rotation with a curse to remove and a raid-wide Haunt. At 30%, 20% and 10% she casts Soul Tether, sending soul clones to her, and the raid has to kill them before they arrive.",
+ facts:["2 tanks · 4 healers · 14 DPS","Intermissions at 30%, 20%, 10%","About 3:42 kill","87% of pulls wipe"],
+ big:[["Kick","every Shriek, or the raid is silenced and cursed"],["12 sec","to decurse Tortured Mind before mind control"],["~34k","health per soul clone"],["5 · 8 · 11","players marked at each intermission"]],
+ ab:[["Shriek","2-second cast every 10-15 seconds. If it lands, the raid takes Shadow damage and is silenced for 6 seconds.","Interrupt every cast with a set kick rotation."],
+ ["Tortured Mind","Curse on 7 players for 12 seconds. If not removed, the player is mind controlled.","Decurse at once (mages, druids)."],
+ ["Shrouding Bolt","1.5-second cast on the tank: about 5,000-5,900 Shadow, and the next one deals double.","Swap tanks on every cast."],
+ ["Haunt","1.5-second cast, then Shadow every second for 5 seconds to everyone. About a quarter of damage.","Raid-heal the pulses; cooldowns when the cast starts."],
+ ["Soul Rip","Marks 5 players at the first intermission, then 8, then 10-12. After 5 seconds each leaves a pool and a soul clone, and takes 15% of their health.","Run out together in one direction, loosely stacked, then step out of your pool."],
+ ["Fragmented Souls","Clones of the marked players, about 34,000 health each. They walk to Kathris and can't be slowed.","Kill each set with area damage before it reaches her."],
+ ["Soul Tether","3-second cast at 30%, 20% and 10%. She moves to the centre and pulls every living soul in over about 30 seconds.","Pull her to the edge before it. Kill or stop the souls."],
+ ["Malady","Each soul that reaches her puts a stacking Shadow debuff on the whole raid, 625 per second for 5 seconds. The biggest killer.","Never let a soul reach her."],
+ ["Aura of Fear","Fears everyone within 50 yards for 3 seconds; during Soul Tether it catches melee on top of her.","Tremor Totem and Fear Ward. Melee stand at the edge of her hitbox."],
+ ["Soul Vigor","Each soul she absorbs adds 2% Shadow damage to her.","Kill souls quickly."]],
+ steps:{t:"Kill priority",s:[["Kick every Shriek","k"],["Decurse Tortured Mind within 12 seconds","k"],["Swap tanks on every Shrouding Bolt"],["30/20/10%: pull her to the edge, marked players run out one way"],["Kill every soul set with area damage","k"],["Burn her between intermissions"]],cap:"Soul Rip counts: 5, 8, 10 (Method, Warcraft Tavern) or 5, 8, 11-12 (Talents Forever, Umbral). Method and Umbral allow skipping the third set and burning her if you can't clear it."},
+ extra:[["Where guides disagree",["Souls: stuns work (Method), probably don't (Umbral), slow them (Warcraft Tavern).","Shrouding Bolt: swap every cast (Method, Umbral); can be resisted (Warcraft Tavern).","No Dec 10 change listed for Kathris."]],["Tools",["Most damage is Shadow: Greater Shadow Protection Potion and Shadow resistance aura.","She's undead: Holy Wrath stuns the souls and hits her hard.","Kick, Pummel and Shield Bash for Shriek."]]],
+ wipe:["Souls reaching her (Malady caused the most deaths by far)","A missed Shriek kick","Tortured Mind not removed in 12 seconds","Soul Rip targets running in different directions","Melee on top of her during Soul Tether, so they're feared","No tank swap on Shrouding Bolt"],
+ roles:{tank:["Tanks: swap on every Shrouding Bolt, move her before each intermission",[["Shrouding Bolt",["<strong>Swap on every cast</strong>: the next bolt deals double."]],["Intermissions",["<strong>Pull her to the edge before 30%, 20% and 10%</strong>, so the raid starts away from her when she teleports."]],["Fear",["Tremor Totem and Fear Ward cover Aura of Fear."]]]],
+ healer:["Healers: Haunt, Fractured Soul, and the curse",[["Curse",["<strong>Tortured Mind on 7 players: remove it within 12 seconds</strong> (mages, druids)."]],["Healing",["Raid-heal Haunt's 5 pulses.","Heal Soul Rip targets right after their 15% hit.","If a soul gets through, the whole raid needs healing."]]]],
+ melee:["Melee: kick Shriek, cleave the souls",[["Shriek",["<strong>Kick every one</strong> in a set rotation."]],["Souls",["Cleave each set down as it appears; Holy Wrath stuns them.","Stand at the edge of her hitbox during Soul Tether, not on her."]]]],
+ ranged:["Ranged: run out together, then AoE the souls",[["Soul Rip",["<strong>When marked, run out with the others in one direction</strong>, loosely stacked, then leave your pool."]],["Souls",["Area damage on each set; a soul reaching her hurts the whole raid."]],["Damage",["Burn her between intermissions."]]]]}},
+
+{id:"anara-chillwind",name:"Anara Chillwind",short:"Moon marks",
+ head:"Dispel each Lunar or Umbral Mark only after the marked player is clear of the raid, and dodge every Starfall.",
+ intro:"Anara Chillwind is a moon priestess, the first boss of the Southern Peaks. She has a Lunar phase (Arcane) and an Umbral phase (Shadow) with the same kinds of mechanics. It's an execution fight: dispels in the right place, tank swaps and movement, with Singularity at about 2:15-2:30 as the usual wipe finisher.",
+ facts:["2 tanks · 4-5 healers · 14 DPS","Lunar, then Umbral","About 2:42 kill","94% of pulls wipe"],
+ fix:"Health cut 20%; Lunar Cascade and Singularity 20% weaker; Starfall now marks its spot first and lands about half a second later.",
+ big:[["94%","of pulls wipe, about 14 per kill"],["3 yd","between players, so each star hits one person"],["20 yd","Lunar and Umbral Fire burst around the tank"],["2:15","about when Singularity starts"]],
+ ab:[["Lunar Mark","About 6 players at a time, every 15-20 seconds: Arcane damage every second until dispelled. Leaves a Collapsing Star when removed.","Walk to the outer edge behind the raid, then get dispelled."],
+ ["Collapsing Star","Left where a Lunar Mark was dispelled: Arcane damage and a slow to anyone inside.","Stay out of it."],
+ ["Umbral Mark","Shadow version, about 1,550 every 3 seconds. On 3 players (6 per Method). Leaves an Umbral Void.","Dispel far from the raid, same as Lunar Mark."],
+ ["Umbral Void","Pulls in everyone within 20 yards and kills on contact.","Never touch it; never dispel an Umbral Mark over the raid."],
+ ["Starfall","2.5-second cast. A star lands on each random player's spot, hitting everyone within 3 yards for about 3,150-4,850 Arcane.","Move off your spot when the cast starts; spread 3 yards. The raid then moves as a stack."],
+ ["Lunar Fire / Umbral Fire","Tank debuff with repeated hits. When it ends or is dispelled it bursts for about 3,100 on everyone within 20 yards.","Taunt swap; the debuffed tank runs to the far side of the ring."],
+ ["Lunar Cascade","At about 50% she moves to the middle: three waves of Arcane to the raid, each with a knockback.","Top up first, or break line of sight under the bridge."],
+ ["Singularity","2-second cast at about 2:15-2:30. A gravity well pulls players in for 15 seconds; being pulled in kills.","Run away from her the moment the cast starts."],
+ ["Astral / Umbral Bulwark","Shield before the phase change that drains her mana instead of health, for a minute.","Stop hitting her until it ends."]],
+ steps:{t:"Phases",s:[["Tank her outside the inner ring, right of the bridge"],["Dispel marks only once carriers reach the edge","k"],["Starfall: raid moves clockwise as a stack","k"],["~50%: Lunar Cascade, then the Umbral phase"],["Singularity: run far from her","k"]],cap:"Singularity at about 2:30 (Method) or 2:15 (Umbral, Talents Forever). Method and Umbral say Starfall stops in the Umbral phase."},
+ extra:[["Where guides disagree",["Starfall per star: about 4,850 (Talents Forever) or 3,150 (Umbral).","Umbral Mark targets: 3 (Talents Forever, Warcraft Tavern) or 6 (Method).","Lunar Cascade: 28% of damage (Talents Forever) or rare (Umbral)."]],["Prep",["Shadow and Arcane resistance help; a priest or paladin for Shadow resistance.","As many magic dispellers as you can bring."]]],
+ wipe:["Starfall hitting players who stayed put (about a third of wipes)","Marks dispelled too early, leaving stars and voids on the raid","Singularity reached with her still alive","Fire debuff bursting before the tank got out","Anyone touching an Umbral Void"],
+ roles:{tank:["Tanks: swap on every Fire debuff, then run out",[["Fire",["<strong>When your debuff lands, the other tank taunts and you walk to the far side of the ring.</strong>","The burst hits everyone within 20 yards."]],["Position",["Tank her outside the inner ring, right of the bridge.","Mind the Lunar Cascade knockbacks."]]]],
+ healer:["Healers: dispel on the call, top up before Starfall and Cascade",[["Dispels",["<strong>Dispel a marked player only once they're clear of the raid.</strong>","Assign dispellers ahead of time."]],["Healing",["Top the raid before Lunar Cascade.","Keep marked players healthy while they walk out."]]]],
+ melee:["Melee: dodge stars, never touch a void",[["Movement",["Step off every Starfall spot; 3 yards apart.","<strong>Run the moment Singularity starts</strong>: it kills on contact.","Never touch an Umbral Void."]]]],
+ ranged:["Ranged: spread 3 yards and kill her before Singularity",[["Spread",["Keep 3 yards from others."]],["Damage",["Push damage; run if Singularity starts.","Stop hitting her while the Bulwark shield is up."]]]]}},
+
+{id:"elder-minderel",name:"Elder Minderel",short:"Heal the bear first",
+ head:"Heal Ala'ro to full first, kill the Huntresses one at a time, and stun-chain every bear so it never lands its Berserk.",
+ intro:"Fought as The Restoration of Ala'ro. Ala'ro is a friendly polar bear with his own health bar, and Elder Minderel takes no damage until Ala'ro is healed to full. The fight runs in three parts: two Huntresses, then waves of druids and sentinels while Ala'ro heals up, then Minderel himself, with Moonfire as the main damage.",
+ facts:["2 tanks","Huntresses, adds, Minderel","About 6:08 kill","83% of pulls wipe"],
+ fix:"Minderel and Ala'ro have 10% less health; Moonfire does 10% less.",
+ big:[["Ala'ro","must be at full health before Minderel takes damage"],["49%","of damage in the fastest kills was Moonfire"],["12 yd","Lunar Rage circle around each Huntress"],["10 sec","Crystallize window: he takes 25% more Fire"]],
+ ab:[["Ala'ro","Friendly polar bear with a green health bar. Minderel is immune until Ala'ro is full.","Heal Ala'ro to full before attacking Minderel."],
+ ["Moonfire","About 1,850-2,150 Arcane, then about 1,200 every 3 seconds for 12 seconds. About half of all damage.","Heal through it; healing cooldowns in the last phase."],
+ ["Lunar Rage (Huntress)","5-second cast: about 2,650 Arcane to everyone within 12 yards, then about 2,000 per second while she channels.","Leave the 12-yard circle as the cast starts."],
+ ["Glaive (Huntress)","A glaive that bounces between nearby players.","Keep spacing."],
+ ["Lucent Beam (Huntress)","Arcane damage over time. Magic.","Dispel it."],
+ ["Druid of the Claw Berserk","Bears go Berserk for 10 seconds with huge attack speed and damage. Tanks died to single 30,000+ hits.","Don't tank them. Stun-chain each bear from full to dead; slow, trap or kite during Berserk."],
+ ["Cyclone (Druid of the Talon)","A cyclone travels out and back. Anyone hit is stunned for 6 seconds and takes 75% less healing.","Dodge it; watch which way Minderel turns."],
+ ["Bloom","Poison, about 620 Nature per second for 30 seconds.","Cure it quickly."],
+ ["Crystallize","Freezes Minderel for 10 seconds; he takes 25% more Fire.","Save Fire damage for it."],
+ ["Thorns Aura (add)","An add takes 99% less damage and reflects damage while it's up.","Don't hit it while the aura is up."]],
+ steps:{t:"Phases",s:[["Huntresses: tank them apart, kill one at a time"],["Leave Lunar Rage, dispel Lucent Beam","k"],["Adds: stun-chain every bear, heal Ala'ro up","k"],["Minderel: attack once Ala'ro is full, Fire in Crystallize","k"],["Dodge every Cyclone"]],cap:"Phase times from Umbral's first kill: Huntresses to about 1:20, adds to about 2:30."},
+ extra:[["Where guides disagree",["Kill length: 6:08 typical (Talents Forever) or about five minutes (Umbral).","Crystallize trigger: probably Ala'ro (Umbral) or unknown (Talents Forever).","Only two guides cover this boss, so details are less cross-checked."]],["Tools",["Stuns for the bears: Hammer of Justice, Kidney Shot, Cheap Shot, Concussion Blow, Bash.","Poison cures for Bloom, magic dispels for Lucent Beam.","Don't pull adds near the water; they reset."]]],
+ wipe:["Tanks trying to hold a Berserk bear","Ala'ro not healed to full, so Minderel never takes damage","No healing cooldowns left for Moonfire","Standing within 12 yards of Lunar Rage","Bears not stunned in time"],
+ roles:{tank:["Tanks: Huntresses apart, never hold a Berserk bear",[["Huntresses",["<strong>Pick them up apart from each other</strong>; kill one at a time."]],["Bears",["<strong>Don't tank a Berserk bear: it kills tanks.</strong>","Swap with the other tank on Faerie Fire."]],["Adds",["Hold the sentinels and other adds."]]]],
+ healer:["Healers: Ala'ro first, then Moonfire",[["Ala'ro",["<strong>Heal Ala'ro to full before anyone attacks Minderel.</strong>","Save mana in the add phase: the last phase is the long one."]],["Healing",["Moonfire is half of all damage; cooldowns in the last phase.","Dispel Lucent Beam, cure Bloom.","Cyclone targets take 75% less healing: top them first."]]]],
+ melee:["Melee: stun-chain every bear",[["Bears",["<strong>Chain stuns on each bear until it dies.</strong>"]],["Huntresses",["One at a time; leave 12 yards when Lunar Rage starts."]],["Cyclone",["Step out of its path."]]]],
+ ranged:["Ranged: hold off Minderel until Ala'ro is full",[["Timing",["Minderel is immune until Ala'ro is full.","<strong>Burn Fire damage during Crystallize.</strong>"]],["Adds",["Kill the casters on the ice platforms left and right."]]]]}},
+
+{id:"tracker-stillwind",name:"Tracker Stillwind",short:"Traps and arrows",
+ head:"Heal each Serrated Barb target at once, leave marked trap spots within 3 seconds, and walk into Howling Wind while the push is light.",
+ intro:"Tracker Stillwind is a hunter with about 2.3 million health. He alternates a bow phase (Multi-Shot cones and Serrated Barb bleeds) with a blade phase (Pierce Armor, Freezing Arrow traps and Howling Wind), then enrages near the end. Most of the work is healing through Biting Chill and the barbs while avoiding traps and the wind.",
+ facts:["2 tanks","Bow and blade cycles, then enrage","About 3:56 kill","85% of pulls wipe"],
+ big:[["35%","of damage from Serrated Barb, the top killer"],["3 sec","to leave a marked spot before the trap arms"],["4","Howling Winds per kill; being blown off the plateau kills"],["~3:00","when he enrages"]],
+ ab:[["Serrated Barb","Half-second cast on a random player: about 2,300 Physical, then about 1,100 every 3 seconds for 15 seconds.","Heal the target at once and keep healing them."],
+ ["Biting Chill","All fight: about 133 Frost every 3 seconds to everyone, plus a 10% slow.","Keep the raid healed. Frost resistance helps."],
+ ["Multi-Shot","4-second channel: arrows sweep a cone toward a random player's spot, about 1,550 per second to anyone in it.","Step out of the cone as it starts. Face him away from the raid."],
+ ["Freezing Arrow","Marks several floor spots; each becomes a trap after 3 seconds. Ice remains, slowing and damaging.","Move off marked spots within 3 seconds. Traps stay, so the floor fills up."],
+ ["Freezing Trap","An armed trap: 6-second stun and about 2,000 Frost.","Never stand on a marked spot when it arms."],
+ ["Pierce Armor","Blade phase: about 1,100 Physical to the tank and 75% less armour for 15 seconds.","Taunt swap on every Pierce Armor."],
+ ["Burning / Chilling Blade","Blade phase imbues: a big Fire hit of about 3,100-3,450, or Frost ticks with a slow.","Tank cooldowns; keep people near him healthy."],
+ ["Howling Wind","About four times a kill: a light push, then a heavy one. Anyone pushed off the plateau or out the entrance dies.","Walk into the wind while it's light, then brace."],
+ ["Enrage","Near the end: more damage and 15% attack speed.","Save cooldowns and Bloodlust for it."]],
+ steps:{t:"Phases",s:[["Bow: Multi-Shot and Serrated Barb"],["Blades: traps, Pierce Armor, Howling Wind","k"],["Bow again, then blades again"],["From about 3:00: everything plus Enrage; Bloodlust here","k"]],cap:"Cycle timings come from one Umbral kill: bow to about 0:40, blades to about 1:40, then repeating."},
+ extra:[["Where guides disagree",["Facing: away from the raid (Umbral) or to one side (Talents Forever). Pick one and stick to it.","Top killer: Serrated Barb in wipes; Burning Blade in kills (Talents Forever).","Enrage trigger: a timer or about 20% health, not known.","No boss-specific Dec 10 change listed. Only two guides cover this boss."]],["Prep",["Frost resistance for Biting Chill, traps and Chilling Blade.","Bloodlust or Heroism for the end."]]],
+ wipe:["Serrated Barb target not healed in the first seconds","Caught in a trap or stuck on the ice","Walking the wrong way in Howling Wind","Biting Chill and barbs stacking while healers fall behind","Caught in a Multi-Shot cone"],
+ roles:{tank:["Tanks: swap on every Pierce Armor",[["Pierce Armor",["<strong>Taunt off the moment it lands</strong>: 75% less armour for 15 seconds."]],["Blades",["Shield Block and cooldowns for Burning and Chilling Blade."]],["Facing and enrage",["Keep the same facing every time.","Save cooldowns for the enrage."]]]],
+ healer:["Healers: heal the barb target at once",[["Serrated Barb",["<strong>Heal the target immediately</strong>, then through 15 seconds of ticks."]],["Raid",["Biting Chill is about a quarter of all damage, all fight.","Burning Blade hits someone near him hard."]]]],
+ melee:["Melee: never stand on a trap",[["Floor",["<strong>Off every marked spot within 3 seconds.</strong>","Leave Multi-Shot cones as the channel starts."]],["Wind",["Walk into the wind while the push is light."]]]],
+ ranged:["Ranged: move off marks and stay fairly close",[["Floor",["<strong>Off every marked spot within 3 seconds</strong>; stay off the ice."]],["Position",["Stay fairly close: from far away you can't leave a Multi-Shot cone in time.","Being blown off the plateau kills."]]]]}},
+
+{id:"council-of-thorns",name:"Council of Thorns",short:"Four druids",
+ head:"Tank the four druids apart, keep out of Hurricane, and interrupt Mave's Tranquility every time.",
+ intro:"Four druids share one health pool of about 2.5 million and die together: Elder Sendariel (bear and cat melee), Lady Starsong (arcane caster), Baelin Ashleaf (Treants and Hurricane) and Mave Whisperwind (the healer). It is a control fight, not a damage race: one tank per druid, spread them out, keep the raid out of Hurricane.",
+ facts:["4 tanks, one per druid","One phase","About 4:44 kill","92% of pulls wipe"],
+ big:[["4","tanks, one on each druid"],["40 yd","Hurricane's reach from Baelin"],["2.5M","health shared by all four"],["Kick","every Tranquility, or the council heals back up"]],
+ ab:[["Maul (Sendariel)","Bear form: his next hit adds about 10,000 damage. Killed tanks in most wipes.","Tank cooldowns; a second tank ready."],
+ ["Stun (Sendariel)","Stuns his tank for 10 seconds, about once a minute.","Another tank taunts."],
+ ["Tiger's Fury, Empowering Roar","30% more physical damage for him; 10% more damage for nearby council.","Tank cooldown windows."],
+ ["Enrage (Sendariel)","He enrages and hits much harder.","A hunter removes it with Tranquilizing Shot."],
+ ["Hurricane (Baelin)","Ground storm for 30 seconds: about 1,400 Nature every 2 seconds and a 50% slow, reaching 40 yards.","Walk out at once, or stay over 40 yards from Baelin."],
+ ["Force of Nature (Baelin)","A seed blooms after 5 seconds and pours out Treants.","Hunters and mages kite and slow them; tanks pick up any that leak."],
+ ["Mass Insect Swarm (Baelin)","Poison: about 8,900 Nature over 21 seconds and 25% less chance to hit.","Cure poison right away."],
+ ["Arcane Wrath, Starsurge (Starsong)","Arcane Wrath about 780, cast all fight; Starsurge about 3,900 on her target.","Heal through; cooldown for Starsurge."],
+ ["Moonfire (Starsong)","Arcane damage over time; leaves an arcane well when it ends.","Move out of the well."],
+ ["Tranquility (Mave)","Channelled heal on the council: about 18,000 every 2 seconds for 10 seconds.","Interrupt before it gets going; give it to one fast player."],
+ ["Barkskin","One druid takes 75% less damage for 30 seconds.","Switch to another druid; the pool is shared."]],
+ steps:{t:"The loop",s:[["One tank per druid, spread them apart"],["Interrupt every Tranquility","k"],["Stay out of Hurricane's 40 yards","k"],["Switch druids on Barkskin; taunt on Sendariel's Stun"]],cap:"Talents Forever: walk the raid out of Hurricane. Umbral: leave Baelin at the bottom with his tank, a few healers and kiters, and drag the rest up the ramp."},
+ extra:[["Where guides disagree",["Hurricane plan: see above.","Hurricane's share of damage: about 17% (Talents Forever) or a quarter (Umbral).","Healer count isn't given by either guide."]],["Tools",["Nature resistance and Greater Nature Protection Potions.","Poison cures, interrupts, Tranquilizing Shot.","Slows, roots and traps for the Treants."]]],
+ wipe:["Hurricane (about a third of wipes start there)","Treants and Sendariel walking up the ramp into the raid","Tranquility not interrupted","Mass Insect Swarm not cured","Arcane damage outpacing the healers"],
+ roles:{tank:["Tanks: one druid each, cooldowns for Maul",[["Assignments",["Keep the four druids far apart.","<strong>Sendariel's Maul adds about 10,000 to his next hit</strong>: cooldowns during Tiger's Fury and Roar.","Stun locks his tank for 10 seconds: another tank taunts."]],["Leaks",["Pick up Treants that get loose."]]]],
+ healer:["Healers: cure, top up, stay out of Hurricane",[["Priorities",["<strong>Cure Mass Insect Swarm fast.</strong>","Heal Arcane Wrath and Starsurge damage.","Heal through Hurricane but keep healers out of it."]]]],
+ melee:["Melee: kick Tranquility, leave Hurricane, switch on Barkskin",[["Jobs",["<strong>One fast interrupt on Mave's Tranquility.</strong>","Walk out of Hurricane.","Switch druids on Barkskin."]]]],
+ ranged:["Ranged: stay 40 yards from Baelin",[["Position",["<strong>Hurricane reaches 40 yards</strong>: stay further.","Hit whichever druid is easiest; the pool is shared.","Hunters and mages kite Treants."]]]]}},
+
+{id:"nythus-the-dreambound",name:"Nythus the Dreambound",short:"Bramble healing race",
+ head:"Heal Rootbound Agony all fight, kill or stun every bramble before its cast finishes, and burn him in Dreamless Waking.",
+ intro:"Nythus is a dragon of bark and vines. Rootbound Agony hits every player with Nature every 2 seconds from pull to end, and Crushing Brambles trap players and kill them if their cast finishes. Breath of Decay is his frontal, so tanks swap every two stacks. Dreamless Waking is the window where he is stunned and takes double damage. It is a healing race.",
+ facts:["2 tanks · 6+ healers","One phase","About 4:51 kill","82% of pulls wipe"],
+ big:[["~250","Nature to every player every 2 seconds, all fight"],["25k","health per bramble: kill or stun it"],["2","Breath of Decay stacks before the tanks swap"],["10 sec","Dreamless Waking: double damage"]],
+ ab:[["Rootbound Agony","About 250 Nature to everyone every 2 seconds, pull to end. About half of all damage.","Heal through it and pace mana. Nature resistance helps."],
+ ["Crushing Brambles","Brambles grab a player and deal Nature every 1.5 seconds; the player can't act. About 25,000 health each.","Kill or stun the bramble before its cast ends; the trapped player dies if it finishes."],
+ ["Crushing Embrace","About once a minute, five players are bound at once.","Kill all five brambles together; stun the one closest to finishing."],
+ ["Breath of Decay","3-second cast: about 3,750 Nature and 60% more Nature damage taken for 30 seconds.","Point him away from the raid; swap tanks every two stacks."],
+ ["Anguished Outburst","About 1,900 Nature to everyone; much more on anyone with the breath debuff.","Top up after each breath."],
+ ["Emerald Lightning","Chain lightning jumping to up to 20 players, harder each jump.","Stand alone or in pairs, about 15 yards from the next group."],
+ ["Unstable Dream","5-second channel: the raid gets huge mana regen and 15% haste for 30 seconds, but takes 15% more damage.","Heal freely for 30 seconds."],
+ ["Dreamless Waking","Once, about 1:20 in: stunned for 10 seconds, takes double damage.","Bloodlust and every cooldown."]],
+ steps:{t:"The loop",s:[["Heal Rootbound Agony steadily"],["Breath of Decay: face away, swap at two stacks","k"],["Crushing Embrace: kill or stun all five brambles","k"],["Unstable Dream: spend mana for 30 seconds"],["Dreamless Waking: burn","k"]],cap:"Guides agree on the loop. Umbral says the encounter ends when he reaches 10% health."},
+ extra:[["Where guides disagree",["The end: a kill (Talents Forever) or the encounter ending at 10% (Umbral).","Crushing Embrace: a 20-second cast (Talents Forever) or bound for up to a minute (Umbral)."]],["Prep",["Almost all damage is Nature: resistance gear and Greater Nature Protection Potions.","Six or more healers; no enrage.","Stuns to stop bramble casts."]]],
+ wipe:["Brambles finishing (the most deaths, first death in 79 of 186 wipes)","Emerald Lightning through clumped players","Healers running out of mana","Breath stacks not swapped","Anguished Outburst on players low from a breath"],
+ roles:{tank:["Tanks: face him away, swap every two Breath stacks",[["Breath",["<strong>Point him away from the raid.</strong>","<strong>Swap every two stacks.</strong>","His melee is only about 10% of damage."]]]],
+ healer:["Healers: steady raid healing all fight",[["Healing",["Pace mana: Rootbound Agony never stops.","Heal trapped players first.","<strong>Spend freely during Unstable Dream.</strong>","Save cooldowns for bramble waves."]]]],
+ melee:["Melee: brambles first, then burn in Dreamless Waking",[["Brambles",["<strong>Kill or stun every bramble before its cast ends.</strong>"]],["Burn",["Hold cooldowns and Bloodlust for Dreamless Waking."]]]],
+ ranged:["Ranged: spread for lightning, help on brambles",[["Position",["<strong>Alone or in pairs, 15 yards from the next group.</strong>"]],["Jobs",["Help kill brambles fast.","Cooldowns in Dreamless Waking."]]]]}},
+
+{id:"the-wild-king",name:"The Wild King",short:"Final boss",
+ head:"Kill every Wild Spirit before it reaches its player, swap tanks on Dire Laceration, and heal through Dreamfall.",
+ intro:"Valdrus Blackthorne, the Wild King, is the last boss of Hyjal Summit. He cycles through Spider, Thunder Lizard and Dread Raven forms. From 60% Wild Spirits hunt players and explode on arrival; from 45% Wild Form keeps a piece of every form until he dies. Dreamfall hits the whole raid with Nature every 2 seconds for most of the fight.",
+ facts:["2 tanks","Three phases","About 7:46 kill","92% of pulls wipe"],
+ fix:"Dreamfall 10% weaker, and it now happens every pull (a bug had skipped it).",
+ big:[["69%","of damage in the fastest kill was Dreamfall"],["20 yd","blast when a Wild Spirit reaches its player"],["60%","Wild Spirits start"],["45%","Wild Form starts"]],
+ ab:[["Dreamfall","Starts after the first form or two: about 340 Nature to everyone every 2 seconds for the rest of the fight. Two-thirds of all damage.","Heal through it; Nature resistance; save cooldowns for the end."],
+ ["Malignancy","Poison: about 1,250 Nature every 3 seconds for 30 seconds.","Cure it."],
+ ["Silken Tomb (Spider)","Webs five players in tombs of about 15,400 health.","Stack the tombs and break them with area damage. Flask of Petrification frees you."],
+ ["Savage Slam (Thunder Lizard)","Charges a random player: about 2,800 to everyone within 15 yards and a 4-second stun.","Don't clump."],
+ ["Chain Lightning","Jumps to up to 15 players. In Wild Form it always starts on the main tank.","Spread; main tank stands apart in Wild Form. Grounding Totem absorbs a jump."],
+ ["Dreadful Screech (Raven)","Fears four or five nearby players for 5 seconds. Magic.","Dispel; Tremor Totem and Fear Ward."],
+ ["Dire Laceration (Raven)","Tank bleed: about 1,250 every 2 seconds for 30 seconds and 50% less healing.","Swap tanks on every one."],
+ ["Convoke the Spirits","From 60%: a Wild Spirit every 8 seconds fixates a player and explodes within about 20 yards if it arrives.","Kill every spirit; the fixated player kites it through the boss."],
+ ["Assimilation","Wild Form: a pool every 10 seconds that drains players and heals him.","Leave the pool at once."],
+ ["Cosmic Wrath","Nature bolt, about 4,400 on one player.","Heal the target."],
+ ["Wild Form","15-second cast at 45%; he keeps a piece of every form until he dies.","Bloodlust once it lands."]],
+ steps:{t:"Phases",s:[["100-60%: forms; break tombs, spread for slams and fears"],["60-45%: kill every Wild Spirit before it arrives","k"],["45%: Wild Form; tank apart, Grounding Totems, leave pools, Bloodlust","k"]],cap:"Talents Forever and Umbral agree on the phases and the 60% and 45% marks."},
+ extra:[["Where guides disagree",["Kingly Conviction (immune) and Royal Defiance (more damage): listed by Talents Forever, never seen in kills by Umbral.","Loot lists differ between the guides."]],["Prep",["Nature resistance: Aspect of the Wild, Nature Resistance Totem, potions.","Flask of Petrification and Goblin Sapper Charges for tombs.","Grounding, Tremor Totem, Fear Ward; poison cures; mana consumables for the end."]]],
+ wipe:["A Wild Spirit reaching its player","Dreamfall plus Malignancy draining healers in Wild Form","Chain Lightning on the main tank with the raid clumped","Savage Slam on a clump","Dire Laceration not swapped"],
+ roles:{tank:["Tanks: swap on every Dire Laceration",[["Swaps",["<strong>Swap on every Dire Laceration</strong>: it halves your healing for 30 seconds."]],["Wild Form",["Main tank stands apart: Chain Lightning starts on you."]]]],
+ healer:["Healers: Dreamfall is the whole fight, so pace mana",[["Healing",["Dreamfall never stops once it starts.","Cure Malignancy; dispel Dreadful Screech.","<strong>Save cooldowns and mana for Wild Form.</strong>","Druid healers are very strong here (Umbral)."]]]],
+ melee:["Melee: kill spirits, leave pools",[["Jobs",["<strong>Kill every Wild Spirit before it reaches its player.</strong>","Leave Assimilation pools at once.","Break tombs with area damage or Sapper Charges."]]]],
+ ranged:["Ranged: spread, kite spirits, stack for tombs",[["Position",["Spread for Chain Lightning; stay out of melee for Savage Slam.","Stack when tombs go up so area damage breaks them.","<strong>Fixated by a spirit? Kite it through the boss.</strong>"]]]]}}
+];
+
 const R=["all","tank","healer","melee","ranged"];
 const RN={tank:"Tank",healer:"Healer",melee:"Melee DPS",ranged:"Ranged DPS"};
-const C={chillhowl:"#7fd6ff",tangleclaw:"#ffa45c",khalith:"#a3ef6f",well:"#4fe3d2",amethrax:"#d29bff",dellynar:"#82a9ff",ravus:"#ff8ab3",sonya:"#cfcfe8"};
+const C={chillhowl:"#7fd6ff",tangleclaw:"#ffa45c",khalith:"#a3ef6f",well:"#4fe3d2",amethrax:"#d29bff",dellynar:"#82a9ff",ravus:"#ff8ab3",sonya:"#cfcfe8",
+ bandalar:"#9be36b","ancient-of-decay":"#c9b458","time-lost-battalion":"#ffb347","sylvestris-dusksong":"#6fa0ff","old-gloomlurker":"#7fd8c4","gharalis-the-abyssal":"#4fa8ff","kathris-the-haunted":"#c59bff","anara-chillwind":"#b8c4ff","elder-minderel":"#f0f4ff","tracker-stillwind":"#a6e3ff","council-of-thorns":"#ff7a8a","nythus-the-dreambound":"#3fe08a","the-wild-king":"#ffd34d"};
 const V={chillhowl:"chillhowl",tangleclaw:"tangleclaw",khalith:"khalith",well:"sorrow",amethrax:"amethrax"};
-const st={b:"chillhowl",r:"all"};
+// gates: index of the boss the label sits before → [locked?, label]
+const RAIDS={
+ barrow:{name:"Barrow Deeps",sub:"Raid companion · 10 players · level 60 · checked 12 Dec 2026",B,gates:{5:[1,"Brooch of the Wardens"]}},
+ hyjal:{name:"Hyjal Summit",sub:"Raid companion · 20 players · level 60 · checked 13 Dec 2026",B:H,gates:{1:[0,"Verdant Labyrinth"],4:[0,"Undergrove"],7:[0,"Southern Peaks"],10:[1,"Rootspire"]}}};
+const st={raid:"barrow",b:"chillhowl",r:"all"};
 const $=id=>document.getElementById(id);
 const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const ini=n=>n.replace(/^(The|Elder)\s/,'').split(/\s|'/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('');
 
-$("sel").innerHTML=B.map((b,i)=>(i===5?`<div class="gate">${ic("lock")}Brooch of the Wardens</div>`:'')+`<button id="b-${b.id}" data-b="${b.id}" class="${b.locked?'lk':''}" style="--c:${C[b.id]}" aria-pressed="false"><span class="hex">${i+1}</span><span class="nm">${b.name}</span><small>${b.locked?"Locked":b.short}</small></button>`).join('');
+const drawSel=R0=>{$("rn").textContent=R0.name;$("rs").textContent=R0.sub;
+ for(const x of document.querySelectorAll("#raids button"))x.setAttribute("aria-pressed",x.dataset.raid===st.raid);
+ for(const f of document.querySelectorAll("footer [data-for]"))f.classList.toggle("on",f.dataset.for===st.raid);
+ $("sel").innerHTML=R0.B.map((b,i)=>{const g=R0.gates[i];return(g?`<div class="gate${g[0]?'':' w'}">${g[0]?ic("lock"):''}${g[1]}</div>`:'')+`<button id="b-${b.id}" data-b="${b.id}" class="${b.locked?'lk':''}" style="--c:${C[b.id]}" aria-pressed="false"><span class="hex">${i+1}</span><span class="nm">${b.name}</span><small>${b.locked?"Locked":b.short}</small></button>`}).join('')};
 
 const emblem=b=>`<svg class="emb" viewBox="0 0 200 200" aria-hidden="true"><polygon points="100,6 182,53 182,147 100,194 18,147 18,53" fill="none" stroke="var(--ac)" stroke-width="3"/><polygon points="100,26 164,63 164,137 100,174 36,137 36,63" fill="color-mix(in srgb,var(--ac) 16%,#000)" stroke="var(--ac)" stroke-width="1.5" opacity=".9"/><text x="100" y="124" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="74" fill="var(--ac)">${ini(b.name)}</text>${b.locked?'<g transform="translate(86 140)" stroke="var(--ac)" stroke-width="2.5" fill="none"><rect x="2" y="10" width="24" height="16" rx="3"/><path d="M7 10V6a7 7 0 0 1 14 0v4"/></g>':''}</svg>`;
 
-const render=(b,i)=>{
+const render=(b,i,N)=>{
  let n=0;const T=(cls,html)=>`<section class="t ${cls}" style="--n:${n++}">${html}</section>`;
- let h=T("hero s4",`<div><div class="chips"><span class="${b.locked?'lk':'k'}">${b.locked?'Not killed yet':'Boss '+(i+1)+' of 8'}</span>${b.facts.map(f=>`<span>${f}</span>`).join('')}</div><h2 class="d">${b.name}</h2><p class="lede">${b.head}</p><p>${b.intro}</p></div>${emblem(b)}`);
+ let h=T("hero s4",`<div><div class="chips"><span class="${b.locked?'lk':'k'}">${b.locked?'Not killed yet':'Boss '+(i+1)+' of '+N}</span>${b.facts.map(f=>`<span>${f}</span>`).join('')}</div><h2 class="d">${b.name}</h2><p class="lede">${b.head}</p><p>${b.intro}</p></div>${emblem(b)}`);
  const v=V[b.id];if(v)h+=T("vid s4",`<h3>${ic("play")}Watch the fight</h3><video controls preload="none" playsinline poster="videos/${v}.jpg" src="videos/${v}.mp4" aria-label="${b.name} fight explainer video"></video>`);
  h+=b.big.map(([v,s])=>T("stat",`<b>${v}</b><span>${s}</span>`)).join('');
  if(b.fix)h+=T("note s2",`${ic("alert")}<p><strong>December 10 hotfix.</strong> ${b.fix}</p>`);
@@ -320,20 +638,24 @@ const render=(b,i)=>{
  return h};
 
 const show=()=>{
- const i=Math.max(0,B.findIndex(x=>x.id===st.b)),b=B[i];
+ const R0=RAIDS[st.raid],L=R0.B;drawSel(R0);
+ const i=Math.max(0,L.findIndex(x=>x.id===st.b)),b=L[i];
  document.documentElement.style.setProperty("--ac",C[b.id]);
- for(const x of B)$("b-"+x.id).setAttribute("aria-pressed",x.id===b.id);
+ for(const x of L)$("b-"+x.id).setAttribute("aria-pressed",x.id===b.id);
  for(const c of document.querySelectorAll(".chip"))c.setAttribute("aria-pressed",c.dataset.r===st.r);
  $("nb").textContent=b.name;
  $("out").dataset.r=st.r;
- $("out").innerHTML=render(b,i);
+ $("out").innerHTML=render(b,i,L.length);
 };
 const fromHash=()=>{
  const h=location.hash.slice(1);
- const b=B.find(x=>h.startsWith(x.id));
- if(b){st.b=b.id;const r=h.slice(b.id.length+1);st.r=R.includes(r)?r:"all"}
- else if(R.includes(h))st.r=h;
+ for(const k in RAIDS){
+  const b=RAIDS[k].B.find(x=>h===x.id||h.startsWith(x.id+"-"));
+  if(b){st.raid=k;st.b=b.id;const r=h.slice(b.id.length+1);st.r=R.includes(r)?r:"all";return show()}
+  if(h===k){st.raid=k;st.b=RAIDS[k].B[0].id;return show()}}
+ if(R.includes(h))st.r=h;
  show()};
+$("raids").addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;st.raid=x.dataset.raid;st.b=RAIDS[st.raid].B[0].id;go()});
 const go=()=>{const h=st.b+"-"+st.r;if(location.hash.slice(1)!==h)history.replaceState(null,"","#"+h);show()};
 $("sel").addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;st.b=x.dataset.b;go()});
 $("roles").addEventListener("click",e=>{const x=e.target.closest(".chip");if(!x)return;st.r=x.dataset.r;go();$("out").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
