@@ -182,7 +182,12 @@ html[data-skin] .ab .do{border-radius:16px}
 /* 4 · Fanned hand of cards */
 [data-sel] #sel .fan{display:flex;justify-content:center;padding:34px 0 10px}
 [data-sel] #sel .fc{position:relative;flex:none;width:128px;height:178px;margin:0 -24px;border-radius:22px;overflow:hidden;background:#14171c;box-shadow:0 0 0 2px #000,0 12px 30px -10px #000;transform-origin:50% 120%;z-index:var(--z);transform:translateY(var(--y)) rotate(calc(var(--o)*3.2deg));transition:transform .45s cubic-bezier(.3,1.3,.5,1),box-shadow .3s}
-[data-sel] #sel .fc::before{content:"";position:absolute;inset:0;background:var(--art,none) 88% 40%/auto 240% no-repeat;opacity:.55;transition:opacity .3s}
+[data-sel] #sel .fc::before{content:"";position:absolute;inset:0;background:var(--art,none) var(--fx,75%) var(--fy,70%)/auto 140% no-repeat;opacity:.55;transition:opacity .3s}
+[data-sel] #sel .fc.ph::before{background:radial-gradient(circle,var(--c) 1.1px,transparent 1.7px) 0 0/6px 6px;-webkit-mask:radial-gradient(ellipse 70% 55% at 50% 42%,#000 15%,transparent 75%);mask:radial-gradient(ellipse 70% 55% at 50% 42%,#000 15%,transparent 75%);opacity:.45}
+[data-sel] #sel .fc-ph{position:absolute;z-index:1;left:0;right:0;top:30%;display:flex;flex-direction:column;align-items:center;gap:4px;font:900 64px/.9 "Big Shoulders Display",sans-serif;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--c) 70%,#fff)}
+[data-sel] #sel .fc-ph svg{width:20px;height:20px;color:color-mix(in srgb,var(--c) 70%,#fff);-webkit-text-stroke:0}
+[data-sel] #sel .fc.ph[aria-pressed=true] .fc-ph,[data-sel] #sel .fc.ph:hover .fc-ph{color:color-mix(in srgb,var(--c) 22%,transparent)}
+@media(max-width:900px){[data-sel] #sel .fc-ph{font-size:46px}}
 [data-sel] #sel .fc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#000e);pointer-events:none}
 [data-sel] #sel .fc:hover{transform:translateY(calc(var(--y) - 16px)) rotate(calc(var(--o)*3.2deg));z-index:30}
 [data-sel] #sel .fc:hover::before,[data-sel] #sel .fc[aria-pressed=true]::before{opacity:1}
@@ -838,8 +843,12 @@ ${st.r==="all"?`<h3 class="cx-t">Your job</h3><div class="cx-r">${RK().map(k=>ro
 const VS=()=>document.documentElement.dataset.sel;
 const nm=b=>`<b>${b.name}</b><small>${b.locked?"Locked":b.short}</small>`;
 const artV=b=>art(b)?`--art:url('${art(b)}');`:'';
+// where the boss sits on its poster (centre x, y as 0-1), measured from the posters
+const FOC={amethrax:[.64,.45],"anara-chillwind":[.63,.5],"ancient-of-decay":[.7,.45],bandalar:[.63,.5],chillhowl:[.6,.5],"council-of-thorns":[.72,.55],"elder-minderel":[.6,.55],"gharalis-the-abyssal":[.6,.45],"kathris-the-haunted":[.7,.5],khalith:[.55,.5],"nythus-the-dreambound":[.6,.5],"old-gloomlurker":[.72,.55],well:[.63,.55],"sylvestris-dusksong":[.63,.5],tangleclaw:[.7,.5],"the-wild-king":[.62,.5],"time-lost-battalion":[.63,.55],"tracker-stillwind":[.73,.55]};
+// card shows ~1/3.46 of the poster width at 140% height; y kept low enough to crop out the poster title
+const focV=b=>{const[x,y]=FOC[b.id]||[.7,.5],v=Math.max(y,.56);return`--fx:${Math.round((x*3.46-.5)/2.46*100)}%;--fy:${Math.round(Math.min(1,(v*1.4-.5)/.4)*100)}%;`};
 const PICK={
- fan:(R0,L)=>{const n=L.length;return`<div class="fan">${L.map((b,i)=>{const o=i-(n-1)/2,g=R0.gates[i];return`<button id="b-${b.id}" data-b="${b.id}" class="fc${b.locked?' lk':''}" style="--c:${C[b.id]};${artV(b)}--o:${o};--y:${(o*o*1.1).toFixed(1)}px;--z:${n-Math.abs(Math.round(o))}" aria-pressed="false">${g?`<span class="fc-g">${g[0]?ic("lock"):''}${g[1]}</span>`:''}<span class="fc-n">${i+1}</span><span class="fc-t">${nm(b)}</span></button>`}).join('')}</div>`}};
+ fan:(R0,L)=>{const n=L.length;return`<div class="fan">${L.map((b,i)=>{const o=i-(n-1)/2,g=R0.gates[i];return`<button id="b-${b.id}" data-b="${b.id}" class="fc${b.locked?' lk':''}${art(b)?'':' ph'}" style="--c:${C[b.id]};${artV(b)}${focV(b)}--o:${o};--y:${(o*o*1.1).toFixed(1)}px;--z:${n-Math.abs(Math.round(o))}" aria-pressed="false">${g?`<span class="fc-g">${g[0]?ic("lock"):''}${g[1]}</span>`:''}<span class="fc-n">${i+1}</span>${art(b)?'':`<span class="fc-ph" aria-hidden="true">${ini(b.name)}</span>`}<span class="fc-t">${nm(b)}</span></button>`}).join('')}</div>`}};
 const SEL=R0=>{
  $("rn").textContent=R0.name;$("rs").textContent=R0.sub;
  for(const x of document.querySelectorAll("#raids button"))x.setAttribute("aria-pressed",x.dataset.raid===st.raid);
