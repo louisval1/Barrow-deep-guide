@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-skin="codex" data-lay="codex" data-var="bleed" data-sel="fan">
+<html lang="en" data-skin="codex" data-lay="codex" data-var="bleed" data-sel="fan" data-rf="impact">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -197,6 +197,63 @@ html[data-skin] .ab .do{border-radius:16px}
 @media(max-width:900px){[data-sel] #sel .fc{width:96px;height:140px;margin:0 -30px}[data-sel] #sel .fc-t b{font-size:15px}[data-sel] #sel .fc-t small,[data-sel] #sel .fc-g{display:none}}
 @media(max-width:560px){[data-sel] #sel .fan{flex-wrap:wrap;gap:10px;padding-top:10px}[data-sel] #sel .fc,[data-sel] #sel .fc:hover{margin:0;width:calc(25% - 8px);transform:none}[data-sel] #sel .fc[aria-pressed=true]{transform:scale(1.04)}}
 
+
+/* ===== role-first card ===== */
+.rc{--rc:#fff;position:relative;overflow:hidden;margin:0 0 36px;padding:clamp(22px,3vw,34px);border-radius:34px;background:color-mix(in srgb,var(--rc) 9%,#0d1014);box-shadow:inset 0 0 0 2px var(--rc);isolation:isolate}
+.rc-tank{--rc:#6ab0ff}.rc-healer{--rc:#6be39a}.rc-melee{--rc:#ff7a5c}.rc-ranged{--rc:#ffc94d}
+.rc>*{position:relative}
+.rc-h{display:flex;align-items:center;gap:18px}
+.rc-i{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--rc);color:#000}
+.rc-i svg{width:34px;height:34px;stroke-width:2.4}
+.rc-k{margin:0;color:var(--dim);font-size:15px}
+.rc h3{margin:0;font:900 clamp(48px,6.5vw,80px)/.88 "Big Shoulders Display",sans-serif;color:var(--rc);letter-spacing:-.01em}
+.rc-t{margin:18px 0 20px;max-width:44ch;font-size:clamp(20px,2.2vw,26px);line-height:1.3;font-weight:700;color:#fff}
+.rc-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 36px}
+.rc h5{margin:0 0 6px;font-size:15px;color:var(--rc)}
+.rc li::marker{color:var(--rc)}
+.rc-x{display:inline-flex;align-items:center;gap:8px;margin-top:22px;min-height:44px;padding:0 18px;border-radius:999px;background:none;border:1.5px solid #ffffff38;color:#fff;font-weight:700;font-size:15px}
+.rc-x:hover{border-color:var(--rc);color:var(--rc)}
+.rc-x:focus-visible{outline:3px solid var(--rc);outline-offset:3px}
+.rc-w,.rc-sfx,.rc-bar{display:none}
+
+/* 1 · Banner: the button morphs into the card */
+[data-rf=morph] .rc{view-transition-name:rolecard}
+[data-rf=morph] .rc-w{display:block;position:absolute;z-index:-1;right:-30px;top:-40px;width:300px;height:300px;color:var(--rc);opacity:.16;stroke-width:1.2;rotate:-14deg}
+::view-transition-group(rolecard){animation-duration:.55s;animation-timing-function:cubic-bezier(.25,1,.3,1)}
+::view-transition-old(rolecard){animation:none;opacity:0}
+::view-transition-new(rolecard){animation:none;opacity:1}
+::view-transition-group(rolecard),::view-transition-image-pair(rolecard){overflow:clip;border-radius:34px}
+::view-transition-new(rolecard){height:100%;object-fit:cover;object-position:top}
+
+/* 2 · Manga impact: speed lines burst behind a spiky badge */
+[data-rf=impact] .rc{animation:punch .5s cubic-bezier(.3,1.5,.5,1)}
+[data-rf=impact] .rc::before{content:"";position:absolute;z-index:-1;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,color-mix(in srgb,var(--rc) 45%,transparent) 0 1.6deg,transparent 1.6deg 6deg);
+ -webkit-mask:radial-gradient(circle at 50% 50%,transparent 8%,#000 30%,transparent 58%);mask:radial-gradient(circle at 50% 50%,transparent 8%,#000 30%,transparent 58%);translate:-33% -34%;animation:burst .8s cubic-bezier(.2,.9,.3,1)}
+[data-rf=impact] .rc-i{width:84px;height:84px;border-radius:0;clip-path:polygon(50% 0,61% 24%,85% 15%,76% 39%,100% 50%,76% 61%,85% 85%,61% 76%,50% 100%,39% 76%,15% 85%,24% 61%,0 50%,24% 39%,15% 15%,39% 24%);animation:spin .6s cubic-bezier(.3,1.4,.5,1)}
+[data-rf=impact] .rc h3{color:#fff;text-shadow:4px 4px 0 var(--rc)}
+[data-rf=impact] .rc-sfx{display:block;position:absolute;top:18px;right:28px;font:900 clamp(46px,7vw,96px)/1 "Big Shoulders Display",sans-serif;color:transparent;-webkit-text-stroke:2px var(--rc);rotate:-9deg;animation:sfx .55s .12s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes punch{0%{transform:scale(.92)}100%{transform:none}}
+@keyframes burst{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+@keyframes spin{from{rotate:-90deg;scale:.4}to{rotate:0deg;scale:1}}
+@keyframes sfx{from{opacity:0;scale:2.2}to{opacity:1;scale:1}}
+
+/* 3 · Raid frame: a cast bar fills with the job */
+[data-rf=frame] .rc{background:#0d1014;box-shadow:inset 0 0 0 1.5px #2a2f37;animation:drop .45s cubic-bezier(.25,1,.3,1)}
+[data-rf=frame] .rc-i{background:#14171c;color:var(--rc);box-shadow:0 0 0 3px var(--rc),0 0 22px color-mix(in srgb,var(--rc) 55%,transparent)}
+[data-rf=frame] .rc-t{display:none}
+[data-rf=frame] .rc-bar{display:block;position:relative;margin:20px 0 22px;min-height:52px;border-radius:999px;background:#191c22;overflow:hidden;box-shadow:inset 0 0 0 1.5px #2a2f37}
+[data-rf=frame] .rc-bar::before{content:"";position:absolute;inset:0;border-radius:999px;background:var(--rc);transform-origin:left;animation:cast .9s .15s cubic-bezier(.4,0,.2,1) both}
+[data-rf=frame] .rc-tank .rc-bar::before{background:repeating-linear-gradient(135deg,var(--rc) 0 14px,color-mix(in srgb,var(--rc) 78%,#000) 14px 18px)}
+[data-rf=frame] .rc-healer .rc-bar::before{background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 70%,#000),var(--rc) 70%,#d8ffe6);animation:cast .9s .15s cubic-bezier(.4,0,.2,1) both,glow 1.2s 1.05s ease-out}
+[data-rf=frame] .rc-melee .rc-bar::before{background:repeating-linear-gradient(45deg,var(--rc) 0 6px,color-mix(in srgb,var(--rc) 80%,#000) 6px 8px),var(--rc);background-blend-mode:multiply}
+[data-rf=frame] .rc-ranged .rc-bar::before{background:radial-gradient(color-mix(in srgb,var(--rc) 70%,#000) 1.6px,transparent 2.2px) 0 0/8px 8px,var(--rc)}
+[data-rf=frame] .rc-bar span{position:relative;display:block;padding:12px 24px;color:#000;font-weight:700;font-size:clamp(17px,1.8vw,21px);line-height:1.35;animation:fade .3s .7s both}
+[data-rf=frame] .rc-b>div{padding-left:16px;box-shadow:inset 3px 0 0 var(--rc)}
+@keyframes drop{from{opacity:0;translate:0 -18px}to{opacity:1;translate:0}}
+@keyframes cast{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes glow{0%{box-shadow:inset 0 0 0 0 #fff0}40%{box-shadow:inset 0 0 26px 2px #ffffffaa}100%{box-shadow:inset 0 0 0 0 #fff0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:620px){[data-rf=impact] .rc-sfx{top:auto;bottom:16px;font-size:44px}.rc-h{gap:12px}.rc-i{width:56px;height:56px}}
 </style>
 </head>
 <body>
@@ -766,13 +823,13 @@ ${stepsN(b)}${tlN(b)}
 /* One bubble: round 2 variations */
 const VAR=()=>document.documentElement.dataset.var;
 D.codex=(b,i,N)=>{const ck=VAR()==="checklist",p=art(b);
-return`<article class="cx">${p?`<div class="cx-art" style="--art:url('${p}')" aria-hidden="true"></div>`:''}
+return`<article class="cx">${p?`<div class="cx-art" style="--art:url('${p}')" aria-hidden="true"></div>`:''}${st.r!=="all"?roleCard(b,st.r):''}
 <header class="cx-h"><div><p class="cx-k">${tag(b,i,N)}</p><h2 class="d">${b.name}</h2><p class="lede">${b.head}</p><p>${b.intro}</p>${chipsN(b)}</div>${vidEl(b,'cx-v')||emblem(b)}</header>
 ${statsN(b,'cx-s')}${notesN(b)}
 <div class="cx-th"><h3 class="cx-t">Abilities</h3>${ck?`<p class="ck-n" aria-live="polite"><span id="ckn">0</span> of ${b.ab.length} counters learned<i><b id="ckb"></b></i></p>`:''}</div>
 <dl class="cx-a">${b.ab.map(([n,w,d])=>`<div><dt>${n}</dt><dd>${w}</dd><dd class="do">${ck?`<label><input type="checkbox" class="ck"><span>${d}</span></label>`:`${ic("check")}<span>${d}</span>`}</dd></div>`).join('')}</dl>
 ${stepsN(b)}${tlN(b)}
-<h3 class="cx-t">Your job</h3><div class="cx-r">${RK().map(k=>roleSec(b,k)).join('')}</div>
+${st.r==="all"?`<h3 class="cx-t">Your job</h3><div class="cx-r">${RK().map(k=>roleSec(b,k)).join('')}</div>`:''}
 <div class="cx-w">${wipeSec(b)}</div></article>`};
 
 
@@ -795,6 +852,19 @@ const SEL=R0=>{
   a[0].dataset.b=(L[i-1]||{}).id||"";a[0].disabled=!i;a[1].dataset.b=(L[i+1]||{}).id||"";a[1].disabled=i===L.length-1;
   const c=s.querySelector(".pg-c");c.style.cssText=`--c:${C[b.id]};${artV(b)}`;c.innerHTML=`<span class="pg-p"></span><span class="pg-n">${i+1}<small>of ${L.length}</small></span><span class="pg-t">${nm(b)}</span>`;c.classList.remove("go");void c.offsetWidth;c.classList.add("go")}};
 
+/* Role-first card */
+const RF=()=>document.documentElement.dataset.rf||"morph";
+const SFX={tank:"Clang!",healer:"Mend!",melee:"Slash!",ranged:"Twang!"};
+const roleCard=(b,k)=>{const[t,c]=b.roles[k];return`<section class="rc rc-${k}" aria-label="${RN[k]} advice">
+<svg class="rc-w" aria-hidden="true"><use href="#i-${k}"/></svg><span class="rc-sfx" aria-hidden="true">${SFX[k]}</span>
+<div class="rc-h"><span class="rc-i" aria-hidden="true">${ic(k)}</span><div><p class="rc-k">Your job on ${b.name}</p><h3>${RN[k]}</h3></div></div>
+<div class="rc-bar"><span>${rt(t)}</span></div><p class="rc-t">${rt(t)}</p>
+<div class="rc-b">${c.map(([hh,l])=>`<div><h5>${hh}</h5>${list(l)}</div>`).join('')}</div>
+<button class="rc-x" type="button">${ic("all")}Show every role</button></section>`};
+const pickRole=(r,chip)=>{const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,upd=()=>{st.r=r;go();if(r!=="all")$("out").scrollIntoView({block:"start"})};
+ if(!rm&&document.startViewTransition&&RF()==="morph"&&chip&&r!=="all"){const o=document.querySelector(".rc");if(o)o.style.viewTransitionName="none";chip.style.viewTransitionName="rolecard";document.startViewTransition(()=>{chip.style.viewTransitionName="";upd()})}else upd()};
+$("out").addEventListener("click",e=>{if(e.target.closest(".rc-x"))pickRole("all")});
+
 const show=()=>{
  const R0=RAIDS[st.raid],L=R0.B;(VS()?SEL:drawSel)(R0);
  const i=Math.max(0,L.findIndex(x=>x.id===st.b)),b=L[i];
@@ -816,7 +886,7 @@ const fromHash=()=>{
 $("raids").addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;st.raid=x.dataset.raid;st.b=RAIDS[st.raid].B[0].id;go()});
 const go=()=>{const h=st.b+"-"+st.r;if(location.hash.slice(1)!==h)history.replaceState(null,"","#"+h);show()};
 $("sel").addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;st.b=x.dataset.b;go()});
-$("roles").addEventListener("click",e=>{const x=e.target.closest(".chip");if(!x)return;st.r=x.dataset.r;go();$("out").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+$("roles").addEventListener("click",e=>{const x=e.target.closest(".chip");if(x)pickRole(x.dataset.r,x)});
 window.addEventListener("hashchange",fromHash);
 fromHash();
 }
