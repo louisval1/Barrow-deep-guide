@@ -381,8 +381,9 @@ html[data-skin] .ab .do{border-radius:16px}
  <p>Sources: <a href="https://www.method.gg/wow-forever/raids/onyxias-lair/onyxia">Method</a> · <a href="https://www.theclick.gg/wow-forever-onyxia-raid-guide/">The Click</a> · <a href="https://skycoach.gg/blog/wow-forever/articles/forever-onyxias-lair-raid-guide">Skycoach</a> · <a href="https://www.warcrafttavern.com/forever/guides/onyxias-lair/">Warcraft Tavern</a></p></div>
  <div data-for="hyjal"><p><strong>December 10 hotfix:</strong> every Hyjal Summit enemy does 25% less melee damage, plus the per-boss changes listed on each boss. Kill times and wipe rates come from logs made around the hotfix, so expect shorter fights. Where guides disagree, the page says so; damage numbers are approximate.</p>
  <p>Sources: <a href="https://talentsforever.com/raids/hyjal-summit/bandalar">Talents Forever</a> · <a href="https://umbralmarket.com/forever/guides/hyjal-summit/bandalar">Umbral Market</a> · <a href="https://www.method.gg/wow-forever/raids/hyjal-summit/bandalar">Method</a> · <a href="https://www.warcrafttavern.com/forever/guides/bandalar/">Warcraft Tavern</a></p></div>
- <div data-for="barrow"><p><strong>December 10 hotfix:</strong> enemies across the raid do 25% less melee damage (guides disagree on whether this covers every enemy or just the bosses), plus per-boss changes listed on each boss. Kill and wipe statistics come from logs made before the hotfix. Where guides disagree, the page says so; damage numbers are approximate.</p>
- <p>Sources: <a href="https://talentsforever.com/raids/barrow-deeps/chillhowl">TalentsForever</a> · <a href="https://umbralmarket.com/forever/guides/barrow-deeps">Umbral Market</a> · <a href="https://www.method.gg/wow-forever/raids/the-barrow-deeps">Method</a> · <a href="https://www.neverff.com/wow-forever/raids/barrow-deeps">NeverFF</a> · <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-raids-overview/">ConquestCapped</a> · <a href="https://www.mmowire.com/wow-forever/wow-forever-chillhowl-boss-guide">MMOWire</a> · <a href="https://warcraft.wiki.gg/wiki/Barrow_Deeps_(instance)">Warcraft Wiki</a></p></div>
+ <div data-for="barrow"><p><strong>New, 16 December:</strong> the three prison bosses were first killed on 15 December, and a hidden ninth boss, Umbrinoth, was found behind Sonya. Their guides come from the first kills and early logs, so expect changes. The 15 December hotfix cut trash health by 15% and trimmed Chillhowl, Khalith, Tangleclaw and Well of Sorrow damage by about 10–15%; those cuts aren't in each boss's numbers yet.</p>
+ <p><strong>December 10 hotfix:</strong> enemies across the raid do 25% less melee damage (guides disagree on whether this covers every enemy or just the bosses), plus per-boss changes listed on each boss. Kill and wipe statistics come from logs made before the hotfix. Where guides disagree, the page says so; damage numbers are approximate.</p>
+ <p>Sources: <a href="https://talentsforever.com/raids/barrow-deeps/chillhowl">TalentsForever</a> · <a href="https://umbralmarket.com/forever/guides/barrow-deeps">Umbral Market</a> · <a href="https://www.method.gg/wow-forever/raids/the-barrow-deeps">Method</a> · <a href="https://www.neverff.com/wow-forever/raids/barrow-deeps">NeverFF</a> · <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-raids-overview/">ConquestCapped</a> · <a href="https://www.mmowire.com/wow-forever/wow-forever-chillhowl-boss-guide">MMOWire</a> · <a href="https://warcraft.wiki.gg/wiki/Barrow_Deeps_(instance)">Warcraft Wiki</a> · <a href="https://timesaver.gg/guides/wow-forever/barrow-deeps">Timesaver</a> · <a href="https://wowforever.be/guides/raids/barrow-deeps/">WoW Forever Belgium</a> · <a href="https://www.hotspawn.com/world-of-warcraft/news/barrow-deeps-secret-boss-umbrinoth-wow-forever">Hotspawn</a> · <a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-15-2026">Blizzard hotfixes</a></p></div>
 </footer></main>
 <script>
 {
@@ -494,61 +495,97 @@ const B=[
  melee:["Melee: stay behind him and out of the crystals",[["Positioning",["<strong>Stay behind him</strong>, out of the frontal cone and its knockback."]],["Crystals",["Walk away from each new crystal as the raid moves with the boss."]],["Damage",["Use cooldowns early. The room fills up, so a long fight gets harder."]]]],
  ranged:["Ranged: move with the raid and push damage before room runs out",[["Positioning",["Stay behind the boss and move clockwise with the raid when crystals spawn."]],["Damage",["Push damage: a slow kill runs out of room."]]]]}},
 
-{id:"dellynar",name:"Del'lynar Songwood",short:"Behind the gate",locked:true,
- head:"Not killed yet: an arcane caster with orbs, images, and a raid-wide stun",
- intro:"Behind the Vord'anaar Prison door. No raid has reached him, so there are no tactics yet. These abilities come from the game files and may change. One developer expected it to take more than a week to open the door.",
- facts:["Single boss","No phases described","0 kills as of 12 Dec"],
- big:[["10 yd","from him and every image"],["5 yd","from a Runic Tempest carrier"],["12 s","raid-wide Time Stop"]],
- ab:[["Arcane Orb","Flies at a target with 4 charges. Each player it touches takes damage and absorbs a charge; on arrival it hits the whole raid once per charge left. Each touch leaves Arcane Vulnerability for 30s.","Soak it in turns, rotating players."],
-  ["Time Stop","Stuns the whole raid for 12s.","Top everyone up before it."],
-  ["Inexorable Advance","He blinks across the room and blasts everyone within 10 yards of him and of each image.","Stay 10 yards from him and all images."],
-  ["Runic Tempest","A rune on one player for 12s that hurts everyone within 5 yards of them.","The carrier steps away from others."],
-  ["Overflowing Mana","Blasts leave arcane pools.","Leave pools at once."],
-  ["Astral Presence","His Arcane Images can't be damaged.","Don't attack them."],
-  ["Open Portal","5s cast. What comes through isn't in the data.","Unknown."]],
- wipe:[],
+{id:"dellynar",name:"Del'lynar Songwood",short:"Arcane warden",
+ head:"Soak every Arcane Orb in turns, stay 8 yards from his images, and top up before the 10% Time Stop",
+ intro:"The first boss behind the Vord'anaar Prison door, which opens with the Brooch of the Wardens. An arcane caster with four untouchable images. Almost all of his damage is Arcane, and the fight is mostly about soaking his orbs cleanly. First killed by Ice Bear on 15 December.",
+ facts:["1–2 tanks · 2–3 healers (Umbral)","One phase; Time Stop below 10%","Kill in about 3–4 min","Over 60 guilds by 16 Dec"],
+ fixT:"December 15 hotfix.",fix:"A bug that sometimes stopped his fight from ending was fixed. His health was not cut.",
+ big:[["4","charges per Arcane Orb: soak with 3–4 players"],["8 yd","from every Arcane Image"],["5 yd","from the Runic Tempest carrier"],["12 s","raid-wide Time Stop below 10%"]],
+ ab:[["Arcane Orb","3.5s cast about every 30s. The orb flies at his target with 4 charges. Each player it touches takes about 780 Arcane, gets Arcane Vulnerability for 30s and uses up a charge. When it lands, it hits the whole raid once per charge left.","3–4 players soak each orb, in two groups that take turns. Unsoaked orbs have wiped whole raids."],
+  ["Arcane Vulnerability","Your next orb hit within 30s does far more damage to you.","Never soak twice in a row."],
+  ["Arcane Images","Four images that can't be damaged. Each channels Arcane Cascade, about 1,250 Arcane every 2s to everyone within 8 yards.","Stay 8 yards from every image. Don't attack them."],
+  ["Inexorable Advance","About once a minute he teleports across the room with his images and blasts everyone within 10 yards of him or any image (about 2,800 Arcane).","Gather in the middle before it, then run together to the wall opposite where he lands."],
+  ["Overflowing Mana","Pools left by the teleport for 6s, about 620 Arcane every 0.5s.","Step out at once."],
+  ["Runic Tempest","About once a minute, a rune on one player for 12s that hits everyone within 5 yards of them.","The carrier stands alone; everyone keeps 5 yards apart."],
+  ["Time Stop","Below 10% health he stuns the whole raid, healers included, for 12s.","Top everyone up before he reaches 10%."],
+  ["Open Portal","5s cast right after Time Stop.","Nothing has come through in any kill yet: the fight ends as the stun ends."]],
+ steps:{t:"Each minute",s:[["Arcane Orb"],["Runic Tempest","k"],["Arcane Orb"],["Gather in the middle"],["Inexorable Advance: run to the far wall","k"]],cap:"Orbs come about every 30s. Below 10%: Time Stop for 12s, then Open Portal, and the kill."},
+ extra:[["Before the pull",["Arcane resistance helps: every ability is Arcane. Greater Arcane Protection Potions for orb soakers.","Assign two soak groups of 3–4 and decide the order before the pull."]]],
+ wipe:["Nobody soaking an orb: the eruption can kill every non-tank.","A soaker taking a second orb while Arcane Vulnerability is still up.","The Runic Tempest carrier staying in the raid (one guild lost the same player in five pulls).","The raid below full health when Time Stop lands."],
  roles:{
- tank:["Tank: prep notes from game files",[["Expect",["He blinks around the room (Inexorable Advance). Be ready to pick him up wherever he lands, staying 10 yards from his images.","Open Portal may bring adds; nothing is known yet."]]]],
- healer:["Healers: prep notes from game files",[["Expect",["<strong>Time Stop stuns everyone, healers included, for 12 seconds.</strong> Keep the raid high before it.","Arcane Orb soakers take damage and get Arcane Vulnerability; watch them."]]]],
- melee:["Melee: prep notes from game files",[["Expect",["Stay 10 yards from him when he blinks, and from every image.","Don't hit the images; they can't be damaged."]]]],
- ranged:["Ranged: prep notes from game files",[["Expect",["Rotate soaking Arcane Orbs, since each touch leaves a 30-second vulnerability.","If you carry Runic Tempest, step 5 yards from everyone."]]]]}},
+ tank:["Tanks: hold him still so soakers can reach the orb path",[["Positioning",["<strong>Hold him in one spot</strong> at maximum melee range, so the soak groups can line up on the orb path.","One tank is enough. With two, trade after every orb."]],["Orbs and teleports",["If an orb picks the other tank, taunt and stay out of its path.","Leave the 10-yard circle around him when he teleports, and keep 8 yards from his images when you pick him up again."]]]],
+ healer:["Healers: heal the soakers, then everyone before 10%",[["Orbs",["Each soaker takes about 780; the eruption hits everyone if charges are left. Shield or pre-heal the soak group."]],["Spikes",["Inexorable Advance and the mana pools come next. Heal after each teleport."]],["Time Stop",["<strong>Get the whole raid to full before he reaches 10%</strong>: you're stunned for 12 seconds too."]]]],
+ melee:["Melee: soak in your turn and mind the images",[["Soaking",["Join your soak group's orb and <strong>never soak with Arcane Vulnerability on you</strong>."]],["Images",["Stay 8 yards from every image. Don't attack them: they can't be hurt."]],["Teleports",["Gather in the middle before he teleports, then run with the raid to the far wall."]]]],
+ ranged:["Ranged: spread in a half circle behind the orb path",[["Positioning",["Stand in a loose half circle behind the orb path, 8 yards from the images."]],["Soaking",["Take your group's orbs and skip the next one."]],["Runic Tempest",["If the rune is on you, walk 5 yards from everyone for 12 seconds."]]]]}},
 
-{id:"ravus",name:"Ravus and Darlissa",short:"Behind the gate",locked:true,
- head:"Not killed yet: two linked bosses that charm players into fighting for them",
- intro:"Behind the Vord'anaar Prison door. No raid has reached this fight, so there are no tactics yet. These abilities come from the game files and may change. Players are pulled toward the bosses, and anyone who reaches one is charmed and makes that boss stronger.",
- facts:["Two linked bosses","No phases described","0 kills as of 12 Dec"],
- big:[["40 yd","range of the pull toward the bosses"],["7","charmed players and a boss enrages"]],
- ab:[["Eternal Bondage","Links the two. Game data suggests 100% of damage is shared (one health pool), but a similar link on Khalith turned out to be two bars.","Unconfirmed: watch both bars."],
-  ["Primal Attraction","Pulls players toward their \"soulmate\" boss from 40 yards. Anyone who reaches one becomes Love Crazed.","Resist the pull."],
-  ["Ravus Reverer / Darlissa Devotee","A charmed player becomes that boss's follower.","Unknown how to break it."],
-  ["Subjects","Each boss gains strength for every follower and enrages at 7 stacks.","Keep players from reaching them."],
-  ["Love Crazed","+50% attack speed and more damage until removed.","Unknown."],
-  ["Possibly also","Heartbreak (instant, 15 yards, kills a charmed target), Love Overwhelming (60s, +60% attack speed) and Passion Nova (2s cast, 30-yard Shadow blast). Not confirmed for this fight.","Unknown."]],
- wipe:[],
+{id:"ravus",name:"Ravus and Darlissa",short:"Bound lovers",
+ head:"Tank them 30 yards apart, break every charm before it lands, and drop your bomb at the edge",
+ intro:"The second prison boss: two lovers bound together. Kill logs suggest they share one health pool, so damage on either counts for both and they die together. Every 40 seconds each one charms a player into walking to them. First killed by Disband on 15 December.",
+ facts:["2 tanks · 3 healers (Umbral)","One phase","Kill in about 3.5–5.5 min","Over 30 guilds by 16 Dec"],
+ fixT:"Hotfixes.",fix:"No boss-specific change yet.",
+ big:[["9–10k","Ravish: kills anyone but a tank"],["30 yd","Passion Nova reach: tank them apart"],["40 s","between Primal Attraction charms"],["50%","health breaks a charm"]],
+ ab:[["Eternal Bondage","Links the two. Kill logs suggest one shared health pool.","Hit whichever boss your raid picked."],
+  ["Ravish","2s cast from each boss about every 13s: about 9,200–10,200 Physical.","One tank per boss, defensives up. If a tank dies, the next player in line dies to every Ravish."],
+  ["Passion Nova","2s cast about every 20s per boss: about 2,500 Shadow to everyone within 30 yards of that boss.","Tank them more than 30 yards apart so the raid only takes one nova at a time."],
+  ["Out With a Bang","Every 30s each boss marks a player. After 6s it hits everyone within 15 yards for about 2,800 Shadow and leaves a Wicked Discharge pool.","Walk to the edge before it goes off."],
+  ["Wicked Discharge","A pool, about 860 Shadow per second.","Step out at once."],
+  ["Primal Attraction","Every 40s each boss charms a player, reportedly the one farthest from it. They walk to the boss, attacking the raid on the way.","Root, stun, slow or fear them, and bring them to half health to break the charm."],
+  ["Heartbreak","A charmed player who reaches their boss is killed instantly.","Never let a charm reach its boss."],
+  ["Subjects","In the game files each boss grows stronger per charmed follower and enrages at seven.","Not seen in any kill."]],
+ steps:{t:"Per boss, on its own timer",s:[["Ravish (every ~13s)"],["Passion Nova (every ~20s)"],["Out With a Bang (30s)","k"],["Primal Attraction (40s)","k"]],cap:"Both bosses run these, so marks and charms usually come in pairs."},
+ extra:[["Before the pull",["Shadow resistance: almost everything but Ravish is Shadow. Greater Shadow Protection Potions.","Park one spare player (a third healer or a warlock) farthest from each boss, so the charm takes them and not a tank or main healer. Reset it after each new pool."]],["Crowd control that worked",["Frost Nova, Frost Trap, Wing Clip, Hamstring, Hammer of Justice, Kidney Shot and Polymorph were all used on charmed players in the first kills.","Keep DoTs off charmed players."]]],
+ wipe:["A tank dying to Ravish: the next player dies to every following one.","Charmed players reaching their boss (one guild lost nine players to Heartbreak in four wipes).","Standing in Wicked Discharge.","Bosses tanked too close together, so the raid takes both novas."],
  roles:{
- tank:["Tanks: prep notes from game files",[["Expect",["Two bosses, likely one each. Watch for charmed players with Love Crazed (+50% attack speed) hitting you or the healers."]]]],
- healer:["Healers: prep notes from game files",[["Expect",["The pull covers 40 yards, so healers will be pulled in too. Charmed players may need to be healed or controlled; nothing is known yet."]]]],
- melee:["Melee: prep notes from game files",[["Expect",["You start closest to the bosses, so watch for the pull and the charm. Each charmed player strengthens a boss."]]]],
- ranged:["Ranged: prep notes from game files",[["Expect",["Fight the pull and stay away from the bosses. If damage is shared, split it however the raid decides."]]]]}},
+ tank:["Tanks: one boss each, 30 yards apart, a defensive on every Ravish",[["Positioning",["<strong>Pull them to the back of the room, more than 30 yards apart</strong>, so bomb carriers only walk a few steps to the edge."]],["Ravish",["A defensive or a big heal for every Ravish. A missed taunt puts Ravish on someone who dies to it."]]]],
+ healer:["Healers: one nova at a time, plus the bombs",[["Damage",["Passion Nova hits everyone within 30 yards of the casting boss: about a fifth of all damage.","Out With a Bang adds about 2,800 to anyone within 15 yards of the carrier."]],["Tanks",["Keep both tanks topped for Ravish. Raids that struggled added a third healer and killed on the next pull."]]]],
+ melee:["Melee: stop charmed players and keep off the pools",[["Charms",["<strong>Hamstring, Kidney Shot, Hammer of Justice</strong>: stop a charmed player before they reach their boss, and bring them to half health to free them."]],["Damage",["Hit the boss your raid picked. Raids split differently; some put four fifths on one boss."]],["Bombs and pools",["If you're marked, walk to the edge. Step out of Wicked Discharge at once."]]]],
+ ranged:["Ranged: root and slow the charms, stand where you're told",[["Charms",["Frost Nova, Frost Trap, Polymorph: slow or hold charmed players, then bring them to half health."]],["Positioning",["The spare player parked farthest from a boss takes that boss's charm. If that's you, stay there."]],["Bombs",["Carry your bomb to the edge before the 6 seconds are up."]]]]}},
 
-{id:"sonya",name:"Sonya Darkhallow",short:"Final boss",locked:true,
- head:"Not killed yet: a shadow assassin with knives, knockbacks and pools",
- intro:"Probably the final boss, behind the Vord'anaar Prison door. The game files call her encounter \"The Fallen Warden\", and she has been titled \"The Iron Raven\". No raid has reached her, so there are no tactics yet. These abilities come from the game files and may change.",
- facts:["Final boss (probably)","No phases described","0 kills as of 12 Dec"],
- big:[["30 yd","Shadow Wave knockback"],["15 s","Fan of Knives bleed"]],
- ab:[["Fan of Knives","0.5s cast. Physical damage to everyone around her, then a bleed every 3s for 15s.","Expect to heal through bleeds."],
-  ["Shadowstep","Teleports next to a player, then sends a shadow wave at their spot.","Unknown."],
-  ["Shadow Barrage","3s cast. Shadow damage around her, a knockback, and a pool left behind.","Watch where you'll land."],
-  ["Shadow Pool","Left after Barrage; damages anyone standing in it.","Stay out."],
-  ["Shadow Wave","2s channel. Shadow damage within 30 yards and a knockback.","Position so the knockback is safe."],
-  ["Enveloping Shadows","3s cast. Shadow damage to the whole raid, then knives at one player's spot.","Move off the marked spot."],
-  ["Possibly also","Avatar of Vengeance (spell reflect), Spirits of Vengeance (invulnerable spirits attacking random players), Shadow Strike, Shadow Trap and Mark of the Raven. Not confirmed as hers.","Unknown."]],
- wipe:[],
+{id:"sonya",name:"Sonya Darkhallow",short:"Fallen Warden",
+ head:"Trade tanks on Shadow Strike, survive the shadows, then burst the Avatar at 20%",
+ intro:"The last boss behind the prison door, called \"The Fallen Warden\" in the game files. A shadow assassin whose damage is almost all Shadow. At about 20% the Avatar of Vengeance shields her, and the fight is decided by how fast you kill it. After the kill a healer can resurrect her to open the way to Umbrinoth. First killed by Ice Bear on 15 December.",
+ facts:["2 tanks · 2 healers carried a kill","Two parts: Sonya, then the Avatar","First logged kill: 5:01, no deaths","About 48 wipes before that kill"],
+ fixT:"Hotfixes.",fix:"No boss-specific change yet.",
+ big:[["~20%","health: the Avatar of Vengeance appears"],["99%","less damage on Sonya while the Avatar lives"],["1/3","of all damage is Deepening Shadows"],["5:01","first logged kill"]],
+ ab:[["Shadow Strike","0.5s cast on the tank every 20–25s: about 1,700 Shadow, then about 1,100 every 2s, with a slow and much lower armor.","Tanks trade when the debuff falls off."],
+  ["Forceful Kick","Comes with each Shadow Strike: knocks the tank back.","Keep your back to clear floor, not pools."],
+  ["Blink and Fan of Knives","About every 70s she teleports to a player, then hits everyone near her for about 2,600 Physical plus a bleed for 15s.","Heal through it; about 15% of all damage."],
+  ["Enveloping Shadows","3s cast every 60–80s. Puts Deepening Shadows on the whole raid (about 285 Shadow per second for a while), then three Shadow Barrage ambushes 5–10s apart.","Stack on the outer ring; move forward together when she jumps in."],
+  ["Shadow Barrage","About 2,900 Shadow at one player's spot, with a knockback and a Shadow Pool.","One player baits the ambushes toward a wall so pools land at the edge."],
+  ["Shadow Pool","About 470 Shadow per second.","Step out."],
+  ["Mark of the Raven","From about 1:15, every 25–35s, two Guardian Effigies lock a beam on a player for 15s.","Break line of sight."],
+  ["Avatar of Vengeance","At about 20% Sonya is stunned for 5s, then takes 99% less damage until the Avatar dies. Spirits of Vengeance keep appearing, and Shadow Spheres spawn faster and faster (each about 750 Shadow at the nearest player).","Second tank takes the Avatar. Everyone bursts it; it can be stunned."],
+  ["Assimilate","When the Avatar dies she absorbs it: her damage reduction ends and the spheres stop.","Finish her: the last 20% took 41s in the first logged kill."]],
+ steps:{t:"The first logged kill",s:[["0:15 Shadow Strike + Kick"],["0:40 Enveloping Shadows"],["1:15 Mark of the Raven"],["3:20 Avatar at ~20%","k"],["4:20 Avatar dies: Assimilate","k"],["5:01 Kill, then resurrect","k"]],cap:"Strikes repeat every 20–25s, Blink every ~70s, Enveloping Shadows every 60–80s."},
+ extra:[["Before the pull",["Shadow resistance: Prayer of Shadow Protection, Shadow Resistance Aura.","Concentration Aura for healers: spheres interrupt casts.","Save Goblin Sapper Charges and cooldowns for the Avatar."]],["After the kill",["A healer resurrects Sonya. She warns that a Legion servant's cage is failing, and a green passage opens to Umbrinoth.","Resurrecting players in her room often fails between pulls: leave the room to drink and buff."]]],
+ wipe:["Not killing the Avatar fast enough: every earlier wipe ended at 19–23% boss health, 13–66s after it appeared.","Shadow Spheres overwhelming the raid the longer the Avatar lives.","Shadow Pools landing in the middle of the raid.","Tanks not trading on Shadow Strike."],
  roles:{
- tank:["Tank: prep notes from game files",[["Expect",["Knockbacks from Barrage and Shadow Wave: tank with your back to a wall. She teleports with Shadowstep, so expect to lose her."]]]],
- healer:["Healers: prep notes from game files",[["Expect",["Fan of Knives bleeds and Enveloping Shadows hit everyone around her or the whole raid. Shadow Protection and Shadow resistance will likely help."]]]],
- melee:["Melee: prep notes from game files",[["Expect",["Fan of Knives hits everyone around her, so melee take the most. Watch the knockbacks and stay out of pools."]]]],
- ranged:["Ranged: prep notes from game files",[["Expect",["Shadow Wave reaches 30 yards. Move off the Enveloping Shadows knife spot when you're marked."]]]]}}
+ tank:["Tanks: one on Sonya all fight, one ready for the Avatar",[["Sonya",["Tank her away from walls. <strong>Trade when the Shadow Strike debuff falls off.</strong>","Forceful Kick knocks you back: keep clear floor behind you."]],["Avatar",["The second tank picks up the Avatar the moment it appears at ~20%."]]]],
+ healer:["Healers: Deepening Shadows is the real damage",[["Steady damage",["Deepening Shadows ticks on everyone after each Enveloping Shadows: about a third of all damage."]],["Spikes",["Top up after Fan of Knives and after each ambush.","The last minute, with spheres flying, is the hardest. Concentration Aura helps keep casts going."]]]],
+ melee:["Melee: stack on the Avatar and burst it",[["Avatar",["<strong>Save cooldowns and Goblin Sapper Charges for the Avatar.</strong> Stack together on it and take spheres together.","It can be stunned: chain stuns spare the tanks."]],["Earlier",["Stay out of Shadow Pools and keep loose around her so Fan of Knives doesn't hit everyone."]]]],
+ ranged:["Ranged: outer ring, bait the ambushes, then switch to the Avatar",[["Enveloping Shadows",["Stack tight on the outer ring. When she jumps into the group, move forward together and stop.","One player baits the three ambushes toward a wall."]],["Mark of the Raven",["If a beam is on you, break line of sight."]],["Avatar",["Switch to the Avatar the moment it appears: Sonya takes 99% less damage until it dies."]]]]}},
+
+{id:"umbrinoth",name:"Umbrinoth",short:"Hidden ninth boss",
+ head:"Stack in front for the Slash, walk your mark out, kill the imps, and beat the 8.5-minute berserk",
+ intro:"A pit lord of the Burning Legion, hidden behind Sonya. After you kill her, a healer resurrects her, and a green passage opens to his cage. He isn't counted in the raid's eight-boss achievement, and Blizzard calls him an optional challenge, so he was left out of the 15 December nerfs. Almost all of his damage is Fire. First killed by Ice Bear late on 15 December, on their 16th pull.",
+ facts:["Optional: resurrect Sonya first","Berserk at about 8.5 min","No public kill log yet","Kills: Ice Bear, then Ripbozo"],
+ fixT:"December 15 hotfix.",fix:"Left out of the nerfs on purpose. Blizzard also changed the fight twice during the first kill attempts.",
+ big:[["8:34","Berserk in the first attempts"],["2","players marked at once: Doom and Chaos"],["3 yd","around a Doom player when it's dispelled"],["Fire","almost all of his damage"]],
+ ab:[["Infernal Slash","An instant fire frontal split among everyone in front of him. Anyone hit takes 50% more from the next one for a while.","Tank points him one way; the raid stacks on one marker in front to share it."],
+  ["Mark of Doom","One player for 10s. If it isn't dispelled, it kills them and anyone within 3 yards. Dispelling it blows up on everyone within 3 yards.","The marked player walks out of the stack, then gets dispelled."],
+  ["Mark of Chaos","At the same time on another player: Legion Flames under their feet every second for 10s, and an Infernal where the mark ends.","Walk it away from the raid."],
+  ["Infernal (Hellfire)","Burns everyone within 10 yards every 3s.","Keep the Infernals away from the stack."],
+  ["Nether Tear","3s cast that opens a Nether Portal, which keeps sending Fel Imps. Imps blink and explode on everyone within 10 yards.","Kill imps before they reach the stack."],
+  ["Rain of Chaos","Fire on the ground for 6s.","Step out at once."],
+  ["Late adds","Late in the fight Felhunters and an Enraged Felguard join the imps. The Felguard can stun.","The world-first raid ignored them and burned him with Goblin Sapper Charges and dynamite."]],
+ steps:{t:"Repeating mechanics",s:[["Infernal Slash: stack in front"],["Marks: Doom out, Chaos away","k"],["Nether Tear: kill the imps","k"],["Rain of Chaos: step out"],["Late: Felhunters + Felguard","k"]],cap:"What brings in the late adds (health or time) isn't known yet. Damage numbers differ a lot between sources, so they're left out."},
+ extra:[["How to reach him",["Kill Sonya, then have a healer resurrect her. She speaks, and a green passage opens to Umbrinoth."]],["Before the pull",["Fire resistance: Fire Protection Potions, Fire Resistance Aura and totems.","Bring Goblin Sapper Charges and dynamite for the end."]],["Quest",["\"The Darkened Glaive\" sends players back to kill him again. How it starts isn't known yet."]]],
+ wipe:["Dispelling Mark of Doom inside the group: it hits everyone within 3 yards.","Too few people sharing Infernal Slash.","Imps reaching the stack and exploding.","Berserk at about 8.5 minutes: the first attempts reached 23%."],
+ roles:{
+ tank:["Tank: point him one way and keep him there",[["Positioning",["<strong>Hold him facing one direction</strong> so the raid can stack in front for Infernal Slash, away from portals and Infernals."]],["Late fight",["A Felguard joins late and can stun. One world-first approach was to ignore the adds and burn the boss."]]]],
+ healer:["Healers: dispel Doom outside the stack and heal through fire",[["Mark of Doom",["<strong>Dispel only once the player has left the stack.</strong> Undispelled, it kills them; dispelled in the group, it hits everyone nearby."]],["Damage",["Almost all damage is Fire, so fire resistance makes your job much easier.","Expect spikes when imps explode and after each Infernal Slash."]]]],
+ melee:["Melee: share the Slash, kill imps, burn at the end",[["Infernal Slash",["Stack on the marker in front with the raid: the more people, the smaller each share."]],["Marks",["Doom: walk out of the stack and wait for the dispel. Chaos: walk the fire away from the raid."]],["End",["Save Goblin Sapper Charges for the final burn."]]]],
+ ranged:["Ranged: imps first, then the boss",[["Imps",["<strong>Kill Fel Imps before they reach the stack</strong>: each blink ends in an explosion."]],["Infernal Slash",["Stand on the marker in front of him with everyone else."]],["Marks",["If marked, walk out: Doom away from the stack to be dispelled, Chaos away from everyone."]]]]}}
 ];
 
 // Hyjal Summit boss data (WoW Forever, 20 players). Researched 13 Dec 2026 from Talents Forever, Umbral Market, Method and Warcraft Tavern.
@@ -880,12 +917,12 @@ const O=[
 
 const R=["all","tank","healer","melee","ranged"];
 const RN={tank:"Tank",healer:"Healer",melee:"Melee DPS",ranged:"Ranged DPS"};
-const C={onyxia:"#ff8a3d",chillhowl:"#7fd6ff",tangleclaw:"#ffa45c",khalith:"#a3ef6f",well:"#4fe3d2",amethrax:"#d29bff",dellynar:"#82a9ff",ravus:"#ff8ab3",sonya:"#cfcfe8",
+const C={onyxia:"#ff8a3d",chillhowl:"#7fd6ff",tangleclaw:"#ffa45c",khalith:"#a3ef6f",well:"#4fe3d2",amethrax:"#d29bff",dellynar:"#82a9ff",ravus:"#ff8ab3",sonya:"#cfcfe8",umbrinoth:"#7dff6a",
  bandalar:"#9be36b","ancient-of-decay":"#c9b458","time-lost-battalion":"#ffb347","sylvestris-dusksong":"#6fa0ff","old-gloomlurker":"#7fd8c4","gharalis-the-abyssal":"#4fa8ff","kathris-the-haunted":"#c59bff","anara-chillwind":"#b8c4ff","elder-minderel":"#f0f4ff","tracker-stillwind":"#a6e3ff","council-of-thorns":"#ff7a8a","nythus-the-dreambound":"#3fe08a","the-wild-king":"#ffd34d"};
 const V={onyxia:"onyxia",chillhowl:"chillhowl",tangleclaw:"tangleclaw",khalith:"khalith",well:"sorrow",amethrax:"amethrax",bandalar:"bandalar","ancient-of-decay":"ancient-of-decay","time-lost-battalion":"time-lost-battalion","sylvestris-dusksong":"sylvestris-dusksong","old-gloomlurker":"old-gloomlurker","gharalis-the-abyssal":"gharalis-the-abyssal","kathris-the-haunted":"kathris-the-haunted","anara-chillwind":"anara-chillwind","elder-minderel":"elder-minderel","tracker-stillwind":"tracker-stillwind","council-of-thorns":"council-of-thorns","nythus-the-dreambound":"nythus-the-dreambound","the-wild-king":"the-wild-king"};
 // gates: index of the boss the label sits before → [locked?, label]
 const RAIDS={
- barrow:{name:"Barrow Deeps",sub:"10-player raid, level 60. Checked 12 Dec 2026.",B,gates:{5:[1,"Brooch of the Wardens"]}},
+ barrow:{name:"Barrow Deeps",sub:"10-player raid, level 60. Checked 16 Dec 2026.",B,gates:{5:[1,"Brooch of the Wardens"],8:[1,"Resurrect Sonya"]}},
  hyjal:{name:"Hyjal Summit",sub:"20-player raid, level 60. Checked 13 Dec 2026.",B:H,gates:{1:[0,"Verdant Labyrinth"],4:[0,"Undergrove"],7:[0,"Southern Peaks"],10:[1,"Rootspire"]}},
  onyxia:{name:"Onyxia's Lair",sub:"40-player raid, level 60. Checked 13 Dec 2026.",B:O,gates:{}}};
 const st={raid:"barrow",b:"chillhowl",r:"all"};
@@ -906,7 +943,7 @@ const render=(b,i,N)=>{
  let h=T("hero s4",`<div><div class="chips"><span class="${b.locked?'lk':'k'}">${b.locked?'Not killed yet':'Boss '+(i+1)+' of '+N}</span>${b.facts.map(f=>`<span>${f}</span>`).join('')}</div><h2 class="d">${b.name}</h2><p class="lede">${b.head}</p><p>${b.intro}</p></div>${emblem(b)}`);
  const v=V[b.id];if(v)h+=T("vid s4",`<h3>${ic("play")}Watch the fight</h3><video controls preload="none" playsinline poster="videos/${v}.jpg" src="videos/${v}.mp4" aria-label="${b.name} fight explainer video"></video>`);
  h+=b.big.map(([v,s])=>T("stat",`<b>${v}</b><span>${s}</span>`)).join('');
- if(b.fix)h+=T("note s2",`${ic("alert")}<p><strong>December 10 hotfix.</strong> ${b.fix}</p>`);
+ if(b.fix)h+=T("note s2",`${ic("alert")}<p><strong>${b.fixT||"December 10 hotfix."}</strong> ${b.fix}</p>`);
  if(b.locked)h+=T("note v s2",`${ic("lock")}<p><strong>No kills yet.</strong> Abilities come from the game files, not a fight. The sources' damage numbers differ by about 30 times, so none are shown. Role advice is prep notes only.</p>`);
  h+=b.ab.map(r=>T("ab"+(r[1].length>150?" s2":""),`<h4>${r[0]}</h4><p>${r[1]}</p><div class="do">${ic("check")}<span>${r[2]}</span></div>`)).join('');
  if(b.tl){const{T:Tm,rows,cap}=b.tl;h+=T("s4",`<h3>${ic("loop")}The loop, first ${Tm} seconds</h3><div class="tl">${rows.map(([nm,c,s,e,d])=>{let o='';for(let t=s;t<Tm;t+=e)o+=`<em class="${c}" style="left:${t/Tm*100}%;width:${Math.max(d/Tm*100,1.6)}%"></em>`;return`<div class="row"><span>${nm}</span><div class="lane">${o}</div></div>`}).join('')}</div><div class="ax" aria-hidden="true"><span>0s</span><span>30s</span><span>60s</span><span>90s</span></div><p class="small">${cap}</p>`)}
@@ -925,7 +962,7 @@ const rcards=c=>c.map(([hh,l])=>`<h5>${hh}</h5>${list(l)}`).join('');
 const tag=(b,i,N)=>b.locked?'Not killed yet':'Boss '+(i+1)+' of '+N;
 const chipsN=b=>`<div class="chips">${b.facts.map(f=>`<span>${f}</span>`).join('')}</div>`;
 const statsN=(b,c)=>`<div class="${c}">${b.big.map(([v,s])=>`<div><b class="d">${v}</b><span>${s}</span></div>`).join('')}</div>`;
-const notesN=b=>(b.fix?`<p class="fx">${ic("alert")}<span><strong>December 10 hotfix.</strong> ${b.fix}</span></p>`:'')+(b.locked?`<p class="fx v">${ic("lock")}<span><strong>No kills yet.</strong> Abilities come from the game files, not a fight. Damage numbers are left out because the sources disagree. Role advice is prep notes only.</span></p>`:'');
+const notesN=b=>(b.fix?`<p class="fx">${ic("alert")}<span><strong>${b.fixT||"December 10 hotfix."}</strong> ${b.fix}</span></p>`:'')+(b.locked?`<p class="fx v">${ic("lock")}<span><strong>No kills yet.</strong> Abilities come from the game files, not a fight. Damage numbers are left out because the sources disagree. Role advice is prep notes only.</span></p>`:'');
 const stepsN=b=>b.steps?`<div class="lp"><h4>${ic("loop")}${b.steps.t}</h4><div class="steps">${b.steps.s.map(([x,k])=>`<span class="${k||''}">${x}</span>`).join('<i>›</i>')}</div><p class="small">${b.steps.cap}</p></div>`:'';
 const tlN=b=>{if(!b.tl)return'';const{T:Tm,rows,cap}=b.tl;return`<div class="lp"><h4>${ic("loop")}The loop, first ${Tm} seconds</h4><div class="tl">${rows.map(([nm,c,s,e,d])=>{let o='';for(let t=s;t<Tm;t+=e)o+=`<em class="${c}" style="left:${t/Tm*100}%;width:${Math.max(d/Tm*100,1.6)}%"></em>`;return`<div class="row"><span>${nm}</span><div class="lane">${o}</div></div>`}).join('')}</div><div class="ax" aria-hidden="true"><span>0s</span><span>30s</span><span>60s</span><span>90s</span></div><p class="small">${cap}</p></div>`};
 const roleSec=(b,k,tagName)=>{const[t,c]=b.roles[k];return`<${tagName||'section'}><h4>${ic(k)}${RN[k]}</h4><p class="rt">${rt(t)}</p>${rcards(c)}</${tagName||'section'}>`};
