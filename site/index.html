@@ -831,7 +831,7 @@ const H=[
  ranged:["Ranged: stay fairly close",[["Position",["About 12-18 yards away, so you can leave a Multi-Shot cone in time."]],["Traps and wind",["Off every marked spot, then onto the middle ice for the wind."]]]]}},
 
 {id:"council-of-thorns",name:"Council of Thorns",short:"Four druids",upd:"22 Dec 2026",
- chg:["Fixed: we had Baelin and Sendariel mixed up. Baelin is the bear; Sendariel has Hurricane and the Treants.","Baelin stuns himself, not his tank: that's your burn window.","New positions: Sendariel and the Treants far away, Starsong apart, kill the other three.","Mass Insect Swarm comes from Starsong and hits five players.","Health, Hurricane and Treants cut on 16 December."],
+ chg:["Fixed: we had Baelin and Sendariel mixed up. Baelin is the bear; Sendariel has Hurricane and the Treants.","Baelin stuns himself, not his tank: that's your burn window.","New positions: Sendariel and the Treants far away, Starsong apart. Hit the druids near you: they share one health pool.","Mass Insect Swarm comes from Starsong and hits five players.","Health, Hurricane and Treants cut on 16 December."],
  head:"Drag Sendariel and his Treants far away, keep Starsong apart from the others, and kick every Tranquility.",
  intro:"Four druids share one health pool of about 2.1 million and die together: Elder Sendariel (Hurricane and Treants), Lady Starsong (arcane caster), Baelin Ashleaf (cat and bear) and Mave Whisperwind (the healer). Damage on any of them counts for all.",
  facts:["4 tanks, one per druid · 4-5 healers","One phase, shared health","Usual kill about 4:15","About 76% of pulls wipe since 17 Dec"],
@@ -976,7 +976,7 @@ const render=(b,i,N)=>{
 const D={};
 const art=b=>V[b.id]?`videos/${V[b.id]}.jpg`:'';
 // VD: boss id → date its video was last remade; "ok" = checked on the guide's update date and still right
-const VD={"sonya":"22 Dec 2026","umbrinoth":"22 Dec 2026",tangleclaw:"ok",amethrax:"ok"};
+const VD={"elder-minderel":"22 Dec 2026","sonya":"22 Dec 2026","umbrinoth":"22 Dec 2026",tangleclaw:"ok",amethrax:"ok"};
 const vnote=b=>!b.upd?'':VD[b.id]==="ok"?`<p class="vn">Video checked ${b.upd}: still correct.</p>`:VD[b.id]?`<p class="vn">Video updated ${VD[b.id]}.</p>`:`<p class="vn old">${ic("alert")}<span>This video shows the strategy from before ${b.upd}. Follow the guide below; an updated video is on its way.</span></p>`;
 const vidEl=(b,c)=>{const v=V[b.id];return v?`<div class="vw"><video class="${c}" controls preload="none" playsinline poster="videos/${v}.jpg" src="videos/${v}.mp4" aria-label="${b.name} fight explainer video"></video>${vnote(b)}</div>`:''};
 const RK=()=>st.r==="all"?["tank","healer","melee","ranged"]:[st.r];
