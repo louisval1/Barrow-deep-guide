@@ -466,7 +466,7 @@ const B=[
  big:[["5:00","enrage"],["8 yd","spread for Power Overwhelming"],["1","player cleared per puddle"],["Always","someone in melee range"]],
  ab:[["Power Overwhelming","On three players, first at 0:11, then every 30s. Each stack: no mana costs, +3% haste, and a Frost pulse to you and everyone within 8 yards, growing with stacks.","Stay 8 yards apart. Hold it for the damage, then clear it (around 18–20 stacks) when healers struggle."],
   ["Summon Corrupted Tear","Three Tears at a time, first at 0:30, then every 40s. They sometimes run at healers.","The tank picks them up. Kill them apart."],
-  ["Fel Drenched","A green puddle left by a dead Tear. It clears one player's Power Overwhelming stacks, then it's used up.","One player per puddle, highest stacks first. Keep puddles apart."],
+  ["Fel Drenched","A green puddle left by a dead Tear. It clears one player's Power Overwhelming stacks and blocks new ones for about 30s, then it's used up.","One player per puddle, highest stacks first. Keep puddles apart."],
   ["Merciless Flood","2s cast. About 1,100–1,400 Frost to the raid, first at 0:23, then every 28s.","Top the raid before it; defensive or potion if low."],
   ["Hydraulic Press","Instant, about every 18s. About 2,700–3,350 Frost on the tank.","Spot-heal the tank."],
   ["Violent Swell","About 940 Frost to the raid, ticking fast, while nobody is in melee range.","Someone, usually the tank, stays in melee the whole fight."],
@@ -976,7 +976,7 @@ const render=(b,i,N)=>{
 const D={};
 const art=b=>V[b.id]?`videos/${V[b.id]}.jpg`:'';
 // VD: boss id → date its video was last remade; "ok" = checked on the guide's update date and still right
-const VD={"ravus":"22 Dec 2026","dellynar":"22 Dec 2026","time-lost-battalion":"22 Dec 2026","tracker-stillwind":"22 Dec 2026","anara-chillwind":"22 Dec 2026","the-wild-king":"22 Dec 2026","gharalis-the-abyssal":"22 Dec 2026","onyxia":"22 Dec 2026","ancient-of-decay":"22 Dec 2026","kathris-the-haunted":"22 Dec 2026","old-gloomlurker":"22 Dec 2026","nythus-the-dreambound":"22 Dec 2026","elder-minderel":"22 Dec 2026","sonya":"22 Dec 2026","umbrinoth":"22 Dec 2026",tangleclaw:"ok",amethrax:"ok"};
+const VD={"well":"22 Dec 2026","ravus":"22 Dec 2026","dellynar":"22 Dec 2026","time-lost-battalion":"22 Dec 2026","tracker-stillwind":"22 Dec 2026","anara-chillwind":"22 Dec 2026","the-wild-king":"22 Dec 2026","gharalis-the-abyssal":"22 Dec 2026","onyxia":"22 Dec 2026","ancient-of-decay":"22 Dec 2026","kathris-the-haunted":"22 Dec 2026","old-gloomlurker":"22 Dec 2026","nythus-the-dreambound":"22 Dec 2026","elder-minderel":"22 Dec 2026","sonya":"22 Dec 2026","umbrinoth":"22 Dec 2026",tangleclaw:"ok",amethrax:"ok"};
 const vnote=b=>!b.upd?'':VD[b.id]==="ok"?`<p class="vn">Video checked ${b.upd}: still correct.</p>`:VD[b.id]?`<p class="vn">Video updated ${VD[b.id]}.</p>`:`<p class="vn old">${ic("alert")}<span>This video shows the strategy from before ${b.upd}. Follow the guide below; an updated video is on its way.</span></p>`;
 const vidEl=(b,c)=>{const v=V[b.id];return v?`<div class="vw"><video class="${c}" controls preload="none" playsinline poster="videos/${v}.jpg" src="videos/${v}.mp4" aria-label="${b.name} fight explainer video"></video>${vnote(b)}</div>`:''};
 const RK=()=>st.r==="all"?["tank","healer","melee","ranged"]:[st.r];
